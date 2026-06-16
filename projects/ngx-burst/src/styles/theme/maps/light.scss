@@ -1,0 +1,164 @@
+@use 'sass:color';
+@use 'sass:map';
+
+@use '../../functions' as fns;
+@use '../../variables' as vars;
+
+@use './core.scss' as core;
+
+// Base theme variables - colors, sizing, and other fundamentals
+$base: (
+    'color-background': vars.$color-white,
+    'color-on-background': vars.$color-black,
+    'color-background-secondary': vars.$color-ivory,
+    'color-on-background-secondary': vars.$color-slate,
+    'color-background-tertiary': vars.$color-gray-100,
+    'color-on-background-tertiary': vars.$color-slate,
+
+    'color-primary': vars.$color-blue,
+    'color-primary-hover': color.adjust(vars.$color-blue, $lightness: 10%),
+    'color-primary-active': color.adjust(vars.$color-blue, $lightness: 20%),
+    'color-on-primary': fns.adjust-to-contrast(vars.$color-blue, vars.$color-blue, 7.5),
+    'color-positive': vars.$color-green,
+    'color-positive-hover': color.adjust(vars.$color-green, $lightness: 10%),
+    'color-positive-active': color.adjust(vars.$color-green, $lightness: 20%),
+    'color-on-positive': fns.adjust-to-contrast(vars.$color-green, vars.$color-green, 7.5),
+    'color-negative': vars.$color-red,
+    'color-negative-hover': color.adjust(vars.$color-red, $lightness: 10%),
+    'color-negative-active': color.adjust(vars.$color-red, $lightness: 20%),
+    'color-on-negative': fns.adjust-to-contrast(vars.$color-red, vars.$color-red, 7.5),
+    'color-warning': vars.$color-gold,
+    'color-on-warning': vars.$color-black,
+    'color-disabled': vars.$color-gray-300,
+    'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-300, vars.$color-gray-300, 7.5),
+    'color-placeholder': vars.$color-gray-600,
+    'color-focus-outline': color.adjust(vars.$color-blue, $lightness: 20%)
+);
+
+// Component-specific theme variables
+// These can be customized per theme while inheriting from base where appropriate
+$accordion: (
+    'group-color-background': map.get($base, 'color-background'),
+    'group-color-border': map.get($base, 'color-on-background'),
+
+    'header-color-border': map.get($base, 'color-on-background'),
+    'header-color-hover': map.get($base, 'color-background-secondary'),
+
+    'content-color-border': map.get($base, 'color-on-background')
+);
+
+$button: (
+    'color-default': map.get($base, 'color-background'),
+    'color-default-hover': color.adjust(vars.$color-white, $blackness: 10%),
+    'color-default-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-on-default': map.get($base, 'color-on-background'),
+
+    'color-primary': map.get($base, 'color-primary'),
+    'color-primary-hover': map.get($base, 'color-primary-hover'),
+    'color-primary-active': map.get($base, 'color-primary-active'),
+    'color-on-primary': map.get($base, 'color-on-primary'),
+
+    'color-subtle': vars.$color-white,
+    'color-subtle-hover': color.adjust(vars.$color-white, $blackness: 10%),
+    'color-subtle-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-on-subtle': map.get($base, 'color-on-background'),
+
+    'color-positive': map.get($base, 'color-positive'),
+    'color-positive-hover': map.get($base, 'color-positive-hover'),
+    'color-positive-active': map.get($base, 'color-positive-active'),
+    'color-on-positive': map.get($base, 'color-on-positive'),
+
+    'color-negative': map.get($base, 'color-negative'),
+    'color-negative-hover': map.get($base, 'color-negative-hover'),
+    'color-negative-active': map.get($base, 'color-negative-active'),
+    'color-on-negative': map.get($base, 'color-on-negative'),
+
+    'color-disabled': map.get($base, 'color-disabled'),
+    'color-on-disabled': map.get($base, 'color-on-disabled')
+);
+
+$checkbox: (
+    'color-unchecked': map.get($base, 'color-on-background'),
+    'color-unchecked-disabled': map.get($base, 'color-disabled'),
+    'color-checked': map.get($base, 'color-primary'),
+    'color-checked-disabled': map.get($base, 'color-disabled')
+);
+
+$dialog: (
+    'box-shadow': vars.$box-shadow-hard,
+
+    'color-background': map.get($base, 'color-background'),
+    'color-on-background': map.get($base, 'color-on-background'),
+    'color-mask': rgba($color: vars.$color-slate, $alpha: .5),
+
+    'z-index': vars.$z-index-dialog
+);
+
+$menu: (
+    'color-background': map.get($base, 'color-background'),
+
+    'item-color-background-hover': map.get($base, 'color-background-secondary'),
+    'item-color-background-active': map.get($base, 'color-background-tertiary')
+);
+
+$radio: (
+    'color-unchecked': map.get($base, 'color-on-background'),
+    'color-checked': map.get($base, 'color-primary'),
+    'color-disabled': map.get($base, 'color-disabled')
+);
+
+$select: (
+    'color-background': map.get($base, 'color-background'),
+    'color-background-hover': color.adjust(vars.$color-white, $blackness: 10%),
+    'color-background-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-border': map.get($base, 'color-on-background'),
+    'color-placeholder': map.get($base, 'color-placeholder'),
+    'color-disabled': map.get($base, 'color-disabled'),
+
+    'color-option-background': map.get($base, 'color-background'),
+    'color-option-background-hover': map.get($base, 'color-background-secondary'),
+    'color-option-background-active': map.get($base, 'color-background-tertiary'),
+    'color-on-option-background': map.get($base, 'color-on-background'),
+    'color-option-selected-background': map.get($base, 'color-primary'),
+    'color-option-selected-background-hover': map.get($base, 'color-primary-hover'),
+    'color-option-selected-background-active': map.get($base, 'color-primary-active'),
+    'color-on-option-selected-background': map.get($base, 'color-on-primary')
+);
+
+$text: (
+    'color-background': map.get($base, 'color-background'),
+    'color-border': map.get($base, 'color-on-background'),
+    'color-disabled': map.get($base, 'color-disabled')
+);
+
+$toggle: (
+    'color-background-off': vars.$color-gray-300,
+    'color-on-background-off': vars.$color-slate,
+    'color-background-on': map.get($base, 'color-positive'),
+    'color-on-background-on': map.get($base, 'color-on-positive'),
+    'color-foreground': vars.$color-white
+);
+
+$tooltip: (
+    'color-background': map.get($base, 'color-background'),
+    'color-on-background': map.get($base, 'color-on-background'),
+
+    'z-index': vars.$z-index-tooltip
+);
+
+// Merge all maps into the complete theme map
+$map: map.deep-merge(
+    map.deep-merge(core.$map, $base),
+    (
+        'accordion': $accordion,
+        'button': $button,
+        'checkbox': $checkbox,
+        'dialog': $dialog,
+        'menu': $menu,
+        'radio': $radio,
+        'select': $select,
+        'text': $text,
+        'toggle': $toggle,
+        'tooltip': $tooltip
+    )
+);

@@ -1,58 +1,17 @@
 @use 'sass:color';
 @use 'sass:map';
 
-@use './theme';
-@use './variables' as vars;
-@use './functions' as fns;
 @use './mixins' as mix;
+@use './theme/engine' as eng;
 
-$core-config: (
-    'unit': vars.$core-size,
-    'breakpoint-sm': vars.$breakpoint-sm,
-    'breakpoint-md': vars.$breakpoint-md,
-    'breakpoint-lg': vars.$breakpoint-lg,
-    'breakpoint-xl': vars.$breakpoint-xl,
-    'breakpoint-xxl': vars.$breakpoint-xxl,
-
-    'color-background': vars.$color-white,
-    'color-on-background': vars.$color-black,
-    'color-background-secondary': vars.$color-ivory,
-    'color-on-background-secondary': vars.$color-slate,
-    'color-background-tertiary': vars.$color-gray-100,
-    'color-on-background-tertiary': vars.$color-slate,
-
-    'color-primary': vars.$color-blue,
-    'color-primary-hover': color.adjust(vars.$color-blue, $lightness: 10%),
-    'color-primary-active': color.adjust(vars.$color-blue, $lightness: 20%),
-    'color-on-primary': fns.adjust-to-contrast(vars.$color-blue, vars.$color-blue, 7.5),
-    'color-positive': vars.$color-green,
-    'color-positive-hover': color.adjust(vars.$color-green, $lightness: 10%),
-    'color-positive-active': color.adjust(vars.$color-green, $lightness: 20%),
-    'color-on-positive': fns.adjust-to-contrast(vars.$color-green, vars.$color-green, 7.5),
-    'color-negative': vars.$color-red,
-    'color-negative-hover': color.adjust(vars.$color-red, $lightness: 10%),
-    'color-negative-active': color.adjust(vars.$color-red, $lightness: 20%),
-    'color-on-negative': fns.adjust-to-contrast(vars.$color-red, vars.$color-red, 7.5),
-    'color-warning': vars.$color-gold,
-    'color-on-warning': vars.$color-black,
-    'color-disabled': vars.$color-gray-300,
-    'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-300, vars.$color-gray-300, 7.5),
-    'color-placeholder': vars.$color-gray-600,
-    'color-focus-outline': color.adjust(vars.$color-blue, $lightness: 20%),
-
-    'font-family': vars.$font-family,
-    'font-size': vars.$font-size
-);
-
-// Defines the base set of ngx-burst css vars
+// Defines the base structural CSS vars (sizing, spacing, breakpoints) and unfolds component themes
 @mixin theme($overrides: ()) {
-    $final-config: map-merge($core-config, $overrides);
-    :root {
-        @include theme.def('', $final-config);
-    }
+    $themes: map.deep-merge(eng.$themes, $overrides);
+    @include eng.build($themes);
 }
 
 // Defines some element-specific style resets to help normalize appearance/behavior across browsers
+// TODO - overrides
 // * Guidelines:
 // - use rems instead of ems
 // - no margin-top

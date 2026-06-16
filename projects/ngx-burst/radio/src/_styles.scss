@@ -3,89 +3,76 @@
 @use '../../src/styles/theme';
 @use '../../src/styles//variables' as vars;
 
-@mixin theme($overrides: ()) {
-    :root {
-        $radio-config: (
-            'color-unchecked': var(--ngxb-color-on-background),
-            'color-checked': var(--ngxb-color-primary),
-            'color-disabled': var(--ngxb-color-disabled)
-        );
+ngxb-radio-group {
+    display: block;
 
-        $final-config: map-merge($radio-config, $overrides);
-        @include theme.def('radio', $final-config);
+    &.vertical .options {
+        flex-direction: column;
+
+        label:not(:first-child) {
+            margin-top: vars.$core-size;
+            margin-left: 0;
+        }
     }
 
-    ngxb-radio-group {
-        display: block;
-
-        &.vertical .options {
-            flex-direction: column;
-
-            label:not(:first-child) {
-                margin-top: vars.$core-size;
-                margin-left: 0;
-            }
-        }
-
-        &.disabled {
-            cursor: not-allowed;
-
-            legend {
-                cursor: not-allowed;
-                color:  var(--ngxb-radio-color-disabled);
-            }
-
-            .options {
-                label {
-                    cursor: not-allowed;
-                    color:  var(--ngxb-radio-color-disabled);
-
-                    fa-icon {
-                        color:  var(--ngxb-radio-color-disabled);
-
-                        &.checked {
-                            color:  var(--ngxb-radio-color-disabled);
-                        }
-                    }
-                }
-            }
-        }
+    &.disabled {
+        cursor: not-allowed;
 
         legend {
-            margin-bottom: math.div(vars.$core-size, 4);
-            padding: 0;
+            cursor: not-allowed;
+            color:  var(--ngxb-radio-color-disabled);
         }
 
         .options {
-            display: flex;
-
             label {
-                cursor: pointer;
-                padding-inline-end: math.div(vars.$core-size, 4);
-
-                &:not(:first-child) {
-                    margin-left: vars.$core-size;
-                }
+                cursor: not-allowed;
+                color:  var(--ngxb-radio-color-disabled);
 
                 fa-icon {
-                    color:  var(--ngxb-radio-color-unchecked);
-                    transition-duration: vars.$color-transition-duration;
-                    transition-property: color;
-                    transition-timing-function: vars.$transition-timing-function;
+                    color:  var(--ngxb-radio-color-disabled);
 
                     &.checked {
-                        color:  var(--ngxb-radio-color-checked);
+                        color:  var(--ngxb-radio-color-disabled);
                     }
                 }
             }
+        }
+    }
 
-            input[type=radio] {
-                height: 0;
-                margin: 0;
-                opacity: 0;
-                position: absolute;
-                width: 0;
+    legend {
+        margin-bottom: math.div(vars.$core-size, 4);
+        padding: 0;
+    }
+
+    .options {
+        display: flex;
+
+        label {
+            cursor: pointer;
+            padding-inline-end: math.div(vars.$core-size, 4);
+
+            &:not(:first-child) {
+                margin-left: vars.$core-size;
             }
+
+            fa-icon {
+                color:  var(--ngxb-radio-color-unchecked);
+                transition-duration: vars.$color-transition-duration;
+                transition-property: color;
+                transition-timing-function: vars.$transition-timing-function;
+
+                &.checked {
+                    color:  var(--ngxb-radio-color-checked);
+                }
+            }
+        }
+
+        input[type=radio] {
+            height: 0;
+            margin: 0;
+            opacity: 0;
+            position: absolute;
+            width: 0;
         }
     }
 }

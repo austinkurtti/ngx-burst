@@ -1,17 +1,17 @@
-// Core
-@forward './src/styles/variables';
+// Sass API
 @forward './src/styles/functions';
 @forward './src/styles/mixins';
-@forward './src/styles/core' show theme, reset;
+@forward './src/styles/theme';
+@forward './src/styles/variables';
 
-// Components/Directives
-@forward './accordion/src/styles' as accordion-* show accordion-theme;
-@forward './button/src/styles' as button-* show button-theme;
-@forward './checkbox/src/styles' as checkbox-* show checkbox-theme;
-@forward './dialog/src/styles' as dialog-* show dialog-theme;
-@forward './menu/src/styles' as menu-* show menu-theme;
-@forward './radio/src/styles' as radio-* show radio-theme;
-@forward './select/src/styles' as select-* show select-theme;
-@forward './text/src/styles' as text-* show text-theme;
-@forward './toggle/src/styles' as toggle-* show toggle-theme;
-@forward './tooltip/src/styles' as tooltip-* show tooltip-theme;
+// Component CSS styles
+@forward './accordion/src/styles';
+@forward './button/src/styles';
+@forward './checkbox/src/styles';
+@forward './dialog/src/styles';
+@forward './menu/src/styles';
+@forward './radio/src/styles';
+@forward './select/src/styles';
+@forward './text/src/styles';
+@forward './toggle/src/styles';
+@forward './tooltip/src/styles';

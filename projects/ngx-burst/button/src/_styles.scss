@@ -4,141 +4,104 @@
 @use '../../src/styles/theme';
 @use '../../src/styles/variables' as vars;
 
-@mixin theme($overrides: ()) {
-    :root {
-        $button-config: (
-            'color-default': vars.$color-white,
-            'color-default-hover': color.adjust(vars.$color-white, $blackness: 10%),
-            'color-default-active': color.adjust(vars.$color-white, $blackness: 20%),
-            'color-on-default': var(--ngxb-color-on-background),
+.ngxb-button {
+    border-radius: math.div(vars.$core-size, 4);
+    border-style: solid;
+    border-width: math.div(vars.$core-size, 8);
+    display: inline-block;
+    font-family: inherit;
+    font-weight: bold;
+    height: vars.$core-size * 2;
+    padding-block: math.div(vars.$core-size, 8);
+    padding-inline: math.div(vars.$core-size, 2);
+    text-align: center;
 
-            'color-primary': var(--ngxb-color-primary),
-            'color-primary-hover': var(--ngxb-color-primary-hover),
-            'color-primary-active': var(--ngxb-color-primary-active),
-            'color-on-primary': var(--ngxb-color-on-primary),
+    &.default {
+        background-color: var(--ngxb-button-color-default);
+        border-color: var(--ngxb-color-on-background);
+        color: var(--ngxb-button-color-on-default);
 
-            'color-subtle': vars.$color-white,
-            'color-subtle-hover': color.adjust(vars.$color-white, $blackness: 10%),
-            'color-subtle-active': color.adjust(vars.$color-white, $blackness: 20%),
-            'color-on-subtle': var(--ngxb-color-on-background),
+        &:hover:not(:disabled) {
+            background-color: var(--ngxb-button-color-default-hover);
+        }
 
-            'color-positive': var(--ngxb-color-positive),
-            'color-positive-hover': var(--ngxb-color-positive-hover),
-            'color-positive-active': var(--ngxb-color-positive-active),
-            'color-on-positive': var(--ngxb-color-on-positive),
-
-            'color-negative': var(--ngxb-color-negative),
-            'color-negative-hover': var(--ngxb-color-negative-hover),
-            'color-negative-active': var(--ngxb-color-negative-active),
-            'color-on-negative': var(--ngxb-color-on-negative),
-
-            'color-disabled': var(--ngxb-color-disabled),
-            'color-on-disabled': var(--ngxb-color-on-disabled)
-        );
-
-        $final-config: map-merge($button-config, $overrides);
-        @include theme.def('button', $final-config);
+        &:active:not(:disabled) {
+            background-color: var(--ngxb-button-color-default-active);
+        }
     }
 
-    .ngxb-button {
-        border-radius: math.div(vars.$core-size, 4);
-        border-style: solid;
-        border-width: math.div(vars.$core-size, 8);
-        display: inline-block;
-        font-family: inherit;
-        font-weight: bold;
-        height: vars.$core-size * 2;
-        padding-block: math.div(vars.$core-size, 8);
-        padding-inline: math.div(vars.$core-size, 2);
-        text-align: center;
+    &.primary {
+        background-color: var(--ngxb-button-color-primary);
+        border-color: var(--ngxb-button-color-primary);
+        color: var(--ngxb-button-color-on-primary);
 
-        &.default {
-            background-color: var(--ngxb-button-color-default);
-            border-color: var(--ngxb-color-on-background);
-            color: var(--ngxb-button-color-on-default);
-
-            &:hover:not(:disabled) {
-                background-color: var(--ngxb-button-color-default-hover);
-            }
-
-            &:active:not(:disabled) {
-                background-color: var(--ngxb-button-color-default-active);
-            }
+        &:hover:not(:disabled) {
+            background-color: var(--ngxb-button-color-primary-hover);
+            border-color: var(--ngxb-button-color-primary-hover);
         }
 
-        &.primary {
-            background-color: var(--ngxb-button-color-primary);
-            border-color: var(--ngxb-button-color-primary);
-            color: var(--ngxb-button-color-on-primary);
+        &:active:not(:disabled) {
+            background-color: var(--ngxb-button-color-primary-active);
+            border-color: var(--ngxb-button-color-primary-active);
+        }
+    }
 
-            &:hover:not(:disabled) {
-                background-color: var(--ngxb-button-color-primary-hover);
-                border-color: var(--ngxb-button-color-primary-hover);
-            }
+    &.subtle {
+        background-color: var(--ngxb-button-color-subtle);
+        border-color: var(--ngxb-button-color-subtle);
+        color: var(--ngxb-button-color-on-subtle);
 
-            &:active:not(:disabled) {
-                background-color: var(--ngxb-button-color-primary-active);
-                border-color: var(--ngxb-button-color-primary-active);
-            }
+        &:hover:not(:disabled) {
+            background-color: var(--ngxb-button-color-subtle-hover);
+            border-color: var(--ngxb-button-color-subtle-hover);
         }
 
-        &.subtle {
-            background-color: var(--ngxb-button-color-subtle);
-            border-color: var(--ngxb-button-color-subtle);
-            color: var(--ngxb-button-color-on-subtle);
+        &:active:not(:disabled) {
+            background-color: var(--ngxb-button-color-subtle-active);
+            border-color: var(--ngxb-button-color-subtle-active);
+        }
+    }
 
-            &:hover:not(:disabled) {
-                background-color: var(--ngxb-button-color-subtle-hover);
-                border-color: var(--ngxb-button-color-subtle-hover);
-            }
+    &.positive {
+        background-color: var(--ngxb-button-color-positive);
+        border-color: var(--ngxb-button-color-positive);
+        color: var(--ngxb-button-color-on-positive);
 
-            &:active:not(:disabled) {
-                background-color: var(--ngxb-button-color-subtle-active);
-                border-color: var(--ngxb-button-color-subtle-active);
-            }
+        &:hover:not(:disabled) {
+            background-color: var(--ngxb-button-color-positive-hover);
+            border-color: var(--ngxb-button-color-positive-hover);
         }
 
-        &.positive {
-            background-color: var(--ngxb-button-color-positive);
-            border-color: var(--ngxb-button-color-positive);
-            color: var(--ngxb-button-color-on-positive);
+        &:active:not(:disabled) {
+            background-color: var(--ngxb-button-color-positive-active);
+            border-color: var(--ngxb-button-color-positive-active);
+        }
+    }
 
-            &:hover:not(:disabled) {
-                background-color: var(--ngxb-button-color-positive-hover);
-                border-color: var(--ngxb-button-color-positive-hover);
-            }
+    &.negative {
+        background-color: var(--ngxb-button-color-negative);
+        border-color: var(--ngxb-button-color-negative);
+        color: var(--ngxb-button-color-on-negative);
 
-            &:active:not(:disabled) {
-                background-color: var(--ngxb-button-color-positive-active);
-                border-color: var(--ngxb-button-color-positive-active);
-            }
+        &:hover:not(:disabled) {
+            background-color: var(--ngxb-button-color-negative-hover);
+            border-color: var(--ngxb-button-color-negative-hover);
         }
 
-        &.negative {
-            background-color: var(--ngxb-button-color-negative);
-            border-color: var(--ngxb-button-color-negative);
-            color: var(--ngxb-button-color-on-negative);
-
-            &:hover:not(:disabled) {
-                background-color: var(--ngxb-button-color-negative-hover);
-                border-color: var(--ngxb-button-color-negative-hover);
-            }
-
-            &:active:not(:disabled) {
-                background-color: var(--ngxb-button-color-negative-active);
-                border-color: var(--ngxb-button-color-negative-active);
-            }
+        &:active:not(:disabled) {
+            background-color: var(--ngxb-button-color-negative-active);
+            border-color: var(--ngxb-button-color-negative-active);
         }
+    }
 
-        &:disabled {
-            background-color: var(--ngxb-button-color-disabled);
-            border-color: var(--ngxb-button-color-disabled);
-            color: var(--ngxb-button-color-on-disabled);
-            cursor:not-allowed;
-        }
+    &:disabled {
+        background-color: var(--ngxb-button-color-disabled);
+        border-color: var(--ngxb-button-color-disabled);
+        color: var(--ngxb-button-color-on-disabled);
+        cursor:not-allowed;
+    }
 
-        &:not(:disabled) {
-            cursor: pointer;
-        }
+    &:not(:disabled) {
+        cursor: pointer;
     }
 }

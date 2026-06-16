@@ -1,0 +1,65 @@
+@use 'sass:meta';
+
+@use './maps/light' as light;
+@use './maps/dark' as dark;
+// @use './maps/high-contrast' as highContrast;
+
+/*
+    !STANDARDS
+
+    *Color Contrast
+    https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+
+    *Color Blindness
+    These color combos should be avoided for elements that are important to distinguish without help from non-color alternatives:
+    red/green, green/brown, blue/purple, green/blue, light green/yellow, blue/gray, green/gray, green/black
+*/
+
+$themes: (
+    'light': light.$map,
+    'dark': dark.$map
+    // 'high-contrast': highContrast.$map
+);
+
+@mixin unfold-theme-map($map, $prefix: '') {
+    @each $key, $value in $map {
+        $new-prefix: if($prefix == '', $key, '#{$prefix}-#{$key}');
+
+        @if type-of($value) == 'map' {
+            @include unfold-theme-map($value, $new-prefix);
+        } @else {
+            --ngxb-#{$new-prefix}: #{$value};
+        }
+    }
+}
+
+@mixin build($themes) {
+    @each $name, $map in $themes {
+        :root[data-theme=#{$name}] {
+            @include unfold-theme-map($map);
+        }
+    }
+
+    // Sync mode - prefer system color scheme preference
+    :root[data-theme=sync] {
+        @media (prefers-color-scheme: light) {
+            @include unfold-theme-map(light.$map);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            @include unfold-theme-map(dark.$map);
+        }
+    }
+}
+
+// High contrast preference overrides all other themes
+// When prefers-contrast: more is detected, this will apply high-contrast colors
+// This helps users with visual impairments or those who prefer higher contrast
+// @media (prefers-contrast: more) {
+//     :root,
+//     :root[data-theme=light],
+//     :root[data-theme=dark],
+//     :root[data-theme=sync] {
+//         @include mixins.unfold-theme-map(highContrast.$map);
+//     }
+// }
