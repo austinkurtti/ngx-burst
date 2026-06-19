@@ -10,7 +10,9 @@ npm install @austinkurtti/ngx-burst
 
 ### Provide
 
-In order to properly initialize each Directive/Component in the library, add the `provideNgxBurst()` function to the providers array in the app's root `ApplicationConfig`. Without this, some controls may not work or appear as expected.
+To properly initialize ngx-burst, add the `provideNgxBurst()` function to the providers array in the app's root `ApplicationConfig`. This will accomplish the following:
+- Initializes the ThemeService and applies a saved theme from local storage, if it exists. If there is no saved theme, the "light" theme will be applied.
+- Adds the necessary FontAwesome icons to the app's FaIconLibrary. This ensure some Components will appear as expected.
 
 ```ts
 import { provideNgxBurst } from '@austinkurtti/ngx-burst/core';
@@ -45,7 +47,13 @@ import { NgxbButtonDirective } from '@austinkurtti/ngx-burst/button';
 
 ### Style
 
-Directives and Components will be unstyled by default, but ngx-burst does provide theme mixins to allow customization. You can include the base theme to apply styles application-wide or component-specific themes for more control. Note that the component-specific theme mixins are _not_ reliant on the base theme.
+#### Reset
+
+Browsers can have different opinions on how standard HTML elements appear and behave. Use the reset mixin to normalize much of this behavior and establish a more consistent baseline.
+
+#### Theme
+
+Directives and Components will be unstyled by default, but ngx-burst does provide a base theme. To apply it, include the theme mixin in the app's root stylesheet.
 
 ```scss
 @use '@austinkurtti/ngx-burst' as ngxb;
@@ -53,24 +61,24 @@ Directives and Components will be unstyled by default, but ngx-burst does provid
 ...
 
 @include ngxb.theme();
-
-@include ngxb.accordion-theme();
-@include ngxb.button-theme();
 ```
 
-Theme mixins also accept an override map, allowing precision customization of individual styles.
+The theme mixin accepts an override map, allowing precise customization of individual styles app-wide or per-component. Overrides can be specified for any theme.
 
 ```scss
-// Overriding the top level theme will customize the base styles for the whole library
 @include ngxb.theme((
-    'color-primary': 'red'
-));
-
-// Overriding a component-specific theme will customize the styles for just that component
-@include ngxb.button-theme((
-    'color-primary': 'green'
+    'light': (
+        'button': (
+            'color-primary': 'orange'
+        )
+    ),
+    'dark': (
+        'checkbox': (
+            'color-checked': 'pink'
+        )
+    )
 ));
 ```
 
 > [!NOTE]
-> Component-specific theme mixins are _not_ reliant on the base theme. They can be used independently without the base theme ever being included.
+> Any values passed to the override map that don't match existing values will still be declared as CSS vars.
