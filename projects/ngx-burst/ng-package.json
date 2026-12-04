@@ -6,7 +6,7 @@
     },
     "assets": [
         "_index.scss",
-        "src/styles/*.scss",
+        "src/styles/**/*.scss",
         "**/src/_styles.scss"
     ]
 }
