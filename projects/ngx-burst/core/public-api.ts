@@ -3,4 +3,5 @@
  */
 
 export * from './provide-ngx-burst';
+export * from './theme.service';
 

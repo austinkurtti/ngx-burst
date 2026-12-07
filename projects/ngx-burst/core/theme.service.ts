@@ -9,7 +9,7 @@ export enum ThemeSettings {
 @Injectable({
     providedIn: 'root'
 })
-export class ThemeService {
+export class NgxbThemeService {
     private readonly _localStoragePrefix = 'theme';
 
     public syncWithBrowser = signal(false);

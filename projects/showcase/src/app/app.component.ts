@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { NgxbAccordionContentDirective, NgxbAccordionGroupDirective, NgxbAccordionHeaderDirective } from '@austinkurtti/ngx-burst/accordion';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbCheckboxComponent } from '@austinkurtti/ngx-burst/checkbox';
+import { NgxbThemeService } from '@austinkurtti/ngx-burst/core';
 import { NgxbDialogOpenerDirective, NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition, NgxbMenuWidth } from '@austinkurtti/ngx-burst/menu';
 import { NgxbRadioGroupComponent, NgxbRadioOption } from '@austinkurtti/ngx-burst/radio';
@@ -37,6 +38,8 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
     ]
 })
 export class AppComponent {
+    public darkTheme = false;
+
     public accordionFullCollapsible = true;
     public accordionMultiExpandable = false;
     public checkboxDisabledValue = true;
@@ -89,9 +92,14 @@ export class AppComponent {
 
     private _dialogService = inject(NgxbDialogService);
     private _iconLib = inject(FaIconLibrary);
+    private _themeService = inject(NgxbThemeService);
 
     public ngOnInit(): void {
         this._iconLib.addIcons(faTriangleExclamation);
+    }
+
+    public toggleTheme(): void {
+        this._themeService.theme.set(this.darkTheme ? 'dark' : 'light');
     }
 
     public dialogSizeChange(event: Event): void {
