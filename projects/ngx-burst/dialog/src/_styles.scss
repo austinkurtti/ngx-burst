@@ -4,165 +4,166 @@
 @use '../../src/styles/variables' as vars;
 
 @keyframes ngxbDialogAppear {
-    0% {
-        opacity: 0;
-        transform: translateY(vars.$core-size * -2);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  0% {
+    opacity: 0;
+    transform: translateY(vars.$core-size * -2);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 dialog {
-    align-items: center;
-    background-color: var(--ngxb-dialog-color-mask);
-    border: none;
-    height: 100vh;
-    justify-content: center;
-    left: 0;
-    margin: 0;
-    opacity: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding: 0;
-    position: fixed;
-    top: 0;
-    width: 100vw;
-    z-index: var(--ngxb-dialog-z-index);
+  align-items: center;
+  background-color: var(--ngxb-dialog-color-mask);
+  border: none;
+  height: 100vh;
+  justify-content: center;
+  left: 0;
+  margin: 0;
+  opacity: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  position: fixed;
+  top: 0;
+  width: 100vw;
+  z-index: var(--ngxb-dialog-z-index);
 
-    &[open] {
-        display: flex;
-        flex-direction: column;
-        opacity: 1;
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+  }
+
+  &.minimal .dialog-content {
+    width: auto;
+  }
+
+  &.fullscreen .dialog-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+
+    .dialog-body {
+      flex-grow: 1;
+      max-height: none;
+    }
+  }
+
+  .dialog-content {
+    animation: ngxbDialogAppear ease-in .2s;
+    background-color: var(--ngxb-dialog-color-background);
+    border-radius: math.div(vars.$core-size, 4);
+    box-shadow: var(--ngxb-dialog-box-shadow);
+    color: var(--ngxb-dialog-color-on-background);
+
+    .dialog-header {
+      display: flex;
+      margin: 0;
+      padding: vars.$core-size;
     }
 
-    &.minimal .dialog-content {
-        width: auto;
+    .dialog-body {
+      margin: 0;
+      max-height: 50vh;
+      overflow: auto;
+      padding: vars.$core-size;
     }
 
-    &.fullscreen .dialog-content {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        width: 100%;
+    .dialog-actions {
+      display: flex;
+      gap: vars.$core-size;
+      margin: 0;
+      padding: vars.$core-size;
+      justify-content: end;
+    }
+  }
 
-        .dialog-body {
-            flex-grow: 1;
-            max-height: none;
-        }
+  @media (min-width: 0px) {
+    &.small .dialog-content {
+      width: 80%;
     }
 
-    .dialog-content {
-        animation: ngxbDialogAppear ease-in .2s;
-        background-color: var(--ngxb-dialog-color-background);
-        border-radius: math.div(vars.$core-size, 4);
-        box-shadow: var(--ngxb-dialog-box-shadow);
-        color: var(--ngxb-dialog-color-on-background);
-
-        .dialog-header {
-            display: flex;
-            margin: 0;
-            padding: vars.$core-size;
-        }
-
-        .dialog-body {
-            margin: 0;
-            max-height: 50vh;
-            overflow: auto;
-            padding: vars.$core-size;
-        }
-
-        .dialog-actions {
-            display: flex;
-            gap: vars.$core-size;
-            margin: 0;
-            padding: vars.$core-size;
-            justify-content: end;
-        }
+    &.medium .dialog-content {
+      width: 85%;
     }
 
-    @media (min-width: 0px) {
-        &.small .dialog-content {
-            width: 80%;
-        }
+    &.large .dialog-content {
+      width: 90%;
+    }
+  }
 
-        &.medium .dialog-content {
-            width: 85%;
-        }
-    
-        &.large .dialog-content {
-            width: 90%;
-        }
+  @media (min-width: vars.$breakpoint-sm) {
+    &.small .dialog-content {
+      width: 70%;
     }
 
-    @media (min-width: vars.$breakpoint-sm) {
-        &.small .dialog-content {
-            width: 70%;
-        }
-
-        &.medium .dialog-content {
-            width: 80%;
-        }
-    
-        &.large .dialog-content {
-            width: 90%;
-        }
+    &.medium .dialog-content {
+      width: 80%;
     }
 
-    @media (min-width: vars.$breakpoint-md) {
-        &.small .dialog-content {
-            width: 60%;
-        }
+    &.large .dialog-content {
+      width: 90%;
+    }
+  }
 
-        &.medium .dialog-content {
-            width: 75%;
-        }
-    
-        &.large .dialog-content {
-            width: 85%;
-        }
+  @media (min-width: vars.$breakpoint-md) {
+    &.small .dialog-content {
+      width: 60%;
     }
 
-    @media (min-width: vars.$breakpoint-lg) {
-        &.small .dialog-content {
-            width: 50%;
-        }
-
-        &.medium .dialog-content {
-            width: 65%;
-        }
-    
-        &.large .dialog-content {
-            width: 80%;
-        }
+    &.medium .dialog-content {
+      width: 75%;
     }
 
-    @media (min-width: vars.$breakpoint-xl) {
-        &.small .dialog-content {
-            width: 40%;
-        }
+    &.large .dialog-content {
+      width: 85%;
+    }
+  }
 
-        &.medium .dialog-content {
-            width: 55%;
-        }
-    
-        &.large .dialog-content {
-            width: 75%;
-        }
+  @media (min-width: vars.$breakpoint-lg) {
+    &.small .dialog-content {
+      width: 50%;
     }
 
-    @media (min-width: vars.$breakpoint-xxl) {
-        &.small .dialog-content {
-            width: 30%;
-        }
-
-        &.medium .dialog-content {
-            width: 45%;
-        }
-    
-        &.large .dialog-content {
-            width: 70%;
-        }
+    &.medium .dialog-content {
+      width: 65%;
     }
+
+    &.large .dialog-content {
+      width: 80%;
+    }
+  }
+
+  @media (min-width: vars.$breakpoint-xl) {
+    &.small .dialog-content {
+      width: 40%;
+    }
+
+    &.medium .dialog-content {
+      width: 55%;
+    }
+
+    &.large .dialog-content {
+      width: 75%;
+    }
+  }
+
+  @media (min-width: vars.$breakpoint-xxl) {
+    &.small .dialog-content {
+      width: 30%;
+    }
+
+    &.medium .dialog-content {
+      width: 45%;
+    }
+
+    &.large .dialog-content {
+      width: 70%;
+    }
+  }
 }

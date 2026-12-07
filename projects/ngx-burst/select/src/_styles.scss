@@ -5,103 +5,103 @@
 @use '../../src/styles//variables' as vars;
 
 ngxb-select {
-    display: flex;
-    flex-direction: column;
-    position: relative;
+  display: flex;
+  flex-direction: column;
+  position: relative;
 
-    &.disabled {
-        cursor: not-allowed;
-
-        label {
-            color: var(--ngxb-select-color-disabled);
-            cursor: not-allowed;
-        }
-    }
+  &.disabled {
+    cursor: not-allowed;
 
     label {
-        padding-bottom: math.div(vars.$core-size, 4);
+      color: var(--ngxb-select-color-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  label {
+    padding-bottom: math.div(vars.$core-size, 4);
+  }
+
+  button[ngxbmenu].default {
+    background-color: var(--ngxb-select-color-background);
+    border-color: var(--ngxb-select-color-border);
+    border-radius: math.div(vars.$core-size, 4);
+    border-style: solid;
+    border-width: math.div(vars.$core-size, 8);
+    box-sizing: border-box;
+    font-size: vars.$font-size;
+    font-weight: normal;
+    height: vars.$core-size * 2;
+    overflow: hidden;
+    padding-block: math.div(vars.$core-size, 4);
+    padding-inline: math.div(vars.$core-size, 2) (vars.$core-size * 2.5);
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ngxb-select-color-background-hover);
     }
 
-    button[ngxbmenu].default {
-        background-color: var(--ngxb-select-color-background);
-        border-color: var(--ngxb-select-color-border);
-        border-radius: math.div(vars.$core-size, 4);
-        border-style: solid;
-        border-width: math.div(vars.$core-size, 8);
-        box-sizing: border-box;
-        font-size: vars.$font-size;
-        font-weight: normal;
-        height: vars.$core-size * 2;
-        overflow: hidden;
-        padding-block: math.div(vars.$core-size, 4);
-        padding-inline: math.div(vars.$core-size, 2) (vars.$core-size * 2.5);
-        text-align: start;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-
-        &:hover:not(:disabled) {
-            background-color: var(--ngxb-select-color-background-hover);
-        }
-
-        &:active:not(:disabled) {
-            background-color: var(--ngxb-select-color-background-active);
-        }
-
-        &:disabled {
-            border-color: var(--ngxb-select-color-disabled);
-            color: var(--ngxb-select-color-disabled);
-
-            .selected-option.placeholder {
-                color: var(--ngxb-select-color-disabled);
-            }
-        }
-
-        &:focus-visible {
-            outline-offset: calc(var(--ngxb-unit) / -8);
-        }
-
-        .selected-option.placeholder {
-            color: var(--ngxb-select-color-placeholder);
-            font-style: italic;
-        }
+    &:active:not(:disabled) {
+      background-color: var(--ngxb-select-color-background-active);
     }
 
-    fa-icon {
-        align-items: center;
-        bottom: math.div(vars.$core-size, 8);
-        display: flex;
-        height: calc((vars.$core-size * 2) - math.div(vars.$core-size, 4));
-        position: absolute;
-        right: math.div(vars.$core-size, 8);
-        width: calc((vars.$core-size * 2) - math.div(vars.$core-size, 4));
+    &:disabled {
+      border-color: var(--ngxb-select-color-disabled);
+      color: var(--ngxb-select-color-disabled);
+
+      .selected-option.placeholder {
+        color: var(--ngxb-select-color-disabled);
+      }
     }
 
-    [role=menu] {
-        [role=menuitem] {
-            background-color: var(--ngxb-select-color-option-background);
+    &:focus-visible {
+      outline-offset: calc(var(--ngxb-unit) / -8);
+    }
 
-            &:not(.disabled) {
-                &:hover {
-                    background-color: var(--ngxb-select-color-option-background-hover);
-                }
+    .selected-option.placeholder {
+      color: var(--ngxb-select-color-placeholder);
+      font-style: italic;
+    }
+  }
 
-                &:active {
-                    background-color: var(--ngxb-select-color-option-background-active);
-                }
+  fa-icon {
+    align-items: center;
+    bottom: math.div(vars.$core-size, 8);
+    display: flex;
+    height: calc((vars.$core-size * 2) - math.div(vars.$core-size, 4));
+    position: absolute;
+    right: math.div(vars.$core-size, 8);
+    width: calc((vars.$core-size * 2) - math.div(vars.$core-size, 4));
+  }
 
-                &.selected {
-                    background-color: var(--ngxb-select-color-option-selected-background);
-                    color: var(--ngxb-select-color-on-option-selected-background);
+  [role=menu] {
+    [role=menuitem] {
+      background-color: var(--ngxb-select-color-option-background);
 
-                    &:hover {
-                        background-color: var(--ngxb-select-color-option-selected-background-hover);
-                    }
-
-                    &:active {
-                        background-color: var(--ngxb-select-color-option-selected-background-active);
-                    }
-                }
-            }
+      &:not(.disabled) {
+        &:hover {
+          background-color: var(--ngxb-select-color-option-background-hover);
         }
+
+        &:active {
+          background-color: var(--ngxb-select-color-option-background-active);
+        }
+
+        &.selected {
+          background-color: var(--ngxb-select-color-option-selected-background);
+          color: var(--ngxb-select-color-on-option-selected-background);
+
+          &:hover {
+            background-color: var(--ngxb-select-color-option-selected-background-hover);
+          }
+
+          &:active {
+            background-color: var(--ngxb-select-color-option-selected-background-active);
+          }
+        }
+      }
     }
+  }
 }

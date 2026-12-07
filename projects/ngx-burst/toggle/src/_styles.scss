@@ -4,109 +4,110 @@
 @use '../../src/styles//variables' as vars;
 
 ngxb-toggle {
-    &.disabled {
-        opacity: .5;
+  &.disabled {
+    opacity: .5;
 
-        span, .toggle-container {
-            cursor: not-allowed;
-        }
+    span,
+    .toggle-container {
+      cursor: not-allowed;
+    }
+  }
+
+  .flex-container {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+
+    .label-container {
+      margin-inline-end: vars.$core-size;
+
+      span {
+        cursor: pointer;
+      }
+
+      fa-icon {
+        margin-inline-start: calc(#{vars.$core-size} / 2);
+      }
     }
 
-    .flex-container {
+    .toggle-container {
+      cursor: pointer;
+      position: relative;
+
+      &.off {
+        .toggle-background {
+          background-color: var(--ngxb-toggle-color-background-off);
+        }
+
+        .toggle-foreground {
+          left: math.div(vars.$core-size, 4);
+        }
+      }
+
+      &.on {
+        .toggle-background {
+          background-color: var(--ngxb-toggle-color-background-on);
+        }
+
+        .toggle-foreground {
+          left: vars.$core-size * 3.25;
+        }
+      }
+
+      .toggle-background {
         align-items: center;
+        border-radius: vars.$core-size;
         display: flex;
         justify-content: space-between;
+        padding: math.div(vars.$core-size, 2);
+        transition-duration: vars.$color-transition-duration;
+        transition-property: background-color;
+        transition-timing-function: vars.$transition-timing-function;
+        width: vars.$core-size * 5;
 
-        .label-container {
-            margin-inline-end: vars.$core-size;
-
-            span {
-                cursor: pointer;
-            }
-
-            fa-icon {
-                margin-inline-start: calc(#{vars.$core-size} / 2);
-            }
+        @media (prefers-reduced-motion) {
+          transition: none;
         }
 
-        .toggle-container {
-            cursor: pointer;
-            position: relative;
+        fa-icon {
+          display: flex;
 
-            &.off {
-                .toggle-background {
-                    background-color: var(--ngxb-toggle-color-background-off);
-                }
+          &:first-child {
+            color: var(--ngxb-toggle-color-on-background-on);
+            height: vars.$core-size;
+            width: vars.$core-size;
+          }
 
-                .toggle-foreground {
-                    left: math.div(vars.$core-size, 4);
-                }
-            }
-
-            &.on {
-                .toggle-background {
-                    background-color: var(--ngxb-toggle-color-background-on);
-                }
-
-                .toggle-foreground {
-                    left: vars.$core-size * 3.25;
-                }
-            }
-
-            .toggle-background {
-                align-items: center;
-                border-radius: vars.$core-size;
-                display: flex;
-                justify-content: space-between;
-                padding: math.div(vars.$core-size, 2);
-                transition-duration: vars.$color-transition-duration;
-                transition-property: background-color;
-                transition-timing-function: vars.$transition-timing-function;
-                width: vars.$core-size * 5;
-
-                @media (prefers-reduced-motion) {
-                    transition: none;
-                }
-
-                fa-icon {
-                    display: flex;
-
-                    &:first-child {
-                        color: var(--ngxb-toggle-color-on-background-on);
-                        height: vars.$core-size;
-                        width: vars.$core-size;
-                    }
-
-                    &:last-child {
-                        color: var(--ngxb-color-on-background-off);
-                        height: vars.$core-size;
-                        width: vars.$core-size;
-                    }
-                }
-            }
-
-            .toggle-foreground {
-                background-color: var(--ngxb-toggle-color-foreground);
-                border-radius: vars.$core-size;
-                height: vars.$core-size * 1.5;
-                position: absolute;
-                top: math.div(vars.$core-size, 4);
-                transition-duration: vars.$motion-transition-duration;
-                transition-property: left;
-                transition-timing-function: vars.$transition-timing-function;
-                width: vars.$core-size * 1.5;
-
-                @media (prefers-reduced-motion) {
-                    transition: none;
-                }
-            }
+          &:last-child {
+            color: var(--ngxb-color-on-background-off);
+            height: vars.$core-size;
+            width: vars.$core-size;
+          }
         }
-    }
+      }
 
-    p {
-        font-size: vars.$font-size * .8;
-        font-style: italic;
-        line-height: vars.$font-size;
-        margin: 0;
+      .toggle-foreground {
+        background-color: var(--ngxb-toggle-color-foreground);
+        border-radius: vars.$core-size;
+        height: vars.$core-size * 1.5;
+        position: absolute;
+        top: math.div(vars.$core-size, 4);
+        transition-duration: vars.$motion-transition-duration;
+        transition-property: left;
+        transition-timing-function: vars.$transition-timing-function;
+        width: vars.$core-size * 1.5;
+
+        @media (prefers-reduced-motion) {
+          transition: none;
+        }
+      }
     }
+  }
+
+  p {
+    font-size: vars.$font-size * .8;
+    font-style: italic;
+    line-height: vars.$font-size;
+    margin: 0;
+  }
 }

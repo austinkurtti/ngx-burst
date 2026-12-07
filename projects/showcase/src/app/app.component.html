@@ -1,237 +1,225 @@
 <header class="flex items-center justify-between p-4">
-    <h1 class="mb-0">ngx-burst Showcase</h1>
-    <ngxb-toggle label="Dark theme" [(ngModel)]="darkTheme" (ngModelChange)="toggleTheme()"></ngxb-toggle>
+  <h1 class="mb-0">ngx-burst Showcase</h1>
+  <ngxb-toggle label="Dark theme" [(ngModel)]="darkTheme" (ngModelChange)="toggleTheme()"></ngxb-toggle>
 </header>
 
 <main class="flex justify-center">
-    <div class="container">
-        <h2>Element Resets</h2>
-        <section id="resets" class="flex flex-col gap-8">
-            <div>
-                <h3>Headings</h3>
-                <h1>Heading 1</h1>
-                <h2>Heading 2</h2>
-                <h3>Heading 3</h3>
-                <h4>Heading 4</h4>
-                <h5>Heading 5</h5>
-                <h6>Heading 6</h6>
+  <div class="container">
+    <h2>Element Resets</h2>
+    <section id="resets" class="flex flex-col gap-8">
+      <div>
+        <h3>Headings</h3>
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+        <h4>Heading 4</h4>
+        <h5>Heading 5</h5>
+        <h6>Heading 6</h6>
+      </div>
+
+      <div>
+        <h3>Paragraphs</h3>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+          magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+          consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id
+          est laborum.
+        </p>
+      </div>
+
+      <div>
+        <h3>Links</h3>
+        <a href="#">Basic link</a>
+      </div>
+
+      <div>
+        <h3>Lists</h3>
+        <div class="flex gap-8">
+          <div>
+            <h4 class="mb-2">Unordered</h4>
+            <ul>
+              <li>First item</li>
+              <li>Second item</li>
+              <li>Third item</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="mb-2">Ordered</h4>
+            <ol>
+              <li>First item</li>
+              <li>Second item</li>
+              <li>Third item</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Keyboard</h3>
+        <p>To install packages, run the <kbd>npm install</kbd> command.<br>Use <kbd>Ctrl + S</kbd> to save your progress.</p>
+      </div>
+    </section>
+
+    <h2>Accordion</h2>
+    <section id="accordion">
+      <div class="mb-4">
+        <ngxb-checkbox [(ngModel)]="accordionFullCollapsible">Full collapsible</ngxb-checkbox>
+        <ngxb-checkbox class="ms-4" [(ngModel)]="accordionMultiExpandable">Multi expandable</ngxb-checkbox>
+      </div>
+      <div ngxbAccordionGroup [fullCollapsible]="accordionFullCollapsible" [multiExpandable]="accordionMultiExpandable">
+        <div ngxbAccordionHeader #firstHeader="ngxbAccordionHeader" contentId="first">
+          <span>First</span>
+          <i class="fas" [class.fa-minus]="firstHeader.contentExpanded()" [class.fa-plus]="!firstHeader.contentExpanded()"></i>
+        </div>
+        <p ngxbAccordionContent contentId="first">
+          <span>First content</span>
+        </p>
+        <div ngxbAccordionHeader #secondHeader="ngxbAccordionHeader" contentId="second">
+          <span>Second</span>
+          <i class="fas" [class.fa-minus]="secondHeader.contentExpanded()" [class.fa-plus]="!secondHeader.contentExpanded()"></i>
+        </div>
+        <p ngxbAccordionContent contentId="second">
+          <span>Second content</span>
+        </p>
+        <div ngxbAccordionHeader #thirdHeader="ngxbAccordionHeader" contentId="third">
+          <span>Third</span>
+          <i class="fas" [class.fa-minus]="thirdHeader.contentExpanded()" [class.fa-plus]="!thirdHeader.contentExpanded()"></i>
+        </div>
+        <p ngxbAccordionContent contentId="third">
+          <span>Third content</span>
+        </p>
+      </div>
+    </section>
+
+    <h2>Button</h2>
+    <section id="button">
+      <button ngxbButton>Default</button>
+      <button ngxbButton class="ms-4" [type]="ButtonType.primary">Primary</button>
+      <button ngxbButton class="ms-4" [type]="ButtonType.subtle">Subtle</button>
+      <button ngxbButton class="ms-4" [type]="ButtonType.positive">Positive</button>
+      <button ngxbButton class="ms-4" [type]="ButtonType.negative">Negative</button>
+      <button ngxbButton class="ms-4" disabled>Disabled</button>
+    </section>
+
+    <h2>Checkbox</h2>
+    <section id="checkbox">
+      <ngxb-checkbox>Default</ngxb-checkbox>
+      <ngxb-checkbox class="ms-4" [disabled]="true">Disabled unchecked</ngxb-checkbox>
+      <ngxb-checkbox class="ms-4" [disabled]="true" [(ngModel)]="checkboxDisabledValue">Disabled checked</ngxb-checkbox>
+    </section>
+
+    <h2>Dialog</h2>
+    <section id="dialog" class="flex">
+      <button ngxbButton ngxbDialogOpener [openDialog]="openDialog">Open dialog</button>
+      <ngxb-select class="ms-3" style="min-width: 200px" inputId="choose-dialog-size" placeholder="Choose a size" [options]="dialogSizeOptions" [(ngModel)]="dialogSize"></ngxb-select>
+    </section>
+
+    <h2>Menu</h2>
+    <section id="menu" class="flex flex-col gap-4">
+      <div>
+        <button ngxbButton ngxbMenu>
+          <span>Basic menu</span>
+          <ng-template #menuContent>
+            <div ngxbMenuContent>
+              <div ngxbMenuItem>Menu item one</div>
+              <div ngxbMenuItem>Menu item two</div>
+              <div ngxbMenuItem>Menu item three</div>
             </div>
-
-            <div>
-                <h3>Paragraphs</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          </ng-template>
+        </button>
+        <button ngxbButton ngxbMenu class="ms-4">
+          <span>Disabled item</span>
+          <ng-template #menuContent>
+            <div ngxbMenuContent>
+              <div ngxbMenuItem>Menu item one</div>
+              <div ngxbMenuItem [disabled]="true">Menu item two</div>
+              <div ngxbMenuItem>Menu item three</div>
             </div>
-
-            <div>
-                <h3>Links</h3>
-                <a href="#">Basic link</a>
+          </ng-template>
+        </button>
+      </div>
+      <div class="flex">
+        <button ngxbButton ngxbMenu [menuPosition]="menuPosition">
+          <span>Positioned menu</span>
+          <ng-template #menuContent>
+            <div ngxbMenuContent>
+              <div ngxbMenuItem>Menu item one</div>
+              <div ngxbMenuItem>Menu item two</div>
+              <div ngxbMenuItem>Menu item three</div>
             </div>
-
-            <div>
-                <h3>Lists</h3>
-                <div class="flex gap-8">
-                    <div>
-                        <h4 class="mb-2">Unordered</h4>
-                        <ul>
-                            <li>First item</li>
-                            <li>Second item</li>
-                            <li>Third item</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="mb-2">Ordered</h4>
-                        <ol>
-                            <li>First item</li>
-                            <li>Second item</li>
-                            <li>Third item</li>
-                        </ol>
-                    </div>
-                </div>
+          </ng-template>
+        </button>
+        <ngxb-select class="ms-4" style="min-width: 200px" inputId="choose-menu-position" placeholder="Choose a position" [options]="menuPositionOptions" [(ngModel)]="menuPosition"></ngxb-select>
+      </div>
+      <div class="flex">
+        <button ngxbButton ngxbMenu [menuWidth]="menuWidth">
+          <span>Sized menu</span>
+          <ng-template #menuContent>
+            <div ngxbMenuContent>
+              <div ngxbMenuItem>Menu item one</div>
+              <div ngxbMenuItem>Menu item two</div>
+              <div ngxbMenuItem>Menu item three</div>
             </div>
+          </ng-template>
+        </button>
+        <ngxb-select class="ms-4" style="min-width: 200px" inputId="choose-menu-width" placeholder="Choose a width" [options]="menuWidthOptions" [(ngModel)]="menuWidth"></ngxb-select>
+      </div>
+    </section>
 
-            <div>
-                <h3>Keyboard</h3>
-                <p>To install packages, run the <kbd>npm install</kbd> command.<br>Use <kbd>Ctrl + S</kbd> to save your progress.</p>
-            </div>
-        </section>
+    <h2>Radio</h2>
+    <section id="radio" class="flex flex-col gap-4">
+      <ngxb-radio-group name="basic-radio-group" [options]="radioOptions"></ngxb-radio-group>
+      <ngxb-radio-group name="labeled-radio-group" label="Label goes here" [options]="radioOptions"></ngxb-radio-group>
+      <ngxb-radio-group name="disabled-radio-group" label="Disabled" [options]="radioOptions" [disabled]="true" [(ngModel)]="radioDisabledValue"></ngxb-radio-group>
+      <ngxb-radio-group name="vertical-radio-group" label="Vertical" [options]="radioOptions" [vertical]="true"></ngxb-radio-group>
+    </section>
 
-        <h2>Accordion</h2>
-        <section id="accordion">
-            <div class="mb-4">
-                <ngxb-checkbox [(ngModel)]="accordionFullCollapsible">Full collapsible</ngxb-checkbox>
-                <ngxb-checkbox class="ms-4" [(ngModel)]="accordionMultiExpandable">Multi expandable</ngxb-checkbox>
-            </div>
-            <div ngxbAccordionGroup [fullCollapsible]="accordionFullCollapsible" [multiExpandable]="accordionMultiExpandable">
-                <div ngxbAccordionHeader
-                    #firstHeader="ngxbAccordionHeader"
-                    contentId="first"
-                >
-                    <span>First</span>
-                    <i class="fas"
-                        [class.fa-minus]="firstHeader.contentExpanded()"
-                        [class.fa-plus]="!firstHeader.contentExpanded()"
-                    ></i>
-                </div>
-                <p ngxbAccordionContent contentId="first">
-                    <span>First content</span>
-                </p>
-                <div ngxbAccordionHeader
-                    #secondHeader="ngxbAccordionHeader"
-                    contentId="second"
-                >
-                    <span>Second</span>
-                    <i class="fas"
-                        [class.fa-minus]="secondHeader.contentExpanded()"
-                        [class.fa-plus]="!secondHeader.contentExpanded()"
-                    ></i>
-                </div>
-                <p ngxbAccordionContent contentId="second">
-                    <span>Second content</span>
-                </p>
-                <div ngxbAccordionHeader
-                    #thirdHeader="ngxbAccordionHeader"
-                    contentId="third"
-                >
-                    <span>Third</span>
-                    <i class="fas"
-                        [class.fa-minus]="thirdHeader.contentExpanded()"
-                        [class.fa-plus]="!thirdHeader.contentExpanded()"
-                    ></i>
-                </div>
-                <p ngxbAccordionContent contentId="third">
-                    <span>Third content</span>
-                </p>
-            </div>
-        </section>
+    <h2>Select</h2>
+    <section id="select" class="flex flex-col gap-4">
+      <ngxb-select inputId="select-basic" [options]="selectOptions"></ngxb-select>
+      <ngxb-select inputId="select-with-label-and-placeholder" label="Label goes here" placeholder="This is the placeholder" [options]="selectOptions"></ngxb-select>
+      <ngxb-select inputId="select-disabled" label="Disabled" [options]="selectOptions" [disabled]="true" [(ngModel)]="selectDisabledValue"></ngxb-select>
+    </section>
 
-        <h2>Button</h2>
-        <section id="button">
-            <button ngxbButton>Default</button>
-            <button ngxbButton class="ms-4" [type]="ButtonType.primary">Primary</button>
-            <button ngxbButton class="ms-4" [type]="ButtonType.subtle">Subtle</button>
-            <button ngxbButton class="ms-4" [type]="ButtonType.positive">Positive</button>
-            <button ngxbButton class="ms-4" [type]="ButtonType.negative">Negative</button>
-            <button ngxbButton class="ms-4" disabled>Disabled</button>
-        </section>
+    <h2>Text</h2>
+    <section id="text" class="flex flex-col gap-4">
+      <ngxb-text inputId="text-basic"></ngxb-text>
+      <ngxb-text inputId="text-with-label-placeholder" label="Label goes here" placeholder="This is the placeholder"></ngxb-text>
+      <ngxb-text inputId="text-with-icon-button" label="Button after input" [maxLength]="1000" [buttonIcon]="['fas', 'triangle-exclamation']" (buttonClick)="alert('Button clicked!')"></ngxb-text>
+      <ngxb-text inputId="text-disabled" label="Disabled" [disabled]="true" [buttonIcon]="['fas', 'triangle-exclamation']" [(ngModel)]="textValue" (buttonClick)="alert('This should not happen')"></ngxb-text>
+    </section>
 
-        <h2>Checkbox</h2>
-        <section id="checkbox">
-            <ngxb-checkbox>Default</ngxb-checkbox>
-            <ngxb-checkbox class="ms-4" [disabled]="true">Disabled unchecked</ngxb-checkbox>
-            <ngxb-checkbox class="ms-4" [disabled]="true" [(ngModel)]="checkboxDisabledValue">Disabled checked</ngxb-checkbox>
-        </section>
+    <h2>Toggle</h2>
+    <section id="toggle" class="flex flex-col gap-4">
+      <ngxb-toggle label="Default"></ngxb-toggle>
+      <ngxb-toggle label="Start toggled" [(ngModel)]="toggleValue"></ngxb-toggle>
+      <ngxb-toggle label="Disabled" [disabled]="true"></ngxb-toggle>
+      <ngxb-toggle label="With description" description="This is a more detailed description explaining what the toggle controls"></ngxb-toggle>
+      <ngxb-toggle label="With description in tooltip" description="This is a more detailed description explaining what the toggle controls, but inside a tooltip" [descriptionAsTooltip]="true"></ngxb-toggle>
+    </section>
 
-        <h2>Dialog</h2>
-        <section id="dialog" class="flex">
-            <button ngxbButton ngxbDialogOpener [openDialog]="openDialog">Open dialog</button>
-            <ngxb-select class="ms-3" style="min-width: 200px" inputId="choose-dialog-size" placeholder="Choose a size" [options]="dialogSizeOptions" [(ngModel)]="dialogSize"></ngxb-select>
-        </section>
-
-        <h2>Menu</h2>
-        <section id="menu" class="flex flex-col gap-4">
-            <div>
-                <button ngxbButton ngxbMenu>
-                    <span>Basic menu</span>
-                    <ng-template #menuContent>
-                        <div ngxbMenuContent>
-                            <div ngxbMenuItem>Menu item one</div>
-                            <div ngxbMenuItem>Menu item two</div>
-                            <div ngxbMenuItem>Menu item three</div>
-                        </div>
-                    </ng-template>
-                </button>
-                <button ngxbButton ngxbMenu class="ms-4">
-                    <span>Disabled item</span>
-                    <ng-template #menuContent>
-                        <div ngxbMenuContent>
-                            <div ngxbMenuItem>Menu item one</div>
-                            <div ngxbMenuItem [disabled]="true">Menu item two</div>
-                            <div ngxbMenuItem>Menu item three</div>
-                        </div>
-                    </ng-template>
-                </button>
-            </div>
-            <div class="flex">
-                <button ngxbButton ngxbMenu [menuPosition]="menuPosition">
-                    <span>Positioned menu</span>
-                    <ng-template #menuContent>
-                        <div ngxbMenuContent>
-                            <div ngxbMenuItem>Menu item one</div>
-                            <div ngxbMenuItem>Menu item two</div>
-                            <div ngxbMenuItem>Menu item three</div>
-                        </div>
-                    </ng-template>
-                </button>
-                <ngxb-select class="ms-4" style="min-width: 200px" inputId="choose-menu-position" placeholder="Choose a position" [options]="menuPositionOptions" [(ngModel)]="menuPosition"></ngxb-select>
-            </div>
-            <div class="flex">
-                <button ngxbButton ngxbMenu [menuWidth]="menuWidth">
-                    <span>Sized menu</span>
-                    <ng-template #menuContent>
-                        <div ngxbMenuContent>
-                            <div ngxbMenuItem>Menu item one</div>
-                            <div ngxbMenuItem>Menu item two</div>
-                            <div ngxbMenuItem>Menu item three</div>
-                        </div>
-                    </ng-template>
-                </button>
-                <ngxb-select class="ms-4" style="min-width: 200px" inputId="choose-menu-width" placeholder="Choose a width" [options]="menuWidthOptions" [(ngModel)]="menuWidth"></ngxb-select>
-            </div>
-        </section>
-
-        <h2>Radio</h2>
-        <section id="radio" class="flex flex-col gap-4">
-            <ngxb-radio-group name="basic-radio-group" [options]="radioOptions"></ngxb-radio-group>
-            <ngxb-radio-group name="labeled-radio-group" label="Label goes here" [options]="radioOptions"></ngxb-radio-group>
-            <ngxb-radio-group name="disabled-radio-group" label="Disabled" [options]="radioOptions" [disabled]="true" [(ngModel)]="radioDisabledValue"></ngxb-radio-group>
-            <ngxb-radio-group name="vertical-radio-group" label="Vertical" [options]="radioOptions" [vertical]="true"></ngxb-radio-group>
-        </section>
-
-        <h2>Select</h2>
-        <section id="select" class="flex flex-col gap-4">
-            <ngxb-select inputId="select-basic" [options]="selectOptions"></ngxb-select>
-            <ngxb-select inputId="select-with-label-and-placeholder" label="Label goes here" placeholder="This is the placeholder" [options]="selectOptions"></ngxb-select>
-            <ngxb-select inputId="select-disabled" label="Disabled" [options]="selectOptions" [disabled]="true" [(ngModel)]="selectDisabledValue"></ngxb-select>
-        </section>
-
-        <h2>Text</h2>
-        <section id="text" class="flex flex-col gap-4">
-            <ngxb-text inputId="text-basic"></ngxb-text>
-            <ngxb-text inputId="text-with-label-placeholder" label="Label goes here" placeholder="This is the placeholder"></ngxb-text>
-            <ngxb-text inputId="text-with-icon-button" label="Button after input" [maxLength]="1000" [buttonIcon]="['fas', 'triangle-exclamation']" (buttonClick)="alert('Button clicked!')"></ngxb-text>
-            <ngxb-text inputId="text-disabled" label="Disabled" [disabled]="true" [buttonIcon]="['fas', 'triangle-exclamation']" [(ngModel)]="textValue" (buttonClick)="alert('This should not happen')"></ngxb-text>
-        </section>
-
-        <h2>Toggle</h2>
-        <section id="toggle" class="flex flex-col gap-4">
-            <ngxb-toggle label="Default"></ngxb-toggle>
-            <ngxb-toggle label="Start toggled" [(ngModel)]="toggleValue"></ngxb-toggle>
-            <ngxb-toggle label="Disabled" [disabled]="true"></ngxb-toggle>
-            <ngxb-toggle label="With description" description="This is a more detailed description explaining what the toggle controls"></ngxb-toggle>
-            <ngxb-toggle label="With description in tooltip" description="This is a more detailed description explaining what the toggle controls, but inside a tooltip" [descriptionAsTooltip]="true"></ngxb-toggle>
-        </section>
-
-        <h2>Tooltip</h2>
-        <section id="tooltip" class="flex flex-col gap-4">
-            <div>
-                <h3>Directions</h3>
-                <div class="flex gap-4">
-                    <div ngxbTooltip [tooltipContent]="'Tooltip on top'">Top</div>
-                    <div ngxbTooltip [tooltipContent]="'Tooltip on right'" [tooltipPosition]="TooltipPosition.right">Right</div>
-                    <div ngxbTooltip [tooltipContent]="'Tooltip on bottom'" [tooltipPosition]="TooltipPosition.bottom">Bottom</div>
-                    <div ngxbTooltip [tooltipContent]="'Tooltip on left'" [tooltipPosition]="TooltipPosition.left">Left</div>
-                </div>
-            </div>
-            <div>
-                <h3>Features</h3>
-                <ngxb-checkbox class="mb-4" [(ngModel)]="tooltipEnabled">Enabled</ngxb-checkbox>
-                <div class="flex gap-4">
-                    <div ngxbTooltip [tooltipContent]="'Can you see me now?'" [tooltipEnabled]="tooltipEnabled">Enabled/Disabled</div>
-                    <div ngxbTooltip [tooltipContent]="'Gotta go fast'" [tooltipDelay]="0">No delay</div>
-                    <div ngxbTooltip [tooltipContent]="'Feeling lazy'" [tooltipDelay]="3000">3 second delay</div>
-                    <div ngxbTooltip [tooltipContent]="'TODO'">Rich content</div>
-                </div>
-            </div>
-        </section>
-    </div>
+    <h2>Tooltip</h2>
+    <section id="tooltip" class="flex flex-col gap-4">
+      <div>
+        <h3>Directions</h3>
+        <div class="flex gap-4">
+          <div ngxbTooltip [tooltipContent]="'Tooltip on top'">Top</div>
+          <div ngxbTooltip [tooltipContent]="'Tooltip on right'" [tooltipPosition]="TooltipPosition.right">Right</div>
+          <div ngxbTooltip [tooltipContent]="'Tooltip on bottom'" [tooltipPosition]="TooltipPosition.bottom">Bottom</div>
+          <div ngxbTooltip [tooltipContent]="'Tooltip on left'" [tooltipPosition]="TooltipPosition.left">Left</div>
+        </div>
+      </div>
+      <div>
+        <h3>Features</h3>
+        <ngxb-checkbox class="mb-4" [(ngModel)]="tooltipEnabled">Enabled</ngxb-checkbox>
+        <div class="flex gap-4">
+          <div ngxbTooltip [tooltipContent]="'Can you see me now?'" [tooltipEnabled]="tooltipEnabled">Enabled/Disabled</div>
+          <div ngxbTooltip [tooltipContent]="'Gotta go fast'" [tooltipDelay]="0">No delay</div>
+          <div ngxbTooltip [tooltipContent]="'Feeling lazy'" [tooltipDelay]="3000">3 second delay</div>
+          <div ngxbTooltip [tooltipContent]="'TODO'">Rich content</div>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>

@@ -20,11 +20,11 @@ import { provideNgxBurst } from '@austinkurtti/ngx-burst/core';
 ...
 
 bootstrapApplication(AppComponent, {
+  ...
+  providers: [
     ...
-    providers: [
-        ...
-        provideNgxBurst()
-    ]
+    provideNgxBurst()
+  ]
 })
 ```
 
@@ -39,9 +39,9 @@ import { NgxbButtonDirective } from '@austinkurtti/ngx-burst/button';
 
 @Component({
 	...
-    imports: [
-        NgxbButtonDirective
-    ]
+  imports: [
+    NgxbButtonDirective
+  ]
 })
 ```
 
@@ -67,16 +67,16 @@ The theme mixin accepts an override map, allowing precise customization of indiv
 
 ```scss
 @include ngxb.theme((
-    'light': (
-        'button': (
-            'color-primary': 'orange'
-        )
-    ),
-    'dark': (
-        'checkbox': (
-            'color-checked': 'pink'
-        )
+  'light': (
+    'button': (
+      'color-primary': 'orange'
     )
+  ),
+  'dark': (
+    'checkbox': (
+      'color-checked': 'pink'
+    )
+  )
 ));
 ```
 

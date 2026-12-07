@@ -1,13 +1,13 @@
 @use '../../variables' as vars;
 
 $map: (
-    'unit': vars.$core-size,
-    'breakpoint-sm': vars.$breakpoint-sm,
-    'breakpoint-md': vars.$breakpoint-md,
-    'breakpoint-lg': vars.$breakpoint-lg,
-    'breakpoint-xl': vars.$breakpoint-xl,
-    'breakpoint-xxl': vars.$breakpoint-xxl,
+  'unit': vars.$core-size,
+  'breakpoint-sm': vars.$breakpoint-sm,
+  'breakpoint-md': vars.$breakpoint-md,
+  'breakpoint-lg': vars.$breakpoint-lg,
+  'breakpoint-xl': vars.$breakpoint-xl,
+  'breakpoint-xxl': vars.$breakpoint-xxl,
 
-    'font-family': vars.$font-family,
-    'font-size': vars.$font-size
+  'font-family': vars.$font-family,
+  'font-size': vars.$font-size
 );

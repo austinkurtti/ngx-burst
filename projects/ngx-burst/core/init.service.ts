@@ -5,26 +5,26 @@ import { faCaretDown as fasCaretDown, faCheck as fasCheck, faCheckSquare as fasC
 import { NgxbThemeService } from './theme.service';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class NgxbInitService {
-    private _iconLib = inject(FaIconLibrary);
-    private _themeService = inject(NgxbThemeService);
+  private _iconLib = inject(FaIconLibrary);
+  private _themeService = inject(NgxbThemeService);
 
-    public init() {
-        this._themeService.init();
-        this._iconLib.addIcons(
-            // Regular
-            farCircle,
-            farCircleDot,
-            farSquare,
+  public init() {
+    this._themeService.init();
+    this._iconLib.addIcons(
+      // Regular
+      farCircle,
+      farCircleDot,
+      farSquare,
 
-            // Solid
-            fasCaretDown,
-            fasCheck,
-            fasCheckSquare,
-            fasQuestionCircle,
-            fasXmark
-        );
-    }
+      // Solid
+      fasCaretDown,
+      fasCheck,
+      fasCheckSquare,
+      fasQuestionCircle,
+      fasXmark
+    );
+  }
 }

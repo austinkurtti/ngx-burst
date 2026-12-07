@@ -16,40 +16,42 @@
 */
 
 $themes: (
-    'light': light.$map,
-    'dark': dark.$map
-    // 'high-contrast': highContrast.$map
+  'light': light.$map,
+  'dark': dark.$map
+  // 'high-contrast': highContrast.$map
 );
 
 @mixin unfold-theme-map($map, $prefix: '') {
-    @each $key, $value in $map {
-        $new-prefix: if($prefix == '', $key, '#{$prefix}-#{$key}');
+  @each $key, $value in $map {
+    $new-prefix: if($prefix =='', $key, '#{$prefix}-#{$key}');
 
-        @if type-of($value) == 'map' {
-            @include unfold-theme-map($value, $new-prefix);
-        } @else {
-            --ngxb-#{$new-prefix}: #{$value};
-        }
+    @if type-of($value)=='map' {
+      @include unfold-theme-map($value, $new-prefix);
     }
+
+    @else {
+      --ngxb-#{$new-prefix}: #{$value};
+    }
+  }
 }
 
 @mixin build($themes) {
-    @each $name, $map in $themes {
-        :root[data-theme=#{$name}] {
-            @include unfold-theme-map($map);
-        }
+  @each $name, $map in $themes {
+    :root[data-theme=#{$name}] {
+      @include unfold-theme-map($map);
+    }
+  }
+
+  // Sync mode - prefer system color scheme preference
+  :root[data-theme=sync] {
+    @media (prefers-color-scheme: light) {
+      @include unfold-theme-map(light.$map);
     }
 
-    // Sync mode - prefer system color scheme preference
-    :root[data-theme=sync] {
-        @media (prefers-color-scheme: light) {
-            @include unfold-theme-map(light.$map);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            @include unfold-theme-map(dark.$map);
-        }
+    @media (prefers-color-scheme: dark) {
+      @include unfold-theme-map(dark.$map);
     }
+  }
 }
 
 // High contrast preference overrides all other themes

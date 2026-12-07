@@ -6,8 +6,8 @@
 
 // Defines the base structural CSS vars (sizing, spacing, breakpoints) and unfolds component themes
 @mixin theme($overrides: ()) {
-    $themes: map.deep-merge(eng.$themes, $overrides);
-    @include eng.build($themes);
+  $themes: map.deep-merge(eng.$themes, $overrides);
+  @include eng.build($themes);
 }
 
 // Defines some element-specific style resets to help normalize appearance/behavior across browsers
@@ -16,73 +16,75 @@
 // - use rems instead of ems
 // - no margin-top
 @mixin reset($overrides: ()) {
-    *, *::before, *::after {
-        box-sizing: border-box;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    border-radius: calc(var(--ngxb-unit) / 8);
+    outline-color: var(--ngxb-color-focus-outline);
+    outline-offset: calc(var(--ngxb-unit) / 8);
+    outline-style: solid;
+    outline-width: calc(var(--ngxb-unit) / 8);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ngxb-color-background);
+    color: var(--ngxb-color-on-background);
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-size: var(--ngxb-unit);
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+    margin-top: 0;
+  }
+
+  p {
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  a {
+    color: var(--ngxb-color-primary);
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--ngxb-color-primary-hover);
     }
 
-    :focus-visible {
-        border-radius: calc(var(--ngxb-unit) / 8);
-        outline-color: var(--ngxb-color-focus-outline);
-        outline-offset: calc(var(--ngxb-unit) / 8);
-        outline-style: solid;
-        outline-width: calc(var(--ngxb-unit) / 8);
+    &:active {
+      color: var(--ngxb-color-primary-active);
     }
+  }
 
-    html {
-        scroll-behavior: smooth;
+  ul, ol {
+    line-height: 1.5;
+    margin: 0;
+    padding-left: calc(var(--ngxb-unit) * 1.5);
+
+    &.no-style-type {
+      list-style-type: none;
     }
+  }
 
-    body {
-        background-color: var(--ngxb-color-background);
-        color: var(--ngxb-color-on-background);
-        display: block;
-        font-family: system-ui, sans-serif;
-        font-size: var(--ngxb-unit);
-        line-height: 1;
-        margin: 0;
-        padding: 0;
-        text-align: left;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-        font-weight: bold;
-        margin-top: 0;
-    }
-
-    p {
-        line-height: 1.5;
-        margin: 0;
-    }
-
-    a {
-        color: var(--ngxb-color-primary);
-        text-decoration: underline;
-
-        &:hover {
-            color: var(--ngxb-color-primary-hover);
-        }
-
-        &:active {
-            color: var(--ngxb-color-primary-active);
-        }
-    }
-
-    ul, ol {
-        line-height: 1.5;
-        margin: 0;
-        padding-left: calc(var(--ngxb-unit) * 1.5);
-
-        &.no-style-type {
-            list-style-type: none;
-        }
-    }
-
-    kbd {
-        background-color: var(--ngxb-color-background-tertiary);
-        border-radius: calc(var(--ngxb-unit) / 4);
-        color: var(--ngxb-color-on-background-tertiary);
-        font-size: calc(var(--ngxb-unit) * .83);
-        font-weight: bold;
-        padding: calc(var(--ngxb-unit) / 8) calc(var(--ngxb-unit) / 4);
-    }
+  kbd {
+    background-color: var(--ngxb-color-background-tertiary);
+    border-radius: calc(var(--ngxb-unit) / 4);
+    color: var(--ngxb-color-on-background-tertiary);
+    font-size: calc(var(--ngxb-unit) * .83);
+    font-weight: bold;
+    padding: calc(var(--ngxb-unit) / 8) calc(var(--ngxb-unit) / 4);
+  }
 }

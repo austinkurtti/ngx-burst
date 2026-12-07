@@ -1,7 +1,7 @@
 export enum NgxbButtonType {
-    default,
-    primary,
-    subtle,
-    positive,
-    negative
+  default,
+  primary,
+  subtle,
+  positive,
+  negative
 }

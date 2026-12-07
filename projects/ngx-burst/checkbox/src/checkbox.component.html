@@ -1,10 +1,10 @@
 <label class="ngxb-checkbox" [tabindex]="disabled() ? -1 : 0" [class.disabled]="disabled()" (keydown.enter)="toggleCheck()">
-    <!-- Fake checkbox -->
-    <input type="checkbox" tabindex="-1" (change)="toggleCheck()"/>
+  <!-- Fake checkbox -->
+  <input type="checkbox" tabindex="-1" (change)="toggleCheck()"/>
 
-    <!-- Real checkbox -->
-    <fa-icon size="lg" [class.checked]="checked" [icon]="checked ? ['fas', 'check-square'] : ['far', 'square']"></fa-icon>
-    <span>
-        <ng-content></ng-content>
-    </span>
+  <!-- Real checkbox -->
+  <fa-icon size="lg" [class.checked]="checked" [icon]="checked ? ['fas', 'check-square'] : ['far', 'square']"></fa-icon>
+  <span>
+    <ng-content></ng-content>
+  </span>
 </label>

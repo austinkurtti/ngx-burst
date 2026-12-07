@@ -3,28 +3,28 @@
 @use '@austinkurtti/ngx-burst' as ngxb;
 
 header {
-    background-color: var(--ngxb-color-background-secondary);
-    margin-bottom: ngxb.$core-size * 4;
+  background-color: var(--ngxb-color-background-secondary);
+  margin-bottom: ngxb.$core-size * 4;
 }
 
 main {
-    .container > h2 {
-        color: var(--ngxb-color-primary);
+  .container>h2 {
+    color: var(--ngxb-color-primary);
+  }
+
+  section {
+    padding-bottom: ngxb.$core-size * 2;
+
+    &:last-of-type {
+      padding-bottom: ngxb.$core-size * 4;
     }
 
-    section {
-        padding-bottom: ngxb.$core-size * 2;
-
-        &:last-of-type {
-            padding-bottom: ngxb.$core-size * 4;
-        }
-
-        &#tooltip {
-            div[ngxbtooltip] {
-                border: 1px solid var(--ngxb-color-on-background);
-                border-radius: math.div(ngxb.$core-size, 4);
-                padding: ngxb.$core-size;
-            }
-        }
+    &#tooltip {
+      div[ngxbtooltip] {
+        border: 1px solid var(--ngxb-color-on-background);
+        border-radius: math.div(ngxb.$core-size, 4);
+        padding: ngxb.$core-size;
+      }
     }
+  }
 }
