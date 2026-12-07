@@ -4,19 +4,19 @@
 
 <div class="options">
     @for (opt of options(); track opt.value) {
-        <label [tabindex]="disabled() ? -1 : 0" [class.disabled]="disabled()" (keydown.enter)="selectOption(opt.value)">
+        <label [tabindex]="disabled() ? -1 : 0" [class.disabled]="disabled()" (keydown.enter)="selectOption(opt)">
             <!-- Fake radio -->
             <input type="radio"
                 tabindex="-1"
                 [name]="name()"
                 [value]="opt.value"
-                [checked]="selectedValue === opt.value"
+                [checked]="selectedValue() === opt.value"
                 [disabled]="disabled()"
-                (change)="selectOption(opt.value)"
+                (change)="selectOption(opt)"
             />
 
             <!-- Real radio -->
-            <fa-icon size="lg" [class.checked]="selectedValue === opt.value" [icon]="selectedValue === opt.value ? ['far', 'circle-dot'] : ['far', 'circle']"></fa-icon>
+            <fa-icon size="lg" [class.checked]="selectedValue() === opt.value" [icon]="selectedValue() === opt.value ? ['far', 'circle-dot'] : ['far', 'circle']"></fa-icon>
             <span>{{ opt.label }}</span>
         </label>
     }

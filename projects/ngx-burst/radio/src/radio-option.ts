@@ -1,4 +1,4 @@
-export interface NgxbRadioOption {
+export interface NgxbRadioOption<T> {
     label: string;
-    value: string;
+    value: T;
 }

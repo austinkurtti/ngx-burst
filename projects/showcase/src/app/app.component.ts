@@ -65,7 +65,7 @@ export class AppComponent {
         { label: 'Third', value: NgxbMenuWidth.third },
         { label: 'Quarter', value: NgxbMenuWidth.quarter }
     ];
-    public radioOptions: NgxbRadioOption[] = [
+    public radioOptions: NgxbRadioOption<string>[] = [
         { label: 'First option', value: 'first' },
         { label: 'Second option', value: 'second' },
         { label: 'Third option', value: 'third' }
