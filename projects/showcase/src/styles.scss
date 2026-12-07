@@ -1,3 +1,5 @@
+@use 'tailwindcss';
+
 @use '@austinkurtti/ngx-burst' as ngxb;
 
 @include ngxb.theme();
