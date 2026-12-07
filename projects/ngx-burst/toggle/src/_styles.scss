@@ -18,6 +18,8 @@ ngxb-toggle {
         justify-content: space-between;
 
         .label-container {
+            margin-inline-end: vars.$core-size;
+
             span {
                 cursor: pointer;
             }

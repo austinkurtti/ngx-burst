@@ -140,8 +140,8 @@ $toggle: (
 );
 
 $tooltip: (
-    'color-background': map.get($base, 'color-background'),
-    'color-on-background': map.get($base, 'color-on-background'),
+    'color-background': map.get($base, 'color-on-background'),
+    'color-on-background': map.get($base, 'color-background'),
 
     'z-index': vars.$z-index-tooltip
 );
