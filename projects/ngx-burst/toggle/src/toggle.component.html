@@ -1,10 +1,9 @@
-<div class="d-flex align-items-center justify-content-between">
-    <div>
+<div class="flex-container">
+    <div class="label-container">
         <span [id]="id" (click)="toggle()">{{ label() }}</span>
         @if (description() && descriptionAsTooltip()) {
             <fa-icon
                 ngxbTooltip
-                class="ms-2"
                 [icon]="['fas', 'question-circle']"
                 [tooltipContent]="description()"
             ></fa-icon>

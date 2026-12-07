@@ -5,7 +5,7 @@ import { NgxbMenuDirective } from './menu.directive';
     selector: '[ngxbMenuContent]',
     host: {
         'role': 'menu',
-        'class': 'position-absolute'
+        '[style.position]': '"absolute"'
     }
 })
 export class NgxbMenuContentDirective implements OnInit, OnDestroy {

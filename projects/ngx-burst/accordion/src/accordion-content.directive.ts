@@ -5,7 +5,7 @@ import { Directive, input, model } from '@angular/core';
     exportAs: 'ngxbAccordionContent',
     host: {
         'class': 'ngxb-accordion-content',
-        '[class.d-none]': '!expanded()'
+        '[style.display]': 'expanded() ? "block" : "none"'
     }
 })
 export class NgxbAccordionContentDirective {
