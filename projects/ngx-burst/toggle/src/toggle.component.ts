@@ -1,4 +1,5 @@
-import { Component, input, model, OnInit } from '@angular/core';
+import { Component, forwardRef, input, OnInit } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgxbTooltipDirective } from '@austinkurtti/ngx-burst/tooltip';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
@@ -9,17 +10,27 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
         '[class.disabled]': 'disabled()',
         '[style.display]': '"block"'
     },
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => NgxbToggleComponent),
+            multi: true
+        }
+    ],
     imports: [
         FontAwesomeModule,
         NgxbTooltipDirective
     ]
 })
-export class NgxbToggleComponent implements OnInit {
-    public value = model(false);
+export class NgxbToggleComponent implements ControlValueAccessor, OnInit {
     public label = input.required<string>();
     public description = input('');
     public descriptionAsTooltip = input(false);
     public disabled = input(false);
+
+    public value = false;
+    public onChange = (value: boolean) => {};
+    public onTouched = () => {};
 
     private _id: string = '';
 
@@ -33,7 +44,20 @@ export class NgxbToggleComponent implements OnInit {
 
     public toggle(): void {
         if (!this.disabled()) {
-            this.value.set(!this.value());
+            this.value = !this.value;
+            this.onChange(this.value);
         }
+    }
+
+    public writeValue(val: boolean): void {
+        this.value = val;
+    }
+
+    public registerOnChange(fn: (value: boolean) => {}): void {
+        this.onChange = fn;
+    }
+
+    public registerOnTouched(fn: () => void): void {
+        this.onTouched = fn;
     }
 }

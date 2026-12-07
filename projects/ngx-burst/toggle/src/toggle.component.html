@@ -13,8 +13,8 @@
         class="toggle-container"
         [attr.aria-labelledby]="id"
         [tabindex]="disabled() ? -1 : 0"
-        [class.on]="value()"
-        [class.off]="!value()"
+        [class.on]="value"
+        [class.off]="!value"
         (click)="toggle()"
         (keydown.enter)="toggle()"
     >
