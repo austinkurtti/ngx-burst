@@ -16,23 +16,23 @@ $base: (
     'color-on-background-tertiary': vars.$color-slate,
 
     'color-primary': vars.$color-blue,
-    'color-primary-hover': color.adjust(vars.$color-blue, $lightness: 10%),
-    'color-primary-active': color.adjust(vars.$color-blue, $lightness: 20%),
+    'color-primary-hover': color.scale(vars.$color-blue, $lightness: 20%),
+    'color-primary-active': color.scale(vars.$color-blue, $lightness: -10%),
     'color-on-primary': fns.adjust-to-contrast(vars.$color-blue, vars.$color-blue, 7.5),
     'color-positive': vars.$color-green,
-    'color-positive-hover': color.adjust(vars.$color-green, $lightness: 10%),
-    'color-positive-active': color.adjust(vars.$color-green, $lightness: 20%),
+    'color-positive-hover': color.scale(vars.$color-green, $lightness: 20%),
+    'color-positive-active': color.scale(vars.$color-green, $lightness: -10%),
     'color-on-positive': fns.adjust-to-contrast(vars.$color-green, vars.$color-green, 7.5),
     'color-negative': vars.$color-red,
-    'color-negative-hover': color.adjust(vars.$color-red, $lightness: 10%),
-    'color-negative-active': color.adjust(vars.$color-red, $lightness: 20%),
+    'color-negative-hover': color.scale(vars.$color-red, $lightness: 20%),
+    'color-negative-active': color.scale(vars.$color-red, $lightness: -10%),
     'color-on-negative': fns.adjust-to-contrast(vars.$color-red, vars.$color-red, 7.5),
     'color-warning': vars.$color-gold,
     'color-on-warning': vars.$color-black,
     'color-disabled': vars.$color-gray-300,
     'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-300, vars.$color-gray-300, 7.5),
     'color-placeholder': vars.$color-gray-600,
-    'color-focus-outline': color.adjust(vars.$color-blue, $lightness: 20%)
+    'color-focus-outline': color.scale(vars.$color-blue, $lightness: 20%)
 );
 
 // Component-specific theme variables
@@ -49,8 +49,8 @@ $accordion: (
 
 $button: (
     'color-default': map.get($base, 'color-background'),
-    'color-default-hover': color.adjust(vars.$color-white, $blackness: 10%),
-    'color-default-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-default-hover': color.scale(vars.$color-white, $blackness: 10%),
+    'color-default-active': color.scale(vars.$color-white, $blackness: 20%),
     'color-on-default': map.get($base, 'color-on-background'),
 
     'color-primary': map.get($base, 'color-primary'),
@@ -58,9 +58,9 @@ $button: (
     'color-primary-active': map.get($base, 'color-primary-active'),
     'color-on-primary': map.get($base, 'color-on-primary'),
 
-    'color-subtle': vars.$color-white,
-    'color-subtle-hover': color.adjust(vars.$color-white, $blackness: 10%),
-    'color-subtle-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-subtle': map.get($base, 'color-background'),
+    'color-subtle-hover': color.scale(vars.$color-white, $blackness: 10%),
+    'color-subtle-active': color.scale(vars.$color-white, $blackness: 20%),
     'color-on-subtle': map.get($base, 'color-on-background'),
 
     'color-positive': map.get($base, 'color-positive'),
@@ -109,8 +109,8 @@ $radio: (
 
 $select: (
     'color-background': map.get($base, 'color-background'),
-    'color-background-hover': color.adjust(vars.$color-white, $blackness: 10%),
-    'color-background-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-background-hover': color.scale(vars.$color-white, $blackness: 10%),
+    'color-background-active': color.scale(vars.$color-white, $blackness: 20%),
     'color-border': map.get($base, 'color-on-background'),
     'color-placeholder': map.get($base, 'color-placeholder'),
     'color-disabled': map.get($base, 'color-disabled'),

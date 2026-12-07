@@ -20,23 +20,23 @@ $base: (
     'color-on-background-tertiary': vars.$color-ivory,
 
     'color-primary': vars.$color-sky,
-    'color-primary-hover': color.adjust(vars.$color-sky, $lightness: 10%),
-    'color-primary-active': color.adjust(vars.$color-sky, $lightness: 20%),
-    'color-on-primary': fns.adjust-to-contrast(vars.$color-sky, vars.$color-navy, 7.5),
+    'color-primary-hover': color.scale(vars.$color-sky, $lightness: 20%),
+    'color-primary-active': color.scale(vars.$color-sky, $lightness: -10%),
+    'color-on-primary': fns.adjust-to-contrast(vars.$color-sky, vars.$color-sky, 7.5),
     'color-positive': vars.$color-lime,
-    'color-positive-hover': color.adjust(vars.$color-lime, $lightness: 10%),
-    'color-positive-active': color.adjust(vars.$color-lime, $lightness: 20%),
-    'color-on-positive': fns.adjust-to-contrast(vars.$color-lime, vars.$color-navy, 7.5),
+    'color-positive-hover': color.scale(vars.$color-lime, $lightness: 20%),
+    'color-positive-active': color.scale(vars.$color-lime, $lightness: -10%),
+    'color-on-positive': fns.adjust-to-contrast(vars.$color-lime, vars.$color-lime, 7.5),
     'color-negative': vars.$color-orange,
-    'color-negative-hover': color.adjust(vars.$color-orange, $lightness: 10%),
-    'color-negative-active': color.adjust(vars.$color-orange, $lightness: 20%),
-    'color-on-negative': fns.adjust-to-contrast(vars.$color-orange, vars.$color-navy, 7.5),
+    'color-negative-hover': color.scale(vars.$color-orange, $lightness: 20%),
+    'color-negative-active': color.scale(vars.$color-orange, $lightness: -10%),
+    'color-on-negative': fns.adjust-to-contrast(vars.$color-orange, vars.$color-orange, 7.5),
     'color-warning': vars.$color-yellow,
     'color-on-warning': vars.$color-navy,
     'color-disabled': vars.$color-gray-600,
     'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-600, vars.$color-gray-600, 7.5),
     'color-placeholder': vars.$color-gray-500,
-    'color-focus-outline': color.adjust(vars.$color-sky, $lightness: -10%)
+    'color-focus-outline': color.scale(vars.$color-sky, $lightness: -10%)
 );
 
 // Component-specific theme variables for dark mode
@@ -53,8 +53,8 @@ $accordion: (
 
 $button: (
     'color-default': map.get($base, 'color-background'),
-    'color-default-hover': color.adjust(vars.$color-white, $blackness: 10%),
-    'color-default-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-default-hover': color.scale(vars.$color-navy, $lightness: 10%),
+    'color-default-active': color.scale(vars.$color-navy, $lightness: 20%),
     'color-on-default': map.get($base, 'color-on-background'),
 
     'color-primary': map.get($base, 'color-primary'),
@@ -62,9 +62,9 @@ $button: (
     'color-primary-active': map.get($base, 'color-primary-active'),
     'color-on-primary': map.get($base, 'color-on-primary'),
 
-    'color-subtle': vars.$color-white,
-    'color-subtle-hover': color.adjust(vars.$color-white, $blackness: 10%),
-    'color-subtle-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-subtle': map.get($base, 'color-background'),
+    'color-subtle-hover': color.scale(vars.$color-navy, $lightness: 10%),
+    'color-subtle-active': color.scale(vars.$color-navy, $lightness: 20%),
     'color-on-subtle': map.get($base, 'color-on-background'),
 
     'color-positive': map.get($base, 'color-positive'),
@@ -113,8 +113,8 @@ $radio: (
 
 $select: (
     'color-background': map.get($base, 'color-background'),
-    'color-background-hover': color.adjust(vars.$color-white, $blackness: 10%),
-    'color-background-active': color.adjust(vars.$color-white, $blackness: 20%),
+    'color-background-hover': color.scale(vars.$color-navy, $lightness: 10%),
+    'color-background-active': color.scale(vars.$color-navy, $lightness: 20%),
     'color-border': map.get($base, 'color-on-background'),
     'color-placeholder': map.get($base, 'color-placeholder'),
     'color-disabled': map.get($base, 'color-disabled'),

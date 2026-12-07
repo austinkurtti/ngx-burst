@@ -3,7 +3,7 @@
 @use '@austinkurtti/ngx-burst' as ngxb;
 
 header {
-    background-color: ngxb.$color-ivory;
+    background-color: var(--ngxb-color-background-secondary);
     margin-bottom: ngxb.$core-size * 4;
 }
 
@@ -21,7 +21,7 @@ main {
 
         &#tooltip {
             div[ngxbtooltip] {
-                border: 1px solid ngxb.$color-black;
+                border: 1px solid var(--ngxb-color-on-background);
                 border-radius: math.div(ngxb.$core-size, 4);
                 padding: ngxb.$core-size;
             }
