@@ -1,6 +1,8 @@
-@use 'tailwindcss';
-
 @use '@austinkurtti/ngx-burst' as ngxb;
 
 @include ngxb.theme();
 @include ngxb.reset();
+
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);

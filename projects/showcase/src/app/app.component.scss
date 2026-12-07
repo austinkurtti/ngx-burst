@@ -4,29 +4,27 @@
 
 header {
     background-color: ngxb.$color-ivory;
+    margin-bottom: ngxb.$core-size * 4;
 }
 
-section {
-    padding-top: ngxb.$core-size * 2;
-    padding-bottom: ngxb.$core-size * 2;
-
-    &:first-of-type {
-        padding-top: ngxb.$core-size * 4;
-    }
-
-    &:last-of-type {
-        padding-bottom: ngxb.$core-size * 4;
-    }
-
-    > h2 {
+main {
+    .container > h2 {
         color: var(--ngxb-color-primary);
     }
 
-    &#tooltip {
-        div[ngxbtooltip] {
-            border: 1px solid ngxb.$color-black;
-            border-radius: math.div(ngxb.$core-size, 4);
-            padding: ngxb.$core-size;
+    section {
+        padding-bottom: ngxb.$core-size * 2;
+
+        &:last-of-type {
+            padding-bottom: ngxb.$core-size * 4;
+        }
+
+        &#tooltip {
+            div[ngxbtooltip] {
+                border: 1px solid ngxb.$color-black;
+                border-radius: math.div(ngxb.$core-size, 4);
+                padding: ngxb.$core-size;
+            }
         }
     }
 }

@@ -15,7 +15,6 @@
 // * Guidelines:
 // - use rems instead of ems
 // - no margin-top
-// - no margin-bottom, except for headers (their use implies something under them)
 @mixin reset($overrides: ()) {
     *, *::before, *::after {
         box-sizing: border-box;
@@ -80,136 +79,10 @@
 
     kbd {
         background-color: var(--ngxb-color-background-tertiary);
-        color: var(--ngxb-color-on-background-tertiary);
         border-radius: calc(var(--ngxb-unit) / 4);
+        color: var(--ngxb-color-on-background-tertiary);
+        font-size: calc(var(--ngxb-unit) * .83);
+        font-weight: bold;
         padding: calc(var(--ngxb-unit) / 8) calc(var(--ngxb-unit) / 4);
-    }
-
-    @include mix.for-xs-screens {
-        h1 {
-            font-size: calc(var(--ngxb-unit) * 1.75);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
-
-        h2 {
-            font-size: calc(var(--ngxb-unit) * 1.5);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h3 {
-            font-size: calc(var(--ngxb-unit) * 1.25);
-            margin-bottom: calc(var(--ngxb-unit) / 8);
-        }
-
-        h4 {
-            font-size: calc(var(--ngxb-unit) * 1.15);
-            margin-bottom: calc(var(--ngxb-unit) / 8);
-        }
-
-        h5 {
-            font-size: calc(var(--ngxb-unit) * 1.05);
-            margin-bottom: calc(var(--ngxb-unit) / 8);
-        }
-
-        h6 {
-            font-size: var(--ngxb-unit);
-            margin-bottom: calc(var(--ngxb-unit) / 8);
-        }
-    }
-
-    @include mix.for-sm-screens {
-        h1 {
-            font-size: calc(var(--ngxb-unit) * 2);
-            margin-bottom: var(--ngxb-unit);
-        }
-
-        h2 {
-            font-size: calc(var(--ngxb-unit) * 1.6);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
-
-        h3 {
-            font-size: calc(var(--ngxb-unit) * 1.4);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h4 {
-            font-size: calc(var(--ngxb-unit) * 1.2);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h5 {
-            font-size: calc(var(--ngxb-unit) * 1.1);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h6 {
-            font-size: var(--ngxb-unit);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-    }
-
-    @include mix.for-md-screens {
-        h1 {
-            font-size: calc(var(--ngxb-unit) * 2.25);
-            margin-bottom: var(--ngxb-unit);
-        }
-
-        h2 {
-            font-size: calc(var(--ngxb-unit) * 1.75);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
-
-        h3 {
-            font-size: calc(var(--ngxb-unit) * 1.5);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h4 {
-            font-size: calc(var(--ngxb-unit) * 1.25);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h5 {
-            font-size: calc(var(--ngxb-unit) * 1.15);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-
-        h6 {
-            font-size: var(--ngxb-unit);
-            margin-bottom: calc(var(--ngxb-unit) / 4);
-        }
-    }
-
-    @include mix.for-lg-screens {
-        h1 {
-            font-size: calc(var(--ngxb-unit) * 2.5);
-            margin-bottom: calc(var(--ngxb-unit) * 2);
-        }
-
-        h2 {
-            font-size: calc(var(--ngxb-unit) * 2);
-            margin-bottom: var(--ngxb-unit);
-        }
-
-        h3 {
-            font-size: calc(var(--ngxb-unit) * 1.75);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
-
-        h4 {
-            font-size: calc(var(--ngxb-unit) * 1.5);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
-
-        h5 {
-            font-size: calc(var(--ngxb-unit) * 1.25);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
-
-        h6 {
-            font-size: var(--ngxb-unit);
-            margin-bottom: calc(var(--ngxb-unit) / 2);
-        }
     }
 }
