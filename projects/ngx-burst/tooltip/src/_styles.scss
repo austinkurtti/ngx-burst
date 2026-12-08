@@ -18,6 +18,7 @@
 		background-color: var(--ngxb-tooltip-color-background);
 		border-radius: math.div(vars.$core-size, 4);
 		color: var(--ngxb-tooltip-color-on-background);
+		line-height: 1.5;
 		min-width: vars.$core-size;
 		padding: $tooltip-core-size;
 		position: absolute;

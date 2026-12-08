@@ -186,7 +186,7 @@
     <section id="text" class="flex flex-col gap-4">
       <ngxb-text inputId="text-basic"></ngxb-text>
       <ngxb-text inputId="text-with-label-placeholder" label="Label goes here" placeholder="This is the placeholder"></ngxb-text>
-      <ngxb-text inputId="text-with-icon-button" label="Button after input" [maxLength]="1000" [buttonIcon]="['fas', 'triangle-exclamation']" (buttonClick)="alert('Button clicked!')"></ngxb-text>
+      <ngxb-text inputId="text-with-icon-button" label="Button after input" buttonTooltip="Inner button tooltip" [maxLength]="1000" [buttonIcon]="['fas', 'triangle-exclamation']" (buttonClick)="alert('Button clicked!')"></ngxb-text>
       <ngxb-text inputId="text-disabled" label="Disabled" [disabled]="true" [buttonIcon]="['fas', 'triangle-exclamation']" [(ngModel)]="textValue" (buttonClick)="alert('This should not happen')"></ngxb-text>
     </section>
 

@@ -4,6 +4,7 @@
     @if (description() && descriptionAsTooltip()) {
     <fa-icon
       ngxbTooltip
+      tabindex="0"
       [icon]="['fas', 'question-circle']"
       [tooltipContent]="description()"
     ></fa-icon>
