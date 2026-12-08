@@ -194,7 +194,8 @@
     <section id="toggle" class="flex flex-col gap-4">
       <ngxb-toggle label="Default"></ngxb-toggle>
       <ngxb-toggle label="Start toggled" [(ngModel)]="toggleValue"></ngxb-toggle>
-      <ngxb-toggle label="Disabled" [disabled]="true"></ngxb-toggle>
+      <ngxb-toggle label="Disabled (Off)" [disabled]="true"></ngxb-toggle>
+      <ngxb-toggle label="Disabled (On)" [disabled]="true" [ngModel]="true"></ngxb-toggle>
       <ngxb-toggle label="With description" description="This is a more detailed description explaining what the toggle controls"></ngxb-toggle>
       <ngxb-toggle label="With description in tooltip" description="This is a more detailed description explaining what the toggle controls, but inside a tooltip" [descriptionAsTooltip]="true"></ngxb-toggle>
     </section>

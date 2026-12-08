@@ -5,11 +5,45 @@
 
 ngxb-toggle {
   &.disabled {
-    opacity: .5;
+    .flex-container {
+      .label-container span,
+      .toggle-container {
+        cursor: not-allowed;
 
-    span,
-    .toggle-container {
-      cursor: not-allowed;
+        &.off {
+          .toggle-background {
+            background-color: var(--ngxb-toggle-color-background-off-disabled);
+            border-color: var(--ngxb-toggle-color-background-off-disabled);
+          }
+
+          .toggle-foreground {
+            background-color: var(--ngxb-toggle-color-foreground-off-disabled);
+          }
+        }
+
+        &.on {
+          .toggle-background {
+            background-color: var(--ngxb-toggle-color-background-on-disabled);
+            border-color: var(--ngxb-toggle-color-background-on-disabled);
+          }
+
+          .toggle-foreground {
+            background-color: var(--ngxb-toggle-color-foreground-on-disabled);
+          }
+        }
+
+        .toggle-background {
+          fa-icon {
+            &:first-child {
+              color: var(--ngxb--toggle-color-on-background-on-disabled);
+            }
+
+            &:last-child {
+              color: var(--ngxb-toggle-color-on-background-off-disabled);
+            }
+          }
+        }
+      }
     }
   }
 
@@ -40,6 +74,7 @@ ngxb-toggle {
         }
 
         .toggle-foreground {
+          background-color: var(--ngxb-toggle-color-foreground-off);
           left: math.div(vars.$core-size, 4);
         }
       }
@@ -47,22 +82,26 @@ ngxb-toggle {
       &.on {
         .toggle-background {
           background-color: var(--ngxb-toggle-color-background-on);
+          border-color: var(--ngxb-toggle-color-background-on);
         }
 
         .toggle-foreground {
+          background-color: var(--ngxb-toggle-color-foreground-on);
           left: vars.$core-size * 3.25;
         }
       }
 
       .toggle-background {
         align-items: center;
+        border: 1px solid var(--ngxb-color-on-background);
         border-radius: vars.$core-size;
         display: flex;
+        height: calc(vars.$core-size * 2);
         justify-content: space-between;
         padding: math.div(vars.$core-size, 2);
-        transition-duration: vars.$color-transition-duration;
-        transition-property: background-color;
-        transition-timing-function: vars.$transition-timing-function;
+        transition:
+          background-color vars.$transition-timing-function vars.$motion-transition-duration,
+          border-color vars.$transition-timing-function vars.$motion-transition-duration;
         width: vars.$core-size * 5;
 
         @media (prefers-reduced-motion) {
@@ -71,6 +110,7 @@ ngxb-toggle {
 
         fa-icon {
           display: flex;
+          transition: color vars.$transition-timing-function vars.$motion-transition-duration;
 
           &:first-child {
             color: var(--ngxb-toggle-color-on-background-on);
@@ -87,14 +127,13 @@ ngxb-toggle {
       }
 
       .toggle-foreground {
-        background-color: var(--ngxb-toggle-color-foreground);
         border-radius: vars.$core-size;
         height: vars.$core-size * 1.5;
         position: absolute;
         top: math.div(vars.$core-size, 4);
-        transition-duration: vars.$motion-transition-duration;
-        transition-property: left;
-        transition-timing-function: vars.$transition-timing-function;
+        transition:
+          background-color vars.$transition-timing-function vars.$motion-transition-duration,
+          left vars.$transition-timing-function vars.$motion-transition-duration;
         width: vars.$core-size * 1.5;
 
         @media (prefers-reduced-motion) {

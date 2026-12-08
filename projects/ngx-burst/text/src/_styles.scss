@@ -52,6 +52,7 @@ ngxb-text {
     border-style: solid;
     border-width: math.div(vars.$core-size, 8);
     box-sizing: border-box;
+    color: var(--ngxb-text-color-on-background);
     font-family: inherit;
     font-size: vars.$font-size;
     height: vars.$core-size * 2;
