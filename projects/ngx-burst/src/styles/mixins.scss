@@ -2,11 +2,15 @@
 
 // -----------------------------------------
 // Media Queries
+// -----------------------------------------
+
+// -----------------------------------------
+// Breakpoint mixins
 //
 // These are purposely _not_ using max-width
 // to allow some to be undefined and revert
 // back to the previous breakpoint instead
-// of picking up default styles
+// of picking up default styles.
 // -----------------------------------------
 @mixin for-xs-screens {
   @media (min-width: 0px) {
@@ -39,7 +43,26 @@
 }
 
 @mixin for-xxl-screens {
-  @media (min-width: vars.$breakpoint-xxl) {
+  @media (min-width: vars.$breakpoint-2xl) {
+    @content;
+  }
+}
+
+// -----------------------------------------
+// Device type
+//
+// Using the pointer media query only gives
+// a rough estimate for the device type.
+// This may not always be accurate.
+// -----------------------------------------
+@mixin for-touchscreen {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin for-desktop {
+  @media (pointer: fine) {
     @content;
   }
 }
