@@ -41,7 +41,6 @@ $menu-border-radius: math.div(vars.$core-size, 4);
   }
 
   [role=menuitem] {
-    display: block;
     padding: vars.$core-size;
 
     &.disabled {
