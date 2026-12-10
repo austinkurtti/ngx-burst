@@ -50,7 +50,7 @@ ngxb-toggle {
       }
     }
 
-    p {
+    .description {
       color: var(--ngxb-toggle-color-background-off-disabled);
       cursor: not-allowed;
     }
@@ -152,11 +152,11 @@ ngxb-toggle {
     }
   }
 
-  p {
+  .description {
+    display: inline-block;
     font-size: vars.$font-size * .8;
     font-style: italic;
     line-height: vars.$font-size;
-    margin-bottom: 0;
     margin-top: calc(vars.$core-size / 4);
   }
 }
