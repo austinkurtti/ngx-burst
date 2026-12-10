@@ -76,7 +76,7 @@
 
 @mixin for-landscape {
   // Viewport is wider than it is tall
-  @media (orientation: portrait) {
+  @media (orientation: landscape) {
     @content;
   }
 }
