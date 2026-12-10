@@ -61,8 +61,22 @@
   }
 }
 
-@mixin for-desktop {
+@mixin for-kbm {
   @media (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin for-portrait {
+  // Viewport is taller than it is wide
+  @media (orientation: portrait) {
+    @content;
+  }
+}
+
+@mixin for-landscape {
+  // Viewport is wider than it is tall
+  @media (orientation: portrait) {
     @content;
   }
 }
