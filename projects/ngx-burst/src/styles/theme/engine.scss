@@ -28,7 +28,6 @@ $themes: (
     @if type-of($value)=='map' {
       @include unfold-theme-map($value, $new-prefix);
     }
-
     @else {
       --ngxb-#{$new-prefix}: #{$value};
     }

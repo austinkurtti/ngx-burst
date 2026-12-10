@@ -11,11 +11,7 @@
 }
 
 // Defines some element-specific style resets to help normalize appearance/behavior across browsers
-// TODO - overrides
-// * Guidelines:
-// - use rems instead of ems
-// - no margin-top
-@mixin reset($overrides: ()) {
+@mixin reset() {
   *,
   *::before,
   *::after {

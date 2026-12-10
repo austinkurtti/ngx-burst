@@ -6,7 +6,11 @@
 ngxb-toggle {
   &.disabled {
     .flex-container {
-      .label-container span,
+      .label-container span {
+        color: var(--ngxb-toggle-color-background-off-disabled);
+        cursor: not-allowed;
+      }
+
       .toggle-container {
         cursor: not-allowed;
 
@@ -147,6 +151,7 @@ ngxb-toggle {
     font-size: vars.$font-size * .8;
     font-style: italic;
     line-height: vars.$font-size;
-    margin: 0;
+    margin-bottom: 0;
+    margin-top: calc(vars.$core-size / 4);
   }
 }
