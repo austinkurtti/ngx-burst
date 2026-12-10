@@ -1,4 +1,4 @@
-import { ApplicationRef, ComponentRef, Injectable, RendererFactory2, Type, createComponent, inject } from '@angular/core';
+import { ApplicationRef, ComponentRef, EnvironmentInjector, Injectable, Injector, RendererFactory2, Type, createComponent, inject } from '@angular/core';
 import { NgxbDialogSize } from './dialog-size';
 import { NgxbDialogDirective } from './dialog.directive';
 
@@ -36,7 +36,16 @@ export class NgxbDialogService {
     return this._dialogEl.querySelectorAll(tabbableSelectors.join(', '));
   }
 
-  public show<T extends NgxbDialogDirective>(componentType: Type<T>, size = NgxbDialogSize.medium, allowSoftClose = true): ComponentRef<T> | null {
+  /**
+   * Dynamically creates and shows a given dialog component.
+   *
+   * @param componentType Standalone dialog component.
+   * @param size Dialog size.
+   * @param allowSoftClose Choose to allow the dialog to be closed when the user clicks outside the dialog element.
+   * @param elementInjector Optional injector that connects the dialog component to an ancestor's DI tree, allowing it to resolve the ancestor's providers.
+   * @returns The dialog's ComponentRef
+   */
+  public show<T extends NgxbDialogDirective>(componentType: Type<T>, size = NgxbDialogSize.medium, allowSoftClose = true, elementInjector?: Injector | undefined): ComponentRef<T> | null {
     // I refuse to allow more than one dialog open at once
     if (this._open) {
       return null;
@@ -46,7 +55,12 @@ export class NgxbDialogService {
 
     this._open = true;
     this._dialogEl.show();
-    const dialogRef = createComponent(componentType, { environmentInjector: this._appRef.injector });
+
+    const createOptions: { environmentInjector: EnvironmentInjector, elementInjector?: Injector | undefined } = {
+      environmentInjector: this._appRef.injector,
+      elementInjector: elementInjector
+    };
+    const dialogRef = createComponent(componentType, createOptions);
 
     // Save component reference
     this._dialogRef = dialogRef;
