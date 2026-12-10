@@ -49,6 +49,11 @@ ngxb-toggle {
         }
       }
     }
+
+    p {
+      color: var(--ngxb-toggle-color-background-off-disabled);
+      cursor: not-allowed;
+    }
   }
 
   .flex-container {
