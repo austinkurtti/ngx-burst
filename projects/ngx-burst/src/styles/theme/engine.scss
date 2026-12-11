@@ -51,6 +51,21 @@ $themes: (
       @include unfold-theme-map(dark.$map);
     }
   }
+
+  // Unfold each map for it's corresponding theme card in the theme select
+  ngxb-theme-select {
+    [for=theme-light] {
+      .theme-colors {
+        @include unfold-theme-map(light.$map);
+      }
+    }
+
+    [for=theme-dark] {
+      .theme-colors {
+        @include unfold-theme-map(dark.$map);
+      }
+    }
+  }
 }
 
 // High contrast preference overrides all other themes

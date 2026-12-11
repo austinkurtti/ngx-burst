@@ -1,0 +1,48 @@
+<ng-template #themeCard let-value="value" let-text="text">
+  <label
+    class="theme-card"
+    [for]="`theme-${value}`"
+    [tabindex]="themeService.syncWithBrowser() ? -1 : 0"
+    [class.disabled]="themeService.syncWithBrowser()"
+    (keydown.enter)="themeService.syncWithBrowser() ? void 0 : themeService.theme.set(value)"
+  >
+    <!-- Hidden radio -->
+    <input
+      type="radio"
+      tabindex="-1"
+      name="theme"
+      [id]="`theme-${value}`"
+      [value]="value"
+      [disabled]="themeService.syncWithBrowser()"
+      [(ngModel)]="themeService.theme"
+    />
+
+    <!-- Theme color display -->
+    <div class="theme-colors">
+      <div class="theme-colors-top">
+        <div class="theme-color-on-bg"></div>
+        <div class="theme-color-primary"></div>
+      </div>
+      <div class="theme-colors-middle">
+          <div class="theme-color-on-bg-secondary"></div>
+          <div class="theme-color-on-bg-secondary"></div>
+      </div>
+      <div class="theme-colors-bottom">
+        <div class="theme-color-positive"></div>
+        <div class="theme-color-negative"></div>
+      </div>
+    </div>
+
+    <!-- Visible radio -->
+    <div class="visible-radio">
+      <fa-icon class="difficulty-radio" size="lg" [class.checked]="themeService.theme() === value" [icon]="themeService.theme() === value ? ['far', 'circle-dot'] : ['far', 'circle']"></fa-icon>
+      <span>{{text}}</span>
+    </div>
+  </label>
+</ng-template>
+
+<ngxb-toggle label="Sync with browser" [(ngModel)]="themeService.syncWithBrowser"></ngxb-toggle>
+<div class="theme-cards">
+  <ng-container [ngTemplateOutlet]="themeCard" [ngTemplateOutletContext]="{ value: 'light', text: 'Light' }"></ng-container>
+  <ng-container [ngTemplateOutlet]="themeCard" [ngTemplateOutletContext]="{ value: 'dark', text: 'Dark' }"></ng-container>
+</div>

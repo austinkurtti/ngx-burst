@@ -1,6 +1,6 @@
 <header class="flex items-center justify-between p-4">
   <h1 class="mb-0">ngx-burst Showcase</h1>
-  <ngxb-toggle label="Dark theme" [(ngModel)]="darkTheme" (ngModelChange)="toggleTheme()"></ngxb-toggle>
+  <!-- <ngxb-toggle label="Dark theme" [(ngModel)]="darkTheme" (ngModelChange)="toggleTheme()"></ngxb-toggle> -->
 </header>
 
 <main class="flex justify-center">
@@ -215,6 +215,11 @@
       <ngxb-text inputId="text-with-label-placeholder" label="Label goes here" placeholder="This is the placeholder"></ngxb-text>
       <ngxb-text inputId="text-with-icon-button" label="Button after input" buttonTooltip="Inner button tooltip" [maxLength]="1000" [buttonIcon]="['fas', 'triangle-exclamation']" (buttonClick)="alert('Button clicked!')"></ngxb-text>
       <ngxb-text inputId="text-disabled" label="Disabled" [disabled]="true" [buttonIcon]="['fas', 'triangle-exclamation']" [(ngModel)]="textValue" (buttonClick)="alert('This should not happen')"></ngxb-text>
+    </section>
+
+    <h2>Theme Select</h2>
+    <section id="theme-select" class="flex w-1/3">
+      <ngxb-theme-select class="flex-1"></ngxb-theme-select>
     </section>
 
     <h2>Toggle</h2>

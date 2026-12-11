@@ -10,6 +10,7 @@ import { NgxbNotificationService, NgxbNotificationType } from '@austinkurtti/ngx
 import { NgxbRadioGroupComponent, NgxbRadioOption } from '@austinkurtti/ngx-burst/radio';
 import { NgxbSelectComponent, NgxbSelectOption } from '@austinkurtti/ngx-burst/select';
 import { NgxbTextComponent } from '@austinkurtti/ngx-burst/text';
+import { NgxbThemeSelectComponent } from '@austinkurtti/ngx-burst/theme-select';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { NgxbTooltipDirective, NgxbTooltipPosition } from '@austinkurtti/ngx-burst/tooltip';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
@@ -34,6 +35,7 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
     NgxbRadioGroupComponent,
     NgxbSelectComponent,
     NgxbTextComponent,
+    NgxbThemeSelectComponent,
     NgxbToggleComponent,
     NgxbTooltipDirective
   ]
