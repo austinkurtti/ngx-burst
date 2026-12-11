@@ -7,7 +7,7 @@ ngxb-notification-container {
   padding: vars.$core-size;
   pointer-events: none;
   position: fixed;
-  z-index: var(--ngxb-dialog-z-index);
+  z-index: var(--ngxb-notification-z-index);
 
   .notification-stack {
     display: flex;

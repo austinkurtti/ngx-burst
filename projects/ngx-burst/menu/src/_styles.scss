@@ -10,7 +10,7 @@ $menu-border-radius: math.div(vars.$core-size, 4);
   border-radius: $menu-border-radius;
   box-shadow: vars.$box-shadow-hard;
   position: absolute;
-  z-index: vars.$z-index-menu;
+  z-index: var(--ngxb-menu-z-index);
 
   &[menu-width=auto] {
     width: auto;

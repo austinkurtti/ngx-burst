@@ -99,7 +99,9 @@ $menu: (
   'color-background': var(--ngxb-color-background),
 
   'item-color-background-hover': var(--ngxb-color-background-secondary),
-  'item-color-background-active': var(--ngxb-color-background-tertiary)
+  'item-color-background-active': var(--ngxb-color-background-tertiary),
+
+  'z-index': vars.$z-index-menu
 );
 
 $notification: (
