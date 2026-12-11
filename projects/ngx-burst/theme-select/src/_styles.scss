@@ -12,6 +12,7 @@ ngxb-theme-select {
     .theme-card {
       border: 2px solid var(--ngxb-color-on-background);
       border-radius: calc(vars.$core-size / 4);
+      cursor: pointer;
       flex: 1;
       min-width: calc(vars.$core-size * 8);
       position: relative;
@@ -22,6 +23,20 @@ ngxb-theme-select {
         opacity: 0;
         position: absolute;
         width: 0;
+      }
+
+      &.disabled {
+        border-color: var(--ngxb-color-disabled);
+        cursor: not-allowed;
+
+        .theme-colors {
+          opacity: .5;
+        }
+
+        .visible-radio {
+          border-color: var(--ngxb-color-disabled);
+          color: var(--ngxb-color-disabled);
+        }
       }
 
       .theme-colors {
