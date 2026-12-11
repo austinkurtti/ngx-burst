@@ -65,6 +65,7 @@ $transition-timing-function             : ease-in-out;
 // Z-INDEXES
 // --------------------------------------------------------
 $z-index-base                           : 0;
+$z-index-bump                           : 1000;
 $z-index-menu                           : 10000;
 $z-index-notification                   : 100000;
 $z-index-dialog                         : 1000000;
