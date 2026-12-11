@@ -146,7 +146,7 @@
             <ngxb-select style="min-width: 200px" inputId="choose-menu-position" placeholder="Choose a position" [options]="menuPositionOptions" [(ngModel)]="menuPosition"></ngxb-select>
           </div>
           <div class="flex">
-            <button ngxbButton ngxbMenu [menuWidth]="MenuWidth.quarter" [menuPosition]="menuPosition">
+            <button ngxbButton ngxbMenu [menuWidth]="MenuWidth.padded" [menuPosition]="menuPosition">
               <span>Positioned menu</span>
               <ng-template #menuContent>
                 <div ngxbMenuContent>

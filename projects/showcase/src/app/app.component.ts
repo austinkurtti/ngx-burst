@@ -62,6 +62,7 @@ export class AppComponent {
   public menuWidth = NgxbMenuWidth.auto;
   public menuWidthOptions: NgxbSelectOption<NgxbMenuWidth>[] = [
     { label: 'Auto', value: NgxbMenuWidth.auto },
+    { label: 'Padded', value: NgxbMenuWidth.padded },
     { label: 'Match Parent', value: NgxbMenuWidth.matchParent },
     { label: 'Quarter', value: NgxbMenuWidth.quarter },
     { label: 'Third', value: NgxbMenuWidth.third },

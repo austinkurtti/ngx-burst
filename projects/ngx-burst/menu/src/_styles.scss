@@ -36,6 +36,14 @@ $menu-border-radius: math.div(vars.$core-size, 4);
     width: 25%;
   }
 
+  &[menu-width=padded] {
+    width: auto;
+
+    [role=menuitem] {
+      padding-inline-end: calc(vars.$core-size * 4);
+    }
+  }
+
   @media (prefers-contrast: more) {
     border: 1px solid var(--ngxb-color-primary);
   }

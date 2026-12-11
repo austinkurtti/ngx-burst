@@ -12,5 +12,6 @@ export enum NgxbMenuWidth {
   half            = 'half',
   third           = 'third',
   quarter         = 'quarter',
-  matchParent     = 'match'
+  matchParent     = 'match',
+  padded          = 'padded'
 }
