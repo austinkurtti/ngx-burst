@@ -110,13 +110,13 @@
     </section>
 
     <h2>Dialog</h2>
-    <section id="dialog" class="flex">
-      <button ngxbButton ngxbDialogOpener [openDialog]="openDialog">Open dialog</button>
+    <section id="dialog" class="flex gap-4">
       <ngxb-select style="min-width: 200px" inputId="choose-dialog-size" placeholder="Choose a size" [options]="dialogSizeOptions" [(ngModel)]="dialogSize"></ngxb-select>
+      <button ngxbButton ngxbDialogOpener [openDialog]="openDialog">Open dialog</button>
     </section>
 
     <h2>Menu</h2>
-    <section id="menu" class="flex flex-col gap-4">
+    <section id="menu" class="flex flex-col gap-8">
       <div>
         <button ngxbButton ngxbMenu>
           <span>Basic menu</span>
@@ -139,31 +139,45 @@
           </ng-template>
         </button>
       </div>
-      <div class="flex">
-        <button ngxbButton ngxbMenu [menuPosition]="menuPosition">
-          <span>Positioned menu</span>
-          <ng-template #menuContent>
-            <div ngxbMenuContent>
-              <div ngxbMenuItem>Menu item one</div>
-              <div ngxbMenuItem>Menu item two</div>
-              <div ngxbMenuItem>Menu item three</div>
-            </div>
-          </ng-template>
-        </button>
-        <ngxb-select class="ms-4" style="min-width: 200px" inputId="choose-menu-position" placeholder="Choose a position" [options]="menuPositionOptions" [(ngModel)]="menuPosition"></ngxb-select>
+      <div>
+        <h3>MenuPosition</h3>
+        <div class="flex flex-col gap-4">
+          <div class="flex">
+            <ngxb-select style="min-width: 200px" inputId="choose-menu-position" placeholder="Choose a position" [options]="menuPositionOptions" [(ngModel)]="menuPosition"></ngxb-select>
+          </div>
+          <div class="flex">
+            <button ngxbButton ngxbMenu [menuWidth]="MenuWidth.quarter" [menuPosition]="menuPosition">
+              <span>Positioned menu</span>
+              <ng-template #menuContent>
+                <div ngxbMenuContent>
+                  <div ngxbMenuItem>Menu item one</div>
+                  <div ngxbMenuItem>Menu item two</div>
+                  <div ngxbMenuItem>Menu item three</div>
+                </div>
+              </ng-template>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="flex">
-        <button ngxbButton ngxbMenu [menuWidth]="menuWidth">
-          <span>Sized menu</span>
-          <ng-template #menuContent>
-            <div ngxbMenuContent>
-              <div ngxbMenuItem>Menu item one</div>
-              <div ngxbMenuItem>Menu item two</div>
-              <div ngxbMenuItem>Menu item three</div>
-            </div>
-          </ng-template>
-        </button>
-        <ngxb-select class="ms-4" style="min-width: 200px" inputId="choose-menu-width" placeholder="Choose a width" [options]="menuWidthOptions" [(ngModel)]="menuWidth"></ngxb-select>
+      <div>
+        <h3>MenuWidth</h3>
+        <div class="flex flex-col gap-4">
+          <div class="flex">
+            <ngxb-select style="min-width: 200px" inputId="choose-menu-width" placeholder="Choose a width" [options]="menuWidthOptions" [(ngModel)]="menuWidth"></ngxb-select>
+          </div>
+          <div class="flex">
+            <button ngxbButton ngxbMenu [menuWidth]="menuWidth">
+              <span>Sized menu</span>
+              <ng-template #menuContent>
+                <div ngxbMenuContent>
+                  <div ngxbMenuItem>Menu item one</div>
+                  <div ngxbMenuItem>Menu item two</div>
+                  <div ngxbMenuItem>Menu item three</div>
+                </div>
+              </ng-template>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 

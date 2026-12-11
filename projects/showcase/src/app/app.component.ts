@@ -63,11 +63,11 @@ export class AppComponent {
   public menuWidthOptions: NgxbSelectOption<NgxbMenuWidth>[] = [
     { label: 'Auto', value: NgxbMenuWidth.auto },
     { label: 'Match Parent', value: NgxbMenuWidth.matchParent },
-    { label: 'Full', value: NgxbMenuWidth.full },
-    { label: 'Three Quarters', value: NgxbMenuWidth.threeQuarters },
-    { label: 'Half', value: NgxbMenuWidth.half },
+    { label: 'Quarter', value: NgxbMenuWidth.quarter },
     { label: 'Third', value: NgxbMenuWidth.third },
-    { label: 'Quarter', value: NgxbMenuWidth.quarter }
+    { label: 'Half', value: NgxbMenuWidth.half },
+    { label: 'Three Quarters', value: NgxbMenuWidth.threeQuarters },
+    { label: 'Full', value: NgxbMenuWidth.full }
   ];
   public notificationMessage = 'Notification message';
   public notificationType = NgxbNotificationType.info;
