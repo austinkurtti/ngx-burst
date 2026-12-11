@@ -62,10 +62,10 @@
     </section>
 
     <h2>Accordion</h2>
-    <section id="accordion">
-      <div class="mb-4">
+    <section id="accordion" class="flex flex-col gap-4 w-1/2">
+      <div class="flex items-center gap-4">
         <ngxb-checkbox [(ngModel)]="accordionFullCollapsible">Full collapsible</ngxb-checkbox>
-        <ngxb-checkbox class="ms-4" [(ngModel)]="accordionMultiExpandable">Multi expandable</ngxb-checkbox>
+        <ngxb-checkbox [(ngModel)]="accordionMultiExpandable">Multi expandable</ngxb-checkbox>
       </div>
       <div ngxbAccordionGroup [fullCollapsible]="accordionFullCollapsible" [multiExpandable]="accordionMultiExpandable">
         <div ngxbAccordionHeader #firstHeader="ngxbAccordionHeader" contentId="first">
@@ -93,20 +93,20 @@
     </section>
 
     <h2>Button</h2>
-    <section id="button">
+    <section id="button" class="flex gap-4">
       <button ngxbButton>Default</button>
-      <button ngxbButton class="ms-4" [type]="ButtonType.primary">Primary</button>
-      <button ngxbButton class="ms-4" [type]="ButtonType.subtle">Subtle</button>
-      <button ngxbButton class="ms-4" [type]="ButtonType.positive">Positive</button>
-      <button ngxbButton class="ms-4" [type]="ButtonType.negative">Negative</button>
-      <button ngxbButton class="ms-4" disabled>Disabled</button>
+      <button ngxbButton [type]="ButtonType.primary">Primary</button>
+      <button ngxbButton [type]="ButtonType.subtle">Subtle</button>
+      <button ngxbButton [type]="ButtonType.positive">Positive</button>
+      <button ngxbButton [type]="ButtonType.negative">Negative</button>
+      <button ngxbButton disabled>Disabled</button>
     </section>
 
     <h2>Checkbox</h2>
-    <section id="checkbox">
+    <section id="checkbox" class="flex gap-4">
       <ngxb-checkbox>Default</ngxb-checkbox>
-      <ngxb-checkbox class="ms-4" [disabled]="true">Disabled unchecked</ngxb-checkbox>
-      <ngxb-checkbox class="ms-4" [disabled]="true" [(ngModel)]="checkboxDisabledValue">Disabled checked</ngxb-checkbox>
+      <ngxb-checkbox [disabled]="true">Disabled unchecked</ngxb-checkbox>
+      <ngxb-checkbox [disabled]="true" [(ngModel)]="checkboxDisabledValue">Disabled checked</ngxb-checkbox>
     </section>
 
     <h2>Dialog</h2>
@@ -117,7 +117,7 @@
 
     <h2>Menu</h2>
     <section id="menu" class="flex flex-col gap-8">
-      <div>
+      <div class="flex gap-4">
         <button ngxbButton ngxbMenu>
           <span>Basic menu</span>
           <ng-template #menuContent>
@@ -128,7 +128,7 @@
             </div>
           </ng-template>
         </button>
-        <button ngxbButton ngxbMenu class="ms-4">
+        <button ngxbButton ngxbMenu>
           <span>Disabled item</span>
           <ng-template #menuContent>
             <div ngxbMenuContent>
@@ -203,14 +203,14 @@
     </section>
 
     <h2>Select</h2>
-    <section id="select" class="flex flex-col gap-4">
+    <section id="select" class="flex flex-col gap-4 w-1/2">
       <ngxb-select inputId="select-basic" [options]="selectOptions"></ngxb-select>
       <ngxb-select inputId="select-with-label-and-placeholder" label="Label goes here" placeholder="This is the placeholder" [options]="selectOptions"></ngxb-select>
       <ngxb-select inputId="select-disabled" label="Disabled" [options]="selectOptions" [disabled]="true" [(ngModel)]="selectDisabledValue"></ngxb-select>
     </section>
 
     <h2>Text</h2>
-    <section id="text" class="flex flex-col gap-4">
+    <section id="text" class="flex flex-col gap-4 w-1/2">
       <ngxb-text inputId="text-basic"></ngxb-text>
       <ngxb-text inputId="text-with-label-placeholder" label="Label goes here" placeholder="This is the placeholder"></ngxb-text>
       <ngxb-text inputId="text-with-icon-button" label="Button after input" buttonTooltip="Inner button tooltip" [maxLength]="1000" [buttonIcon]="['fas', 'triangle-exclamation']" (buttonClick)="alert('Button clicked!')"></ngxb-text>
@@ -223,7 +223,7 @@
     </section>
 
     <h2>Toggle</h2>
-    <section id="toggle" class="flex flex-col gap-4">
+    <section id="toggle" class="flex flex-col gap-4 w-1/3">
       <ngxb-toggle label="Default"></ngxb-toggle>
       <ngxb-toggle label="Start toggled" [(ngModel)]="toggleValue"></ngxb-toggle>
       <ngxb-toggle label="Disabled (Off)" [disabled]="true"></ngxb-toggle>
