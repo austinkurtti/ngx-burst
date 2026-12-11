@@ -1,0 +1,11 @@
+<div class="notification-stack">
+  @for (item of notifications(); track item.id) {
+  <ngxb-notification
+    [message]="item.message"
+    [type]="item.type"
+    [dismissable]="item.dismissable"
+    [icon]="item.icon"
+    [dismiss]="() => remove(item.id)"
+  ></ngxb-notification>
+  }
+</div>

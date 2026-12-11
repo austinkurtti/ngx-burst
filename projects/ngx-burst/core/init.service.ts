@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faCircle as farCircle, faCircleDot as farCircleDot, faSquare as farSquare } from '@fortawesome/free-regular-svg-icons';
-import { faCaretDown as fasCaretDown, faCheck as fasCheck, faCheckSquare as fasCheckSquare, faQuestionCircle as fasQuestionCircle, faXmark as fasXmark } from '@fortawesome/free-solid-svg-icons';
+import { faCaretDown as fasCaretDown, faCheck as fasCheck, faCheckSquare as fasCheckSquare, faCircleCheck as fasCircleCheck, faCircleInfo as fasCircleInfo, faCircleXmark as fasCircleXmark, faQuestionCircle as fasQuestionCircle, faXmark as fasXmark } from '@fortawesome/free-solid-svg-icons';
 import { NgxbThemeService } from './theme.service';
 
 @Injectable({
@@ -23,6 +23,9 @@ export class NgxbInitService {
       fasCaretDown,
       fasCheck,
       fasCheckSquare,
+      fasCircleCheck,
+      fasCircleInfo,
+      fasCircleXmark,
       fasQuestionCircle,
       fasXmark
     );

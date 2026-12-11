@@ -1,0 +1,9 @@
+<div class="notification-content">
+  <fa-icon [icon]="icon()"></fa-icon>
+  <span>{{message()}}</span>
+</div>
+@if (dismissable()) {
+<button ngxbButton [type]="buttonType[type()]" (click)="dismiss()?.()">
+  <fa-icon [icon]="['fas', 'xmark']"></fa-icon>
+</button>
+}

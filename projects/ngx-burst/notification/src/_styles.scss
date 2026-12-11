@@ -1,0 +1,50 @@
+@use '../../src/styles/variables' as vars;
+
+ngxb-notification-container {
+  align-items: end;
+  display: flex;
+  inset: 0;
+  padding: vars.$core-size;
+  pointer-events: none;
+  position: fixed;
+  z-index: var(--ngxb-dialog-z-index);
+
+  .notification-stack {
+    display: flex;
+    flex-direction: column;
+    gap: vars.$core-size;
+
+    ngxb-notification {
+      align-items: center;
+      border-radius: calc(vars.$core-size / 4);
+      display: flex;
+      gap: calc(vars.$core-size * 3);
+      height: calc(vars.$core-size * 3);
+      padding: vars.$core-size;
+
+      &.info {
+        background-color: var(--ngxb-notification-color-info);
+        color: var(--ngxb-notification-color-on-info);
+      }
+
+      &.success {
+        background-color: var(--ngxb-notification-color-success);
+        color: var(--ngxb-notification-color-on-success);
+      }
+
+      &.error {
+        background-color: var(--ngxb-notification-color-error);
+        color: var(--ngxb-notification-color-on-error);
+      }
+
+      .notification-content {
+        display: flex;
+        gap: vars.$core-size;
+      }
+
+      .ngxb-button {
+        pointer-events: all;
+      }
+    }
+  }
+}

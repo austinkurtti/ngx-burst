@@ -58,7 +58,8 @@ $button: (
   'color-primary-active': var(--ngxb-color-primary-active),
   'color-on-primary': var(--ngxb-color-on-primary),
 
-  'color-subtle': var(--ngxb-color-background),
+  // 'color-subtle': var(--ngxb-color-background),
+  'color-subtle': transparent,
   'color-subtle-hover': var(--ngxb-color-background-secondary),
   'color-subtle-active': var(--ngxb-color-background-tertiary),
   'color-on-subtle': var(--ngxb-color-on-background),
@@ -99,6 +100,19 @@ $menu: (
 
   'item-color-background-hover': var(--ngxb-color-background-secondary),
   'item-color-background-active': var(--ngxb-color-background-tertiary)
+);
+
+$notification: (
+  'color-info': var(--ngxb-color-primary),
+  'color-on-info': var(--ngxb-color-on-primary),
+
+  'color-success': var(--ngxb-color-positive),
+  'color-on-success': var(--ngxb-color-on-positive),
+
+  'color-error': var(--ngxb-color-negative),
+  'color-on-error': var(--ngxb-color-on-negative),
+
+  'z-index': vars.$z-index-notification
 );
 
 $radio: (
@@ -165,6 +179,7 @@ $map: map.deep-merge(
     'checkbox': $checkbox,
     'dialog': $dialog,
     'menu': $menu,
+    'notification': $notification,
     'radio': $radio,
     'select': $select,
     'text': $text,
