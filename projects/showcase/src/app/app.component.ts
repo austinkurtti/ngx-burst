@@ -61,6 +61,12 @@ export class AppComponent {
     { label: 'Cursor', value: 'cursor' },
     { label: 'Element', value: 'element' }
   ];
+  public effectType: 'explosion' | 'fireworks' | 'ripple' = 'explosion';
+  public effectTypeOptions: NgxbSelectOption<'explosion' | 'fireworks' | 'ripple'>[] = [
+    { label: 'Explosion', value: 'explosion' },
+    { label: 'Fireworks', value: 'fireworks' },
+    { label: 'Water Ripple', value: 'ripple' }
+  ];
   public menuPosition = NgxbMenuPosition.topStart;
   public menuPositionOptions: NgxbSelectOption<NgxbMenuPosition>[] = [
     { label: 'Top Start', value: NgxbMenuPosition.topStart },
@@ -140,10 +146,10 @@ export class AppComponent {
   public demoEffect(effect: string): void {
     switch (effect) {
       case 'launched-fireworks':
-        this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
+        this._effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
         break;
       case 'launched-fireworks-with-trail':
-        this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true, showTrail: true });
+        this._effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true, showTrail: true });
         break;
     }
   }

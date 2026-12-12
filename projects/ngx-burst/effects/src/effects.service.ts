@@ -2,7 +2,9 @@ import { isPlatformBrowser } from '@angular/common';
 import { ApplicationRef, ComponentRef, createComponent, EnvironmentInjector, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { NgxbEffectsContainerComponent } from './effects-container.component';
 import { NGXB_EFFECT_HANDLERS, NgxbEffectHandler, NgxbEffectOrigin, NgxbEffectPayload } from './effects.models';
+import { NgxbExplosionHandler, NgxbExplosionOptions } from './handlers/explosion.handler';
 import { NgxbFireworkOptions, NgxbFireworksHandler } from './handlers/fireworks.handler';
+import { NgxbWaterRippleHandler, NgxbWaterRippleOptions } from './handlers/water-ripple.handler';
 import { NGXB_EFFECTS_CONFIG } from './provide-effects';
 
 @Injectable({
@@ -20,16 +22,32 @@ export class NgxbEffectsService {
   constructor() {
     const customHandlers = this._injectedHandlers.flat();
     // Register handlers for built-in effects, plus any overrides/additions
-    [new NgxbFireworksHandler(), ...customHandlers].forEach(h => this.registerHandler(h));
+    [new NgxbExplosionHandler(), new NgxbFireworksHandler(), new NgxbWaterRippleHandler(), ...customHandlers].forEach(h => this.registerHandler(h));
   }
 
   public registerHandler(handler: NgxbEffectHandler): void {
     this._handlers.set(handler.type, handler);
   }
 
-  public shootFireworks(origin: NgxbEffectOrigin, options?: NgxbFireworkOptions) {
+  public triggerExplosion(origin: NgxbEffectOrigin, options?: NgxbExplosionOptions) {
+    this.trigger({
+      type: 'explosion',
+      origin,
+      options
+    });
+  }
+
+  public triggerFireworks(origin: NgxbEffectOrigin, options?: NgxbFireworkOptions) {
     this.trigger({
       type: 'fireworks',
+      origin,
+      options
+    });
+  }
+
+  public triggerWaterRipple(origin: NgxbEffectOrigin, options?: NgxbWaterRippleOptions) {
+    this.trigger({
+      type: 'ripple',
       origin,
       options
     });

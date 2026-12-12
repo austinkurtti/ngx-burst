@@ -119,12 +119,13 @@
       <div>
         <h3>Directive</h3>
         <div class="flex flex-col gap-4">
-          <div class="flex">
+          <div class="flex gap-4">
             <ngxb-select style="min-width: 200px" inputId="choose-effect-origin" placeholder="Choose an origin" [options]="effectOriginOptions" [(ngModel)]="effectOrigin"></ngxb-select>
+            <ngxb-select style="min-width: 200px" inputId="choose-effect-type" placeholder="Choose a type" [options]="effectTypeOptions" [(ngModel)]="effectType"></ngxb-select>
           </div>
           <div class="flex gap-4">
             <!-- [ngxbEffectOptions]="{ count: 90, colors: ['#ffbe0b', '#fb5607', '#ff006e'] }" -->
-            <button style="aspect-ratio: 1 / 1; height: 6rem" ngxbButton ngxbEffectTrigger="fireworks" [ngxbEffectOrigin]="effectOrigin">Fireworks</button>
+            <button style="aspect-ratio: 1 / 1; height: 8rem" ngxbButton [ngxbEffectTrigger]="effectType" [ngxbEffectOrigin]="effectOrigin">Trigger effect</button>
           </div>
         </div>
       </div>
