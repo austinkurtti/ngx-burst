@@ -5,7 +5,7 @@ import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/but
 import { NgxbCheckboxComponent } from '@austinkurtti/ngx-burst/checkbox';
 import { NgxbThemeService } from '@austinkurtti/ngx-burst/core';
 import { NgxbDialogOpenerDirective, NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
-import { NgxbEffectsService } from '@austinkurtti/ngx-burst/effects';
+import { NgxbEffectsService, NgxbEffectTriggerDirective } from '@austinkurtti/ngx-burst/effects';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition, NgxbMenuWidth } from '@austinkurtti/ngx-burst/menu';
 import { NgxbNotificationService, NgxbNotificationType } from '@austinkurtti/ngx-burst/notification';
 import { NgxbRadioGroupComponent, NgxbRadioOption } from '@austinkurtti/ngx-burst/radio';
@@ -30,6 +30,7 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
     NgxbButtonDirective,
     NgxbCheckboxComponent,
     NgxbDialogOpenerDirective,
+    NgxbEffectTriggerDirective,
     NgxbMenuContentDirective,
     NgxbMenuDirective,
     NgxbMenuItemDirective,
@@ -54,6 +55,11 @@ export class AppComponent {
     { label: 'Medium', value: NgxbDialogSize.medium },
     { label: 'Large', value: NgxbDialogSize.large },
     { label: 'Fullscreen', value: NgxbDialogSize.fullscreen }
+  ];
+  public effectOrigin: 'cursor' | 'element' = 'cursor';
+  public effectOriginOptions: NgxbSelectOption<'cursor' | 'element'>[] = [
+    { label: 'Cursor', value: 'cursor' },
+    { label: 'Element', value: 'element' }
   ];
   public menuPosition = NgxbMenuPosition.topStart;
   public menuPositionOptions: NgxbSelectOption<NgxbMenuPosition>[] = [
@@ -133,9 +139,6 @@ export class AppComponent {
 
   public demoEffect(effect: string): void {
     switch (effect) {
-      case 'fireworks':
-        this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
-        break;
       case 'launched-fireworks':
         this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
         break;
