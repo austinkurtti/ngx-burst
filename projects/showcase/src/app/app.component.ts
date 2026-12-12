@@ -138,6 +138,10 @@ export class AppComponent {
         break;
       case 'launched-fireworks':
         this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
+        break;
+      case 'launched-fireworks-with-trail':
+        this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true, showTrail: true });
+        break;
     }
   }
 
