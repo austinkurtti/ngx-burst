@@ -3,6 +3,7 @@ import { ApplicationRef, ComponentRef, createComponent, EnvironmentInjector, inj
 import { NgxbEffectsContainerComponent } from './effects-container.component';
 import { NGXB_EFFECT_HANDLERS, NgxbEffectHandler, NgxbEffectOrigin, NgxbEffectPayload } from './effects.models';
 import { NgxbFireworkOptions, NgxbFireworksHandler } from './handlers/fireworks.handler';
+import { NGXB_EFFECTS_CONFIG } from './provide-effects';
 
 @Injectable({
   providedIn: 'root'
@@ -10,15 +11,16 @@ import { NgxbFireworkOptions, NgxbFireworksHandler } from './handlers/fireworks.
 export class NgxbEffectsService {
   private readonly _appRef = inject(ApplicationRef);
   private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly _config = inject(NGXB_EFFECTS_CONFIG, { optional: true });
   private readonly _injectedHandlers = inject(NGXB_EFFECT_HANDLERS, { optional: true }) ?? [];
   private readonly _handlers = new Map<string, NgxbEffectHandler>();
 
   private _containerRef?: ComponentRef<NgxbEffectsContainerComponent>;
 
   constructor() {
+    const customHandlers = this._injectedHandlers.flat();
     // Register handlers for built-in effects, plus any overrides/additions
-    // TODO - create provideEffects helper function for user implementation of override/addition defintions
-    [new NgxbFireworksHandler(), ...this._injectedHandlers].forEach(h => this.registerHandler(h));
+    [new NgxbFireworksHandler(), ...customHandlers].forEach(h => this.registerHandler(h));
   }
 
   public registerHandler(handler: NgxbEffectHandler): void {
@@ -34,7 +36,7 @@ export class NgxbEffectsService {
   }
 
   public trigger<T>(payload: NgxbEffectPayload<T>): void {
-    if (!this._isBrowser) return;
+    if (!this._isBrowser || this._config?.disabled) return;
 
     const handler = this._handlers.get(payload.type);
     if (!handler) {

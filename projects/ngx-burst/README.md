@@ -11,10 +11,11 @@ npm install @austinkurtti/ngx-burst
 ### Provide
 
 To properly initialize ngx-burst, add the `provideNgxBurst()` function to the providers array in the app's root `ApplicationConfig`. This will accomplish the following:
-- Initializes the ThemeService and applies a saved theme from local storage, if it exists. If there is no saved theme, the "light" theme will be applied.
-- Adds the necessary FontAwesome icons to the app's FaIconLibrary. This ensure some Components will appear as expected.
+- Initializes the ThemeService and applies a saved theme from local storage, if it exists. If there is no saved theme, the `light` theme will be applied.
+- Adds the necessary FontAwesome icons to the app's `FaIconLibrary`. This ensure some Components will appear as expected.
 
 ```ts
+// app.config.ts
 import { provideNgxBurst } from '@austinkurtti/ngx-burst/core';
 
 ...
@@ -28,9 +29,30 @@ bootstrapApplication(AppComponent, {
 })
 ```
 
+There is a selection of effects that come out-of-the-box in `ngx-burst`. But if a custom effect is desired, create a new effect handler (extending `NgxbEffectHandler`) and provide it using `provideNgxBurstEffects()`.
+
+```ts
+// app.config.ts
+import { provideNgxBurstEffects } from '@austinkurtti/ngx-effects';
+import { ShootingStarHandler } from '@your-scope/shooting-star.handler';
+
+...
+
+bootstrapApplication(AppComponent, {
+  ...
+  providers: [
+    ...
+    provideNgxBurstEffects({
+      handlers: [ShootingStarHandler],
+      defaultColors: ['#00f5d4', '#fee440', '#f15bb5']
+    })
+  ]
+});
+```
+
 ### Use
 
-Every Directive and Component is standalone. Simply add the needed classes into the imports array of the Module or standalone Component using them. Related Directives and Components will come from the same namespace. For example, all Accordion Directives can be imported from the `@austinkurtti/ngx-burst/accordion` namespace.
+Every Directive and Component is standalone. Add the needed classes into the imports array of the Module or standalone Component using them. Related Directives and Components will come from the same namespace. For example, all Accordion Directives can be imported from the `@austinkurtti/ngx-burst/accordion` namespace.
 
 ```ts
 import { NgxbButtonDirective } from '@austinkurtti/ngx-burst/button';
@@ -49,7 +71,7 @@ import { NgxbButtonDirective } from '@austinkurtti/ngx-burst/button';
 
 #### Reset
 
-Browsers can have different opinions on how standard HTML elements appear and behave. Use the reset mixin to normalize much of this behavior and establish a more consistent baseline.
+Browsers can have different opinions on how standard HTML elements appear and behave. Use the reset mixin to add some light normalization of this behavior and establish a more consistent baseline.
 
 #### Theme
 
@@ -68,14 +90,16 @@ The theme mixin accepts an override map, allowing precise customization of indiv
 ```scss
 @include ngxb.theme((
   'light': (
+    // Overrides the --ngxb-color-primary variable. All components that reference this variable will also receive the new value.
+    'color-primary': '#19e0a1',
+
     'button': (
-      'color-primary': 'orange'
+      // Overrides only the --ngxb-button-color-primary variable.
+      'color-primary': '#e0a119'
     )
   ),
   'dark': (
-    'checkbox': (
-      'color-checked': 'pink'
-    )
+    ...
   )
 ));
 ```
