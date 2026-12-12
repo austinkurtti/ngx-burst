@@ -10,7 +10,8 @@
     "bump:major": "node scripts/bump-version.js major",
     "bump:minor": "node scripts/bump-version.js minor",
     "bump:patch": "node scripts/bump-version.js patch",
-    "publish": "npm run clean && ng build ngx-burst && cd dist/ngx-burst && npm publish"
+    "publish": "npm run clean && ng build ngx-burst && cd dist/ngx-burst && npm publish",
+    "lint": "ng lint"
   },
   "private": true,
   "dependencies": {
@@ -33,11 +34,14 @@
     "@angular/build": "^21.2.10",
     "@angular/cli": "^21.2.10",
     "@angular/compiler-cli": "^21.2.12",
+    "@eslint/js": "^10.0.1",
     "@fortawesome/angular-fontawesome": "^4.0.0",
     "@fortawesome/fontawesome-svg-core": "^7.2.0",
     "@fortawesome/free-regular-svg-icons": "^7.2.0",
     "@fortawesome/free-solid-svg-icons": "^7.2.0",
     "@types/jasmine": "~5.1.0",
+    "angular-eslint": "21.4.0",
+    "eslint": "^10.3.0",
     "jasmine-core": "~5.5.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
@@ -48,6 +52,7 @@
     "npm-run-all": "^4.1.5",
     "rimraf": "^6.0.1",
     "typescript": "~5.9.3",
+    "typescript-eslint": "8.59.2",
     "wait-on": "^8.0.2"
   }
 }

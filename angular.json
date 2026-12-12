@@ -33,6 +33,16 @@
               "zone.js/testing"
             ]
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/ngx-burst/**/*.ts",
+              "projects/ngx-burst/**/*.html"
+            ],
+            "eslintConfig": "projects/ngx-burst/eslint.config.js"
+          }
         }
       }
     },
@@ -68,7 +78,9 @@
               "projects/showcase/src/styles.scss"
             ],
             "stylePreprocessorOptions": {
-              "includePaths": ["dist/ngx-burst"]
+              "includePaths": [
+                "dist/ngx-burst"
+              ]
             },
             "scripts": []
           },
@@ -133,6 +145,16 @@
               "projects/showcase/src/styles.scss"
             ],
             "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/showcase/**/*.ts",
+              "projects/showcase/**/*.html"
+            ],
+            "eslintConfig": "projects/showcase/eslint.config.js"
           }
         }
       }
