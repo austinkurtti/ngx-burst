@@ -5,6 +5,7 @@ import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/but
 import { NgxbCheckboxComponent } from '@austinkurtti/ngx-burst/checkbox';
 import { NgxbThemeService } from '@austinkurtti/ngx-burst/core';
 import { NgxbDialogOpenerDirective, NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
+import { NgxbEffectsService } from '@austinkurtti/ngx-burst/effects';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition, NgxbMenuWidth } from '@austinkurtti/ngx-burst/menu';
 import { NgxbNotificationService, NgxbNotificationType } from '@austinkurtti/ngx-burst/notification';
 import { NgxbRadioGroupComponent, NgxbRadioOption } from '@austinkurtti/ngx-burst/radio';
@@ -104,6 +105,7 @@ export class AppComponent {
   public TooltipPosition = NgxbTooltipPosition;
 
   private _dialogService = inject(NgxbDialogService);
+  private _effectsService = inject(NgxbEffectsService);
   private _iconLib = inject(FaIconLibrary);
   private _notificationService = inject(NgxbNotificationService);
   private _themeService = inject(NgxbThemeService);
@@ -126,6 +128,16 @@ export class AppComponent {
       dialogRef.instance.closeCallback = () => {
         console.log('closeCallback - Dialog closed');
       }
+    }
+  }
+
+  public demoEffect(effect: string): void {
+    switch (effect) {
+      case 'fireworks':
+        this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+        break;
+      case 'launched-fireworks':
+        this._effectsService.shootFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
     }
   }
 

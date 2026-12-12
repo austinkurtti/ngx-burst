@@ -99,6 +99,10 @@ $dialog: (
   'z-index': vars.$z-index-dialog
 );
 
+$effects: (
+  'z-index': vars.$z-index-effects
+);
+
 $menu: (
   'color-background': var(--ngxb-color-background),
 

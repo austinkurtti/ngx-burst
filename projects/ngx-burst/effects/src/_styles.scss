@@ -1,0 +1,10 @@
+ngxb-effects-container {
+  canvas {
+    inset: 0;
+    height: 100vh;
+    pointer-events: none;
+    position: fixed;
+    width: 100vw;
+    z-index: var(--ngxb-effects-z-index);
+  }
+}
