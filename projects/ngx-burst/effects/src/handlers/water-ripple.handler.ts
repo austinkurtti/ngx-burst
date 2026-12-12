@@ -79,9 +79,11 @@ class NgxbSplashCenterParticle implements NgxbParticle {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
-    const t = this.elapsed / this.duration;
+    const t = Math.min(Math.max(this.elapsed / this.duration, 0), 1);
     const radius = 5 * (1 - t);
     const alpha = 0.7 * (1 - t);
+
+    if (radius <= 0) return;
 
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);

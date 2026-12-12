@@ -27,9 +27,11 @@ class NgxbFlashParticle implements NgxbParticle {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
-    const progress = this.elapsed / this.duration;
+    const progress = Math.min(Math.max(this.elapsed / this.duration, 0), 1);
     const radius = this.maxRadius * (0.3 + 0.7 * progress);
     const alpha = 1 - progress;
+
+    if (radius <= 0 || alpha <= 0) return;
 
     ctx.save();
     const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, radius);
@@ -164,8 +166,10 @@ class NgxbSmokePlumeParticle implements NgxbParticle {
   }
 
   draw(ctx: CanvasRenderingContext2D): void {
+    if (this.radius <= 0 || this.alpha <= 0) return;
+
     ctx.save();
-    ctx.globalAlpha = Math.max(0, this.alpha);
+    ctx.globalAlpha = Math.min(1, this.alpha);
     ctx.fillStyle = this.color;
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
@@ -180,7 +184,7 @@ export class NgxbExplosionHandler implements NgxbEffectHandler<NgxbExplosionOpti
   private readonly smokeColors = ['#334155', '#475569', '#1e293b'];
 
   spawn(origin: NgxbEffectOrigin, options?: NgxbExplosionOptions): NgxbParticle[] {
-    const scale = options?.scale ?? 1;
+    const scale = Math.max(0.1, options?.scale ?? 1);
     const colors = options?.colors?.length ? options.colors : this.defaultColors;
     const debrisCount = options?.debrisCount ?? 40;
     const includeSmoke = options?.includeSmoke ?? true;
