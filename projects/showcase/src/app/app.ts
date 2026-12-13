@@ -42,7 +42,7 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
     NgxbTooltipDirective
   ]
 })
-export class AppComponent implements OnInit {
+export class App implements OnInit {
   private readonly _dialogService = inject(NgxbDialogService);
   private readonly _effectsService = inject(NgxbEffectsService);
   private readonly _iconLib = inject(FaIconLibrary);
