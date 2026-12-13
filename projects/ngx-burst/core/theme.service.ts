@@ -1,23 +1,25 @@
-import { effect, Injectable, signal } from '@angular/core';
-import { LocalStorageService } from './local-storage.service';
+import { effect, inject, Injectable, signal } from '@angular/core';
+import { NgxbLocalStorageService, NgxbStorablePrimitive } from './local-storage.service';
 
-export enum ThemeSettings {
-  SyncWithBrowser = 'syncWithBrowser',
-  Theme = 'theme'
+export enum NgxbThemeSettings {
+  Name = 'name',
+  SyncWithBrowser = 'syncWithBrowser'
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class NgxbThemeService {
-  private readonly _localStoragePrefix = 'theme';
+  private readonly localStorageService = inject(NgxbLocalStorageService);
 
-  public syncWithBrowser = signal(false);
-  public theme = signal('light');
+  private readonly localStoragePrefix = 'theme';
 
-  private _themeOverride = false;
+  private themeOverride = false;
 
-  public get prefersReducedMotion(): boolean {
+  readonly syncWithBrowser = signal(false);
+  readonly theme = signal('light');
+
+  get prefersReducedMotion(): boolean {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
@@ -25,73 +27,45 @@ export class NgxbThemeService {
     // Watch for any setting changes and re-apply theme
     effect(() => {
       // Only update local storage if this isn't a theme override
-      if (!this._themeOverride) {
-        this._updateSettingInLocalStorage(ThemeSettings.SyncWithBrowser, this.syncWithBrowser());
-        this._updateSettingInLocalStorage(ThemeSettings.Theme, this.theme());
+      if (!this.themeOverride) {
+        this.updateSettingInLocalStorage(NgxbThemeSettings.SyncWithBrowser, this.syncWithBrowser());
+        this.updateSettingInLocalStorage(NgxbThemeSettings.Name, this.theme());
       }
 
-      this._applyTheme();
+      this.applyTheme();
     });
   }
 
-  public init() {
-    this._syncThemeSettingsWithLocalStorage();
+  init() {
+    this.syncThemeSettingsWithLocalStorage();
 
     // Do first theme application
-    this._applyTheme();
+    this.applyTheme();
   }
 
-  public themeOverride(theme: string): void {
-    this._themeOverride = true;
+  overrideTheme(theme: string): void {
+    this.themeOverride = true;
     this.theme.set(theme);
   }
 
-  public removeThemeOverride(): void {
-    this._themeOverride = false;
-    this._syncThemeSettingsWithLocalStorage();
+  removeThemeOverride(): void {
+    this.themeOverride = false;
+    this.syncThemeSettingsWithLocalStorage();
   }
 
-  private _getStorageKey(setting: ThemeSettings): string {
-    // Re-use old 'theme' key for base setting, otherwise use prefix
-    return setting === ThemeSettings.Theme
-      ? setting
-      : `${this._localStoragePrefix}_${setting}`;
-  }
+  private readonly getStorageKey = (setting: NgxbThemeSettings): string => `${this.localStoragePrefix}_${setting}`;
 
-  private _getSettingFromLocalStorage(setting: ThemeSettings): any {
-    let value = LocalStorageService.getItem(this._getStorageKey(setting));
-
-    // Get the default value if no entry exists
-    if (value === null) {
-      switch (setting) {
-        case ThemeSettings.SyncWithBrowser:
-          value = false;
-          break;
-        case ThemeSettings.Theme:
-          value = 'light';
-          break;
-      }
-    }
-
-    // Migrate old theme values
-    if (setting === ThemeSettings.Theme && typeof value === 'boolean') {
-      value = value ? 'dark' : 'light';
-    }
-
-    return value;
-  }
-
-  private _syncThemeSettingsWithLocalStorage(): void {
+  private syncThemeSettingsWithLocalStorage(): void {
     // Sync signals with local storage
-    this.syncWithBrowser.set(this._getSettingFromLocalStorage(ThemeSettings.SyncWithBrowser));
-    this.theme.set(this._getSettingFromLocalStorage(ThemeSettings.Theme));
+    this.syncWithBrowser.set(this.localStorageService.getBoolean(this.getStorageKey(NgxbThemeSettings.SyncWithBrowser)) ?? false);
+    this.theme.set(this.localStorageService.getString(this.getStorageKey(NgxbThemeSettings.Name)) ?? 'light');
   }
 
-  private _updateSettingInLocalStorage(setting: ThemeSettings, value: any): void {
-    LocalStorageService.setItem(this._getStorageKey(setting), value);
+  private updateSettingInLocalStorage(setting: NgxbThemeSettings, value: NgxbStorablePrimitive): void {
+    this.localStorageService.setItem(this.getStorageKey(setting), value);
   }
 
-  private _applyTheme(): void {
+  private applyTheme(): void {
     if (this.syncWithBrowser()) {
       document.documentElement.setAttribute('data-theme', 'sync');
     } else {

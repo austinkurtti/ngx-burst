@@ -25,7 +25,7 @@ export interface NgxbEffectPayload<T = Record<string, unknown>> {
   options?: T;
 }
 
-export interface NgxbEffectHandler<T = any> {
+export interface NgxbEffectHandler<T = unknown> {
   readonly type: string;
   /**
    * Initializes effect particles

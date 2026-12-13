@@ -6,4 +6,4 @@ import { Directive } from '@angular/core';
     'class': 'dialog-header'
   }
 })
-export class NgxbDialogHeaderDirective { }
+export class NgxbDialogHeaderDirective {}

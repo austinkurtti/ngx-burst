@@ -15,124 +15,125 @@ import { NgxbTooltipPosition } from './tooltip-position';
   selector: '[ngxbTooltip]'
 })
 export class NgxbTooltipDirective implements OnDestroy {
-  public tooltipContent = input.required<string>();
-  public tooltipDelay = input(500);
-  public tooltipEnabled = input(true);
-  public tooltipPosition = input(NgxbTooltipPosition.top);
+  private readonly hostElement = inject(ElementRef);
+  private readonly renderer = inject(Renderer2);
 
-  private _hostElement = inject(ElementRef);
-  private _renderer = inject(Renderer2);
+  private readonly unlisteners: (() => void)[] = [];
+  // TODO - replace with configurable base size
+  private readonly baseSizePx = 16 / 2;
 
-  private _tooltipEl: HTMLDivElement | null = null;
-  private _unlisteners: Array<() => void> = [];
-  private _debounceSubscription: Subscription | null = null;
-  private get _tooltipContainerEl(): HTMLDivElement | null {
+  private tooltipEl: HTMLDivElement | null = null;
+  private debounceSubscription: Subscription | null = null;
+
+  private get tooltipContainerEl(): HTMLDivElement | null {
     let el = document.querySelector('#ngxb-tooltip-container');
     if (!el) {
-      el = <HTMLDivElement>this._renderer.createElement('div');
+      el = this.renderer.createElement('div') as HTMLDivElement;
       el.id = 'ngxb-tooltip-container';
-      this._renderer.appendChild(document.body, el);
+      this.renderer.appendChild(document.body, el);
     }
-    return <HTMLDivElement>el;
+    return el as HTMLDivElement;
   }
 
-  // TODO - replace with configurable base size
-  private _baseSizePx = 16 / 2;
+  readonly tooltipContent = input.required<string>();
+  readonly tooltipDelay = input(500);
+  readonly tooltipEnabled = input(true);
+  readonly tooltipPosition = input(NgxbTooltipPosition.top);
 
   @HostListener('mouseover')
   mouseover() {
-    this._showTooltip();
+    this.showTooltip();
   }
 
   @HostListener('focus')
   focus() {
-    this._showTooltip();
+    this.showTooltip();
   }
 
-  public ngOnDestroy(): void {
-    this._hideTooltip();
+  ngOnDestroy(): void {
+    this.hideTooltip();
   }
 
-  private _showTooltip(): void {
+  private showTooltip(): void {
     // Prevent duplicate tooltips
-    if (this._debounceSubscription || !this.tooltipEnabled()) {
+    if (this.debounceSubscription || !this.tooltipEnabled()) {
       return;
     }
 
-    this._debounceSubscription = timer(this.tooltipDelay()).subscribe(() => {
+    this.debounceSubscription = timer(this.tooltipDelay()).subscribe(() => {
       // Create the tooltip element
-      this._tooltipEl = <HTMLDivElement>this._renderer.createElement('div');
-      this._tooltipEl.textContent = this.tooltipContent();
-      this._renderer.addClass(this._tooltipEl, 'ngxb-tooltip');
+      this.tooltipEl = this.renderer.createElement('div') as HTMLDivElement;
+      this.tooltipEl.textContent = this.tooltipContent();
+      this.renderer.addClass(this.tooltipEl, 'ngxb-tooltip');
 
       // Render the tooltip by appending it now, that way it's rendered size can be used to better position it
-      this._renderer.appendChild(this._tooltipContainerEl, this._tooltipEl);
+      this.renderer.appendChild(this.tooltipContainerEl, this.tooltipEl);
 
       // Position tooltip relative to the host element
-      const hostRect = this._hostElement.nativeElement.getBoundingClientRect();
+      const hostRect = this.hostElement.nativeElement.getBoundingClientRect();
       switch (this.tooltipPosition()) {
         case NgxbTooltipPosition.top:
-          if ((hostRect.y - this._baseSizePx - this._tooltipEl.clientHeight) < 0) {
-            this._positionBottom();
+          if ((hostRect.y - this.baseSizePx - this.tooltipEl.clientHeight) < 0) {
+            this.positionBottom();
           } else {
-            this._positionTop();
+            this.positionTop();
           }
           break;
         case NgxbTooltipPosition.right:
-          if ((hostRect.x + hostRect.width + this._baseSizePx + this._tooltipEl.clientWidth) > document.body.clientWidth) {
-            this._positionLeft();
+          if ((hostRect.x + hostRect.width + this.baseSizePx + this.tooltipEl.clientWidth) > document.body.clientWidth) {
+            this.positionLeft();
           } else {
-            this._positionRight();
+            this.positionRight();
           }
           break;
         case NgxbTooltipPosition.bottom:
-          if ((hostRect.y + hostRect.height + this._baseSizePx + this._tooltipEl.clientHeight) > document.body.clientHeight) {
-            this._positionTop();
+          if ((hostRect.y + hostRect.height + this.baseSizePx + this.tooltipEl.clientHeight) > document.body.clientHeight) {
+            this.positionTop();
           } else {
-            this._positionBottom();
+            this.positionBottom();
           }
           break;
         case NgxbTooltipPosition.left:
-          if ((hostRect.x - this._baseSizePx - this._tooltipEl.clientWidth) < 0) {
-            this._positionRight();
+          if ((hostRect.x - this.baseSizePx - this.tooltipEl.clientWidth) < 0) {
+            this.positionRight();
           } else {
-            this._positionLeft();
+            this.positionLeft();
           }
           break;
       }
 
       // Hide the tooltip once one of the hide events triggers
-      this._hideListen();
+      this.hideListen();
     });
 
     // If there is a tooltipDelay, don't show the tooltip if any of the hide events trigger before the debounce finishes
     if (this.tooltipDelay() > 0) {
-      this._hideListen();
+      this.hideListen();
     }
   }
 
-  private _hideTooltip = (): void => {
-    if (this._tooltipEl) {
-      this._renderer.removeChild(this._tooltipContainerEl, this._tooltipEl);
-      this._tooltipEl = null;
+  private readonly hideTooltip = (): void => {
+    if (this.tooltipEl) {
+      this.renderer.removeChild(this.tooltipContainerEl, this.tooltipEl);
+      this.tooltipEl = null;
     }
 
-    this._hideUnlisten();
-    this._debounceSubscription?.unsubscribe();
-    this._debounceSubscription = null;
+    this.hideUnlisten();
+    this.debounceSubscription?.unsubscribe();
+    this.debounceSubscription = null;
   };
 
-  private _hideListen(): void {
-    this._unlisteners.push(this._renderer.listen(this._hostElement.nativeElement, 'mouseout', this._hideTooltip));
-    this._unlisteners.push(this._renderer.listen(this._hostElement.nativeElement, 'blur', this._hideTooltip));
-    document.addEventListener('scroll', this._hideTooltip);
-    window.addEventListener('resize', this._hideTooltip);
+  private hideListen(): void {
+    this.unlisteners.push(this.renderer.listen(this.hostElement.nativeElement, 'mouseout', this.hideTooltip));
+    this.unlisteners.push(this.renderer.listen(this.hostElement.nativeElement, 'blur', this.hideTooltip));
+    document.addEventListener('scroll', this.hideTooltip);
+    window.addEventListener('resize', this.hideTooltip);
   }
 
-  private _hideUnlisten(): void {
-    this._unlisteners.forEach(unlistener => unlistener());
-    document.removeEventListener('scroll', this._hideTooltip);
-    window.removeEventListener('resize', this._hideTooltip);
+  private hideUnlisten(): void {
+    this.unlisteners.forEach(unlistener => unlistener());
+    document.removeEventListener('scroll', this.hideTooltip);
+    window.removeEventListener('resize', this.hideTooltip);
   }
 
   /**
@@ -142,39 +143,39 @@ export class NgxbTooltipDirective implements OnDestroy {
    * performed may skew the viewport slightly and affect the height/width of the host element.
    */
 
-  private _positionTop(): void {
-    const hostRect = this._hostElement.nativeElement.getBoundingClientRect();
-    if (this._tooltipEl) {
-      this._renderer.addClass(this._tooltipEl, 'top');
-      this._renderer.setStyle(this._tooltipEl, 'top', `${hostRect.y - this._baseSizePx - this._tooltipEl.clientHeight}px`);
-      this._renderer.setStyle(this._tooltipEl, 'left', `${hostRect.x + (hostRect.width / 2) - (this._tooltipEl.clientWidth / 2)}px`);
+  private positionTop(): void {
+    const hostRect = this.hostElement.nativeElement.getBoundingClientRect();
+    if (this.tooltipEl) {
+      this.renderer.addClass(this.tooltipEl, 'top');
+      this.renderer.setStyle(this.tooltipEl, 'top', `${hostRect.y - this.baseSizePx - this.tooltipEl.clientHeight}px`);
+      this.renderer.setStyle(this.tooltipEl, 'left', `${hostRect.x + (hostRect.width / 2) - (this.tooltipEl.clientWidth / 2)}px`);
     }
   }
 
-  private _positionRight(): void {
-    const hostRect = this._hostElement.nativeElement.getBoundingClientRect();
-    if (this._tooltipEl) {
-      this._renderer.addClass(this._tooltipEl, 'right');
-      this._renderer.setStyle(this._tooltipEl, 'top', `${hostRect.y + (hostRect.height / 2) - (this._tooltipEl.clientHeight / 2)}px`);
-      this._renderer.setStyle(this._tooltipEl, 'left', `${hostRect.x + hostRect.width + this._baseSizePx}px`);
+  private positionRight(): void {
+    const hostRect = this.hostElement.nativeElement.getBoundingClientRect();
+    if (this.tooltipEl) {
+      this.renderer.addClass(this.tooltipEl, 'right');
+      this.renderer.setStyle(this.tooltipEl, 'top', `${hostRect.y + (hostRect.height / 2) - (this.tooltipEl.clientHeight / 2)}px`);
+      this.renderer.setStyle(this.tooltipEl, 'left', `${hostRect.x + hostRect.width + this.baseSizePx}px`);
     }
   }
 
-  private _positionBottom(): void {
-    const hostRect = this._hostElement.nativeElement.getBoundingClientRect();
-    if (this._tooltipEl) {
-      this._renderer.addClass(this._tooltipEl, 'bottom');
-      this._renderer.setStyle(this._tooltipEl, 'top', `${hostRect.y + hostRect.height + this._baseSizePx}px`);
-      this._renderer.setStyle(this._tooltipEl, 'left', `${hostRect.x + (hostRect.width / 2) - (this._tooltipEl.clientWidth / 2)}px`);
+  private positionBottom(): void {
+    const hostRect = this.hostElement.nativeElement.getBoundingClientRect();
+    if (this.tooltipEl) {
+      this.renderer.addClass(this.tooltipEl, 'bottom');
+      this.renderer.setStyle(this.tooltipEl, 'top', `${hostRect.y + hostRect.height + this.baseSizePx}px`);
+      this.renderer.setStyle(this.tooltipEl, 'left', `${hostRect.x + (hostRect.width / 2) - (this.tooltipEl.clientWidth / 2)}px`);
     }
   }
 
-  private _positionLeft(): void {
-    const hostRect = this._hostElement.nativeElement.getBoundingClientRect();
-    if (this._tooltipEl) {
-      this._renderer.addClass(this._tooltipEl, 'left');
-      this._renderer.setStyle(this._tooltipEl, 'top', `${hostRect.y + (hostRect.height / 2) - (this._tooltipEl.clientHeight / 2)}px`);
-      this._renderer.setStyle(this._tooltipEl, 'left', `${hostRect.x - this._tooltipEl.clientWidth - this._baseSizePx}px`);
+  private positionLeft(): void {
+    const hostRect = this.hostElement.nativeElement.getBoundingClientRect();
+    if (this.tooltipEl) {
+      this.renderer.addClass(this.tooltipEl, 'left');
+      this.renderer.setStyle(this.tooltipEl, 'top', `${hostRect.y + (hostRect.height / 2) - (this.tooltipEl.clientHeight / 2)}px`);
+      this.renderer.setStyle(this.tooltipEl, 'left', `${hostRect.x - this.tooltipEl.clientWidth - this.baseSizePx}px`);
     }
   }
 }

@@ -5,6 +5,9 @@ import { NgxbTooltipDirective } from '@austinkurtti/ngx-burst/tooltip';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
+type TextOnChange = (value: string) => void;
+
+// TODO - don't hide the button when focusing on the input
 @Component({
   selector: 'ngxb-text',
   templateUrl: './text.component.html',
@@ -26,42 +29,43 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
   ]
 })
 export class NgxbTextComponent implements ControlValueAccessor {
-  public buttonIcon = input<IconProp | undefined>();
-  public buttonTooltip = input('');
-  public inputId = input.required<string>();
-  public label = input('');
-  public placeholder = input('');
-  public minLength = input(0);
-  public maxLength = input(100);
-  public disabled = model(false);
+  readonly buttonIcon = input<IconProp | undefined>();
+  readonly buttonTooltip = input('');
+  readonly inputId = input.required<string>();
+  readonly label = input('');
+  readonly placeholder = input('');
+  readonly minLength = input(0);
+  readonly maxLength = input(100);
+  readonly disabled = model(false);
 
-  public buttonClick = output();
+  readonly buttonClick = output();
 
-  public value = '';
-  public buttonType = NgxbButtonType.subtle;
-  public onChange = (value: string) => { };
-  public onTouched = () => { };
+  protected buttonType = NgxbButtonType.subtle;
+  protected value = '';
 
+  onChange: TextOnChange | null = null;
+  onTouched: (() => void) | null = null;
 
-  public onInput(event: Event) {
+  onInput(event: Event) {
     const inputEl = event.target as HTMLInputElement;
     this.value = inputEl.value;
-    this.onChange(this.value);
+    this.onChange?.(this.value);
+    this.onTouched?.();
   }
 
-  public writeValue(value: string): void {
+  writeValue(value: string): void {
     this.value = value;
   }
 
-  public registerOnChange(fn: (value: string) => {}): void {
+  registerOnChange(fn: TextOnChange): void {
     this.onChange = fn;
   }
 
-  public registerOnTouched(fn: () => void): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  public setDisabledState(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean): void {
     // TODO - this might need to change
     // Blend manual state with Angular Form state
     this.disabled.set(isDisabled);

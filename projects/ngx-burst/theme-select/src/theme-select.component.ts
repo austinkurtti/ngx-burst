@@ -16,5 +16,5 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 ]
 })
 export class NgxbThemeSelectComponent {
-  public themeService = inject(NgxbThemeService);
+  readonly themeService = inject(NgxbThemeService);
 }

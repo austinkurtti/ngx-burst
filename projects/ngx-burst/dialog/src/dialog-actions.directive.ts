@@ -6,4 +6,4 @@ import { Directive } from '@angular/core';
     'class': 'dialog-actions'
   }
 })
-export class NgxbDialogActionsDirective { }
+export class NgxbDialogActionsDirective {}

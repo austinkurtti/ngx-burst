@@ -1,4 +1,5 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
+import { NgxbThemeService } from '@austinkurtti/ngx-burst/core';
 import { NgxbParticle, NgxbParticleEmitter } from './effects.models';
 
 @Component({
@@ -6,88 +7,89 @@ import { NgxbParticle, NgxbParticleEmitter } from './effects.models';
   templateUrl: './effects-container.component.html'
 })
 export class NgxbEffectsContainerComponent {
-  private readonly _canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
-  private readonly _destroyRef = inject(DestroyRef);
+  private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly themeService = inject(NgxbThemeService);
 
-  private readonly _emit: NgxbParticleEmitter = (newParticles) => {
-    this._particles.push(...newParticles);
+  private readonly emit: NgxbParticleEmitter = (newParticles) => {
+    this.particles.push(...newParticles);
   }
 
-  private _ctx!: CanvasRenderingContext2D;
-  private _particles: NgxbParticle[] = [];
-  private _rafId: number | null = null;
-  private _lastTimestamp = 0;
+  private ctx!: CanvasRenderingContext2D;
+  private particles: NgxbParticle[] = [];
+  private rafId: number | null = null;
+  private lastTimestamp = 0;
 
   constructor() {
     afterNextRender(() => {
-      const canvas = this._canvasRef().nativeElement;
-      this._ctx = canvas.getContext('2d')!;
-      this._syncCanvasSize();
+      const canvas = this.canvasRef().nativeElement;
+      this.ctx = canvas.getContext('2d')!;
+      this.syncCanvasSize();
 
-      const onResize = () => this._syncCanvasSize();
+      const onResize = () => this.syncCanvasSize();
       window.addEventListener('resize', onResize, { passive: true });
-      this._destroyRef.onDestroy(() => {
+      this.destroyRef.onDestroy(() => {
         window.removeEventListener('resize', onResize);
-        if (this._rafId !== null) {
-          cancelAnimationFrame(this._rafId);
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
         }
       });
 
-      if (this._particles.length > 0 && this._rafId === null) {
-        this._startLoop();
+      if (this.particles.length > 0 && this.rafId === null) {
+        this.startLoop();
       }
     });
   }
 
-  public addParticles(incoming: NgxbParticle[]): void {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  addParticles(incoming: NgxbParticle[]): void {
+    if (this.themeService.prefersReducedMotion) return;
 
-    this._particles.push(...incoming);
-    if (this._ctx && this._rafId === null) {
-      this._startLoop();
+    this.particles.push(...incoming);
+    if (this.ctx && this.rafId === null) {
+      this.startLoop();
     }
   }
 
-  private _syncCanvasSize(): void {
-    if (!this._ctx) return;
+  private syncCanvasSize(): void {
+    if (!this.ctx) return;
 
-    const canvas = this._canvasRef().nativeElement;
+    const canvas = this.canvasRef().nativeElement;
     const dpr = window.devicePixelRatio || 1;
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
-    this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  private _startLoop(): void {
-    this._lastTimestamp = performance.now();
-    this._rafId = requestAnimationFrame(this._tick);
+  private startLoop(): void {
+    this.lastTimestamp = performance.now();
+    this.rafId = requestAnimationFrame(this.tick);
   }
 
-  private _tick = (now: number): void => {
-    if (!this._ctx) return;
+  private readonly tick = (now: number): void => {
+    if (!this.ctx) return;
 
     // Clamp dt to 50ms max so tab switching doesn't cause huge physics jumps
-    const dt = Math.min((now - this._lastTimestamp) / 1000, 0.05);
-    this._lastTimestamp = now;
+    const dt = Math.min((now - this.lastTimestamp) / 1000, 0.05);
+    this.lastTimestamp = now;
 
-    this._ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     // Swap-and-pop removal avoids allocating a new array every frame
-    for (let i = this._particles.length - 1; i >= 0; i--) {
-      const p = this._particles[i];
-      if (!p.update(dt, this._emit)) {
-        this._particles[i] = this._particles[this._particles.length - 1];
-        this._particles.pop();
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
+      if (!p.update(dt, this.emit)) {
+        this.particles[i] = this.particles[this.particles.length - 1];
+        this.particles.pop();
       } else {
-        p.draw(this._ctx);
+        p.draw(this.ctx);
       }
     }
 
     // Continue loop if effect still has particles, otherwise end the loop
-    if (this._particles.length > 0) {
-      this._rafId = requestAnimationFrame(this._tick);
+    if (this.particles.length > 0) {
+      this.rafId = requestAnimationFrame(this.tick);
     } else {
-      this._rafId = null;
+      this.rafId = null;
     }
   }
 }

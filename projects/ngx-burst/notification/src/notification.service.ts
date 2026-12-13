@@ -7,24 +7,26 @@ import { NgxbNotificationContainerComponent } from './notification-container.com
   providedIn: 'root'
 })
 export class NgxbNotificationService {
-  private _appRef = inject(ApplicationRef);
-  private _containerRef?: ComponentRef<NgxbNotificationContainerComponent>;
-  private _nextId = 0;
-  private _defaultIcons: Record<NgxbNotificationType, IconProp> = {
+  private readonly appRef = inject(ApplicationRef);
+
+  private readonly defaultIcons: Record<NgxbNotificationType, IconProp> = {
     [NgxbNotificationType.info]: ['fas', 'circle-info'],
     [NgxbNotificationType.success]: ['fas', 'circle-check'],
     [NgxbNotificationType.error]: ['fas', 'circle-xmark']
   };
 
-  public show(
+  private containerRef?: ComponentRef<NgxbNotificationContainerComponent>;
+  private nextId = 0;
+
+  show(
     message: string,
     type: NgxbNotificationType,
     durationMs = 7500,
     dismissable = false,
     customIcon?: IconProp
   ) {
-    const container = this._ensureContainer();
-    const id = ++this._nextId;
+    const container = this.ensureContainer();
+    const id = ++this.nextId;
 
     const notification: NgxbNotification = {
       id,
@@ -32,20 +34,20 @@ export class NgxbNotificationService {
       type,
       durationMs,
       dismissable,
-      icon: customIcon ?? this._defaultIcons[type]
+      icon: customIcon ?? this.defaultIcons[type]
     };
     container.instance.add(notification);
   }
 
-  private _ensureContainer(): ComponentRef<NgxbNotificationContainerComponent> {
-    if (!this._containerRef) {
+  private ensureContainer(): ComponentRef<NgxbNotificationContainerComponent> {
+    if (!this.containerRef) {
       const createOptions: { environmentInjector: EnvironmentInjector } = {
-        environmentInjector: this._appRef.injector
+        environmentInjector: this.appRef.injector
       };
-      this._containerRef = createComponent(NgxbNotificationContainerComponent, createOptions);
-      this._appRef.attachView(this._containerRef.hostView);
-      document.body.appendChild(this._containerRef.location.nativeElement);
+      this.containerRef = createComponent(NgxbNotificationContainerComponent, createOptions);
+      this.appRef.attachView(this.containerRef.hostView);
+      document.body.appendChild(this.containerRef.location.nativeElement);
     }
-    return this._containerRef;
+    return this.containerRef;
   }
 }

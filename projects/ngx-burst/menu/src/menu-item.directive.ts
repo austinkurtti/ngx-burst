@@ -12,17 +12,17 @@ import { NgxbMenuDirective } from './menu.directive';
   }
 })
 export class NgxbMenuItemDirective {
-  public disabled = input(false);
+  readonly menu = inject(NgxbMenuDirective);
 
-  public menuItemClick = output<void>();
+  readonly disabled = input(false);
 
-  public menu = inject(NgxbMenuDirective);
+  readonly menuItemClick = output<void>();
 
-  public itemClick(event: PointerEvent): void {
-    this._doClick();
+  itemClick(_event: PointerEvent): void {
+    this.doClick();
   }
 
-  public itemKeydown(event: KeyboardEvent): void {
+  itemKeydown(event: KeyboardEvent): void {
     if (event.code === 'ArrowDown') {
       event.preventDefault();
       this.menu.focusNext();
@@ -34,11 +34,11 @@ export class NgxbMenuItemDirective {
       this.menu.close(true);
     } else if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
       event.preventDefault();
-      this._doClick(true);
+      this.doClick(true);
     }
   }
 
-  private _doClick(refocusHost = false): void {
+  private doClick(refocusHost = false): void {
     if (!this.disabled()) {
       this.menuItemClick.emit();
       this.menu.close(refocusHost);

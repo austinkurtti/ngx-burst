@@ -13,16 +13,16 @@ import { NgxbAccordionGroupDirective } from './accordion-group.directive';
   }
 })
 export class NgxbAccordionHeaderDirective {
-  public contentId = input.required<string>();
-  public contentExpanded = computed(() => {
-    const content = this._group.contents().find(c => c.contentId() === this.contentId());
+  private readonly group = inject(NgxbAccordionGroupDirective);
+
+  readonly contentId = input.required<string>();
+  readonly contentExpanded = computed(() => {
+    const content = this.group.contents().find(c => c.contentId() === this.contentId());
     return content ? content.expanded() : false;
   });
 
-  private _group = inject(NgxbAccordionGroupDirective);
-
-  public toggle(event: PointerEvent): void {
-    this._group.toggle(this.contentId());
+  toggle(event: PointerEvent): void {
+    this.group.toggle(this.contentId());
     event.stopPropagation();
   }
 }

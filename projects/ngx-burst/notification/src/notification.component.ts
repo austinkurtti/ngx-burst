@@ -16,15 +16,15 @@ import { NgxbNotificationType } from './notification';
   ]
 })
 export class NgxbNotificationComponent {
-  public message = input.required<string>();
-  public type = input.required<NgxbNotificationType>();
-  public dismissable = input(false);
-  public icon = input.required<IconProp>();
-  public dismiss = input<() => void>();
+  readonly message = input.required<string>();
+  readonly type = input.required<NgxbNotificationType>();
+  readonly dismissable = input(false);
+  readonly icon = input.required<IconProp>();
+  readonly dismiss = input<() => void>();
 
-  public NotificationType = NgxbNotificationType;
+  readonly NotificationType = NgxbNotificationType;
 
-  public buttonType: Record<NgxbNotificationType, NgxbButtonType> = {
+  readonly buttonType: Record<NgxbNotificationType, NgxbButtonType> = {
     [NgxbNotificationType.info]: NgxbButtonType.primary,
     [NgxbNotificationType.success]: NgxbButtonType.positive,
     [NgxbNotificationType.error]: NgxbButtonType.negative

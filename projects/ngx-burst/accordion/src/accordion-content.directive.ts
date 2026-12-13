@@ -9,6 +9,6 @@ import { Directive, input, model } from '@angular/core';
   }
 })
 export class NgxbAccordionContentDirective {
-  public contentId = input.required<string>();
-  public expanded = model(false);
+  readonly contentId = input.required<string>();
+  readonly expanded = model(false);
 }

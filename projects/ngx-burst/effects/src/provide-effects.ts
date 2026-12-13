@@ -5,7 +5,7 @@ export interface NgxbEffectsConfig {
   /**
    * Custom effect handler instances or injectable classes
    */
-  handlers?: Array<NgxbEffectHandler | Type<NgxbEffectHandler>>;
+  handlers?: (NgxbEffectHandler | Type<NgxbEffectHandler>)[];
   /**
    * Global defaults applied when options are omitted
    */

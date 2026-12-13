@@ -9,33 +9,33 @@ import { NgxbMenuDirective } from './menu.directive';
   }
 })
 export class NgxbMenuContentDirective implements OnInit, OnDestroy {
-  public menu = inject(NgxbMenuDirective);
+  private readonly elementRef = inject(ElementRef);
 
-  private _elementRef = inject(ElementRef);
+  readonly menu = inject(NgxbMenuDirective);
 
-  public ngOnInit(): void {
-    document.addEventListener('click', this._outsideClickListener);
-    this._elementRef.nativeElement.addEventListener('focusin', this._focusInListener);
+  ngOnInit(): void {
+    document.addEventListener('click', this.outsideClickListener);
+    this.elementRef.nativeElement.addEventListener('focusin', this.focusInListener);
   }
 
-  public ngOnDestroy(): void {
-    document.removeEventListener('click', this._outsideClickListener);
-    this._elementRef.nativeElement.removeEventListener('focusin', this._focusInListener);
-    this._elementRef.nativeElement.removeEventListener('focusout', this._focusOutListener);
+  ngOnDestroy(): void {
+    document.removeEventListener('click', this.outsideClickListener);
+    this.elementRef.nativeElement.removeEventListener('focusin', this.focusInListener);
+    this.elementRef.nativeElement.removeEventListener('focusout', this.focusOutListener);
   }
 
-  private _outsideClickListener = (event: PointerEvent): void => {
-    if (!this._elementRef.nativeElement.contains(event.target) && event.target && !this.menu.containsEventTarget(event.target)) {
+  private readonly outsideClickListener = (event: PointerEvent): void => {
+    if (!this.elementRef.nativeElement.contains(event.target) && event.target && !this.menu.containsEventTarget(event.target)) {
       this.menu.close();
     }
   }
 
-  private _focusInListener = (event: FocusEvent): void => {
-    this._elementRef.nativeElement.addEventListener('focusout', this._focusOutListener);
-    this._elementRef.nativeElement.removeEventListener('focusin', this._focusInListener);
+  private readonly focusInListener = (_event: FocusEvent): void => {
+    this.elementRef.nativeElement.addEventListener('focusout', this.focusOutListener);
+    this.elementRef.nativeElement.removeEventListener('focusin', this.focusInListener);
   };
 
-  private _focusOutListener = (event: FocusEvent): void => {
+  private readonly focusOutListener = (event: FocusEvent): void => {
     if (event.relatedTarget && !(event.currentTarget as HTMLElement).contains(event.relatedTarget as HTMLElement)) {
       this.menu.close();
     }

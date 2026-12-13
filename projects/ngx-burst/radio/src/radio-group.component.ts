@@ -3,6 +3,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { NgxbRadioOption } from './radio-option';
 
+type RadioOnChange<T> = (value: T | null) => void;
+
 @Component({
   selector: 'ngxb-radio-group',
   templateUrl: './radio-group.component.html',
@@ -22,39 +24,40 @@ import { NgxbRadioOption } from './radio-option';
   ]
 })
 export class NgxbRadioGroupComponent<T> implements ControlValueAccessor {
-  public name = input.required();
-  public options = input.required<NgxbRadioOption<T>[]>();
-  public label = input('');
-  public vertical = input(false);
-  public disabled = model(false);
+  readonly name = input.required();
+  readonly options = input.required<NgxbRadioOption<T>[]>();
+  readonly label = input('');
+  readonly vertical = input(false);
+  readonly disabled = model(false);
 
-  public readonly selectedValue = signal<T | null>(null);
-  public onChange = (value: T) => { };
-  public onTouched = () => { };
+  protected readonly selectedValue = signal<T | null>(null);
 
-  public selectOption(option: NgxbRadioOption<T>): void {
+  onChange: RadioOnChange<T> | null = null;
+  onTouched: (() => void) | null = null;
+
+  selectOption(option: NgxbRadioOption<T>): void {
     if (this.disabled()) {
       return;
     }
 
     this.selectedValue.set(option.value);
-    this.onChange(option.value);
-    this.onTouched();
+    this.onChange?.(option.value);
+    this.onTouched?.();
   }
 
-  public writeValue(value: T | null): void {
+  writeValue(value: T | null): void {
     this.selectedValue.set(value);
   }
 
-  public registerOnChange(fn: (value: T | null) => {}): void {
+  registerOnChange(fn: RadioOnChange<T>): void {
     this.onChange = fn;
   }
 
-  public registerOnTouched(fn: () => void): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  public setDisabledState(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean): void {
     // TODO - this might need to change
     // Blend manual state with Angular Form state
     this.disabled.set(isDisabled);

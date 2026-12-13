@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxbAccordionContentDirective, NgxbAccordionGroupDirective, NgxbAccordionHeaderDirective } from '@austinkurtti/ngx-burst/accordion';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
@@ -42,40 +42,50 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
     NgxbTooltipDirective
   ]
 })
-export class AppComponent {
-  public darkTheme = false;
+export class AppComponent implements OnInit {
+  private readonly _dialogService = inject(NgxbDialogService);
+  private readonly _effectsService = inject(NgxbEffectsService);
+  private readonly _iconLib = inject(FaIconLibrary);
+  private readonly _notificationService = inject(NgxbNotificationService);
+  private readonly _themeService = inject(NgxbThemeService);
 
-  public accordionFullCollapsible = true;
-  public accordionMultiExpandable = false;
-  public checkboxDisabledValue = true;
-  public dialogSize = NgxbDialogSize.minimal;
-  public dialogSizeOptions: NgxbSelectOption<NgxbDialogSize>[] = [
+  darkTheme = false;
+
+  accordionFullCollapsible = true;
+  accordionMultiExpandable = false;
+
+  checkboxDisabledValue = true;
+
+  dialogSize = NgxbDialogSize.minimal;
+  dialogSizeOptions: NgxbSelectOption<NgxbDialogSize>[] = [
     { label: 'Minimal', value: NgxbDialogSize.minimal },
     { label: 'Small', value: NgxbDialogSize.small },
     { label: 'Medium', value: NgxbDialogSize.medium },
     { label: 'Large', value: NgxbDialogSize.large },
     { label: 'Fullscreen', value: NgxbDialogSize.fullscreen }
   ];
-  public effectOrigin: 'cursor' | 'element' = 'cursor';
-  public effectOriginOptions: NgxbSelectOption<'cursor' | 'element'>[] = [
+
+  effectOrigin: 'cursor' | 'element' = 'cursor';
+  effectOriginOptions: NgxbSelectOption<'cursor' | 'element'>[] = [
     { label: 'Cursor', value: 'cursor' },
     { label: 'Element', value: 'element' }
   ];
-  public effectType: 'explosion' | 'fireworks' | 'ripple' = 'explosion';
-  public effectTypeOptions: NgxbSelectOption<'explosion' | 'fireworks' | 'ripple'>[] = [
+  effectType: 'explosion' | 'fireworks' | 'ripple' = 'explosion';
+  effectTypeOptions: NgxbSelectOption<'explosion' | 'fireworks' | 'ripple'>[] = [
     { label: 'Explosion', value: 'explosion' },
     { label: 'Fireworks', value: 'fireworks' },
     { label: 'Water Ripple', value: 'ripple' }
   ];
-  public menuPosition = NgxbMenuPosition.topStart;
-  public menuPositionOptions: NgxbSelectOption<NgxbMenuPosition>[] = [
+
+  menuPosition = NgxbMenuPosition.topStart;
+  menuPositionOptions: NgxbSelectOption<NgxbMenuPosition>[] = [
     { label: 'Top Start', value: NgxbMenuPosition.topStart },
     { label: 'Top End', value: NgxbMenuPosition.topEnd },
     { label: 'Bottom Start', value: NgxbMenuPosition.bottomStart },
     { label: 'Bottom End', value: NgxbMenuPosition.bottomEnd }
   ];
-  public menuWidth = NgxbMenuWidth.auto;
-  public menuWidthOptions: NgxbSelectOption<NgxbMenuWidth>[] = [
+  menuWidth = NgxbMenuWidth.auto;
+  menuWidthOptions: NgxbSelectOption<NgxbMenuWidth>[] = [
     { label: 'Auto', value: NgxbMenuWidth.auto },
     { label: 'Padded', value: NgxbMenuWidth.padded },
     { label: 'Match Parent', value: NgxbMenuWidth.matchParent },
@@ -85,56 +95,55 @@ export class AppComponent {
     { label: 'Three Quarters', value: NgxbMenuWidth.threeQuarters },
     { label: 'Full', value: NgxbMenuWidth.full }
   ];
-  public notificationMessage = 'Notification message';
-  public notificationType = NgxbNotificationType.info;
-  public notificationDuration = 7500;
-  public notificationDismissable = false;
-  public notificationOptions: NgxbSelectOption<NgxbNotificationType>[] = [
+
+  notificationMessage = 'Notification message';
+  notificationType = NgxbNotificationType.info;
+  notificationDuration = 7500;
+  notificationDismissable = false;
+  notificationOptions: NgxbSelectOption<NgxbNotificationType>[] = [
     { label: 'Info', value: NgxbNotificationType.info },
     { label: 'Success', value: NgxbNotificationType.success },
     { label: 'Error', value: NgxbNotificationType.error }
   ];
-  public radioOptions: NgxbRadioOption<string>[] = [
+
+  radioOptions: NgxbRadioOption<string>[] = [
     { label: 'First option', value: 'first' },
     { label: 'Second option', value: 'second' },
     { label: 'Third option', value: 'third' }
   ];
-  public radioDisabledValue = 'second';
-  public selectOptions: NgxbSelectOption<string>[] = [
+  radioDisabledValue = 'second';
+
+  selectOptions: NgxbSelectOption<string>[] = [
     { label: 'First option', value: 'first' },
     { label: 'Second option', value: 'second' },
     { label: 'Third option', value: 'third' }
   ];
-  public selectDisabledValue = 'third';
-  public textValue = 'Lorem ipsum';
-  public toggleValue = true;
-  public tooltipEnabled = false;
+  selectDisabledValue = 'third';
 
-  public ButtonType = NgxbButtonType;
-  public DialogSize = NgxbDialogSize;
-  public MenuPosition = NgxbMenuPosition;
-  public MenuWidth = NgxbMenuWidth;
-  public TooltipPosition = NgxbTooltipPosition;
+  textValue = 'Lorem ipsum';
+  toggleValue = true;
 
-  private _dialogService = inject(NgxbDialogService);
-  private _effectsService = inject(NgxbEffectsService);
-  private _iconLib = inject(FaIconLibrary);
-  private _notificationService = inject(NgxbNotificationService);
-  private _themeService = inject(NgxbThemeService);
+  tooltipEnabled = false;
 
-  public ngOnInit(): void {
+  ButtonType = NgxbButtonType;
+  DialogSize = NgxbDialogSize;
+  MenuPosition = NgxbMenuPosition;
+  MenuWidth = NgxbMenuWidth;
+  TooltipPosition = NgxbTooltipPosition;
+
+  ngOnInit(): void {
     this._iconLib.addIcons(faTriangleExclamation);
   }
 
-  public toggleTheme(): void {
+  toggleTheme(): void {
     this._themeService.theme.set(this.darkTheme ? 'dark' : 'light');
   }
 
-  public dialogSizeChange(event: Event): void {
-    this.dialogSize = parseInt((<HTMLSelectElement>(event.target)).value);
+  dialogSizeChange(event: Event): void {
+    this.dialogSize = parseInt((event.target as HTMLSelectElement).value);
   }
 
-  public openDialog = (): void => {
+  openDialog = (): void => {
     const dialogRef = this._dialogService.show(ExampleDialogComponent, this.dialogSize);
     if (dialogRef) {
       dialogRef.instance.closeCallback = () => {
@@ -143,7 +152,7 @@ export class AppComponent {
     }
   }
 
-  public demoEffect(effect: string): void {
+  demoEffect(effect: string): void {
     switch (effect) {
       case 'launched-fireworks':
         this._effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
@@ -154,19 +163,19 @@ export class AppComponent {
     }
   }
 
-  public menuPositionChange(event: Event): void {
-    this.menuPosition = parseInt((<HTMLSelectElement>(event.target)).value);
+  menuPositionChange(event: Event): void {
+    this.menuPosition = parseInt((event.target as HTMLSelectElement).value);
   }
 
-  public menuWidthChange(event: Event): void {
-    this.menuWidth = <NgxbMenuWidth>(<HTMLSelectElement>(event.target)).value;
+  menuWidthChange(event: Event): void {
+    this.menuWidth = (event.target as HTMLSelectElement).value as NgxbMenuWidth;
   }
 
-  public showNotification(): void {
+  showNotification(): void {
     this._notificationService.show(this.notificationMessage, this.notificationType, +this.notificationDuration, this.notificationDismissable);
   }
 
-  public alert(message: string) {
+  alert(message: string) {
     window.alert(message);
   }
 }

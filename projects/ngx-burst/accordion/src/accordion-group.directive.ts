@@ -10,14 +10,14 @@ import { NgxbAccordionContentDirective } from './accordion-content.directive';
 })
 export class NgxbAccordionGroupDirective {
   // Determines if all accordion contents can be collapsed at the same time
-  public fullCollapsible = input(true);
+  readonly fullCollapsible = input(true);
   // Determines if more than one accordion content can be expanded at the same time
-  public multiExpandable = input(false);
+  readonly multiExpandable = input(false);
 
-  public headers = contentChildren(NgxbAccordionGroupDirective, { descendants: true });
-  public contents = contentChildren(NgxbAccordionContentDirective, { descendants: true });
+  readonly headers = contentChildren(NgxbAccordionGroupDirective, { descendants: true });
+  readonly contents = contentChildren(NgxbAccordionContentDirective, { descendants: true });
 
-  public toggle(contentId: string): void {
+  toggle(contentId: string): void {
     const content = this.contents().find(c => c.contentId() === contentId);
 
     if (content) {

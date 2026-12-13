@@ -5,6 +5,8 @@ import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, Ngx
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { NgxbSelectOption } from './select-option';
 
+type SelectOnChange<T> = (value: T | null) => void;
+
 @Component({
   selector: 'ngxb-select',
   templateUrl: './select.component.html',
@@ -26,50 +28,50 @@ import { NgxbSelectOption } from './select-option';
     NgxbMenuItemDirective
   ]
 })
-export class NgxbSelectComponent implements ControlValueAccessor {
-  public inputId = input.required<string>();
-  public label = input('');
-  public placeholder = input('');
-  public options = input<NgxbSelectOption<any>[]>([]);
-  public disabled = model(false);
+export class NgxbSelectComponent<T> implements ControlValueAccessor {
+  readonly inputId = input.required<string>();
+  readonly label = input('');
+  readonly placeholder = input('');
+  readonly options = input<NgxbSelectOption<T>[]>([]);
+  readonly disabled = model(false);
 
-  public selectedOption = signal<NgxbSelectOption<any> | null>(null);
-  public menuWidth = NgxbMenuWidth.matchParent;
-  public value: any;
+  protected readonly selectedOption = signal<NgxbSelectOption<T> | null>(null);
 
-  public onChange = (value: any) => { };
-  public onTouched = () => { };
+  menuWidth = NgxbMenuWidth.matchParent;
 
-  public optionClick(opt: NgxbSelectOption<any>) {
+  onChange: SelectOnChange<T> | null = null;
+  onTouched: (() => void) | null = null;
+
+  optionClick(opt: NgxbSelectOption<T>) {
     if (this.selectedOption()?.value === opt.value) {
       this.selectedOption.set(null);
-      this.onChange(null);
+      this.onChange?.(null);
     } else {
       this.selectedOption.set(opt);
-      this.onChange(opt.value);
+      this.onChange?.(opt.value);
     }
+
+    this.onTouched?.();
   }
 
-  public writeValue(value: any): void {
+  writeValue(value: T): void {
     const selectedOption = this.options().find(o => o.value === value);
     if (selectedOption === undefined) {
-      this.value = null;
       this.selectedOption.set(null);
     } else {
-      this.value = value;
       this.selectedOption.set(selectedOption!);
     }
   }
 
-  public registerOnChange(fn: (value: any) => {}): void {
+  registerOnChange(fn: SelectOnChange<T>): void {
     this.onChange = fn;
   }
 
-  public registerOnTouched(fn: () => void): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  public setDisabledState(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean): void {
     // TODO - this might need to change
     // Blend manual state with Angular Form state
     this.disabled.set(isDisabled);

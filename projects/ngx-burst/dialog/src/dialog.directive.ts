@@ -7,13 +7,13 @@ import { NgxbDialogService } from './dialog.service';
   }
 })
 export class NgxbDialogDirective implements AfterViewInit {
-  public elementRef = inject(ElementRef);
-
-  public closeCallback: (() => void) | null = null;
-
   protected dialogService = inject(NgxbDialogService);
 
-  public ngAfterViewInit(): void {
+  elementRef = inject(ElementRef);
+
+  closeCallback: (() => void) | null = null;
+
+  ngAfterViewInit(): void {
     this.dialogService.initDialogFocus();
   }
 }

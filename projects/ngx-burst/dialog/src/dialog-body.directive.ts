@@ -6,4 +6,4 @@ import { Directive } from '@angular/core';
     'class': 'dialog-body'
   }
 })
-export class NgxbDialogBodyDirective { }
+export class NgxbDialogBodyDirective {}

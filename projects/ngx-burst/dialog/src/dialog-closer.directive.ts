@@ -9,16 +9,16 @@ import { NgxbDialogService } from './dialog.service';
   }
 })
 export class NgxbDialogCloserDirective {
-  private _dialogService = inject(NgxbDialogService);
+  private readonly dialogService = inject(NgxbDialogService);
 
-  public closerClick() {
-    this._dialogService.close();
+  closerClick() {
+    this.dialogService.close();
   }
 
-  public closerKeydown(event: KeyboardEvent) {
+  closerKeydown(event: KeyboardEvent) {
     if (event.code === 'Space' || event.code === 'Enter' || event.code === 'NumpadEnter') {
       event.preventDefault();
-      this._dialogService.close(true);
+      this.dialogService.close(true);
     }
   }
 }

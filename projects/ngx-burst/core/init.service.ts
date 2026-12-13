@@ -8,12 +8,12 @@ import { NgxbThemeService } from './theme.service';
   providedIn: 'root'
 })
 export class NgxbInitService {
-  private _iconLib = inject(FaIconLibrary);
-  private _themeService = inject(NgxbThemeService);
+  private readonly iconLib = inject(FaIconLibrary);
+  private readonly themeService = inject(NgxbThemeService);
 
-  public init() {
-    this._themeService.init();
-    this._iconLib.addIcons(
+  init() {
+    this.themeService.init();
+    this.iconLib.addIcons(
       // Regular
       farCircle,
       farCircleDot,

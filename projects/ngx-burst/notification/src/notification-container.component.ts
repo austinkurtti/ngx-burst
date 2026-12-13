@@ -3,6 +3,7 @@ import { take, timer } from 'rxjs';
 import { NgxbNotification } from './notification';
 import { NgxbNotificationComponent } from './notification.component';
 
+// TODO - don't expand non-dismissable notifications when a dismissable one appears
 @Component({
   selector: 'ngxb-notification-container',
   templateUrl: './notification-container.component.html',
@@ -11,9 +12,9 @@ import { NgxbNotificationComponent } from './notification.component';
   ]
 })
 export class NgxbNotificationContainerComponent {
-  protected notifications = signal<NgxbNotification[]>([]);
+  protected readonly notifications = signal<NgxbNotification[]>([]);
 
-  public add(notification: NgxbNotification): void {
+  add(notification: NgxbNotification): void {
     this.notifications.update(list => [...list, notification]);
     if (notification.durationMs > 0) {
       timer(notification.durationMs).pipe(take(1)).subscribe(() => {
@@ -22,7 +23,7 @@ export class NgxbNotificationContainerComponent {
     }
   }
 
-  public remove(id: number): void {
+  remove(id: number): void {
     this.notifications.update(list => list.filter(n => n.id !== id));
   }
 }

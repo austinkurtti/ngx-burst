@@ -14,5 +14,5 @@ import { NgxbDialogActionsDirective, NgxbDialogBodyDirective, NgxbDialogCloserDi
   ]
 })
 export class ExampleDialogComponent extends NgxbDialogDirective {
-  public ButtonType = NgxbButtonType;
+  ButtonType = NgxbButtonType;
 }
