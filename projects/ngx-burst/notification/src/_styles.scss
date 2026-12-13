@@ -10,6 +10,7 @@ ngxb-notification-container {
   z-index: var(--ngxb-notification-z-index);
 
   .notification-stack {
+    align-items: flex-start;
     display: flex;
     flex-direction: column;
     gap: vars.$core-size;

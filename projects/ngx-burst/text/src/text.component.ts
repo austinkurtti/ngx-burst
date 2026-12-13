@@ -7,7 +7,6 @@ import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
 type TextOnChange = (value: string) => void;
 
-// TODO - don't hide the button when focusing on the input
 @Component({
   selector: 'ngxb-text',
   templateUrl: './text.component.html',
@@ -66,7 +65,6 @@ export class NgxbTextComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    // TODO - this might need to change
     // Blend manual state with Angular Form state
     this.disabled.set(isDisabled);
   }

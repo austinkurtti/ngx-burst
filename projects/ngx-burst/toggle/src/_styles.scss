@@ -6,14 +6,13 @@
 ngxb-toggle {
   &.disabled {
     .flex-container {
+      cursor: not-allowed;
+
       .label-container span {
         color: var(--ngxb-toggle-color-background-off-disabled);
-        cursor: not-allowed;
       }
 
       .toggle-container {
-        cursor: not-allowed;
-
         &.off {
           .toggle-background {
             background-color: var(--ngxb-toggle-color-background-off-disabled);
@@ -52,21 +51,17 @@ ngxb-toggle {
 
     .description {
       color: var(--ngxb-toggle-color-background-off-disabled);
-      cursor: not-allowed;
     }
   }
 
   .flex-container {
     align-items: center;
+    cursor: pointer;
     display: flex;
     justify-content: space-between;
 
     .label-container {
       margin-inline-end: vars.$core-size;
-
-      span {
-        cursor: pointer;
-      }
 
       fa-icon {
         margin-inline-start: calc(#{vars.$core-size} / 2);
@@ -74,7 +69,6 @@ ngxb-toggle {
     }
 
     .toggle-container {
-      cursor: pointer;
       position: relative;
 
       &.off {

@@ -24,8 +24,6 @@
     outline-offset: calc(var(--ngxb-unit) / 8);
     outline-style: solid;
     outline-width: calc(var(--ngxb-unit) / 8);
-    // Help lift the focus ring above neighboring/overlapping elements
-    z-index: var(--ngxb-z-index-bump);
   }
 
   html {

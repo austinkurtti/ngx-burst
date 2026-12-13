@@ -3,7 +3,6 @@ import { take, timer } from 'rxjs';
 import { NgxbNotification } from './notification';
 import { NgxbNotificationComponent } from './notification.component';
 
-// TODO - don't expand non-dismissable notifications when a dismissable one appears
 @Component({
   selector: 'ngxb-notification-container',
   templateUrl: './notification-container.component.html',

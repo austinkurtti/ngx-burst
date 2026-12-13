@@ -52,7 +52,6 @@ export class NgxbCheckboxComponent implements ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    // TODO - this might need to change
     // Blend manual state with Angular Form state
     this.disabled.set(isDisabled);
   }
