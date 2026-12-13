@@ -16,7 +16,7 @@ To properly initialize ngx-burst, add the `provideNgxBurst()` function to the pr
 
 ```ts
 // app.config.ts
-import { provideNgxBurst } from '@austinkurtti/ngx-burst/core';
+import { provideNgxBurst } from '@austinkurtti/ngx-burst';
 
 ...
 

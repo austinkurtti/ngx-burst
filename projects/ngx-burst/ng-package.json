@@ -1,12 +1,14 @@
 {
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../dist/ngx-burst",
+  "dest": "../../dist/@austinkurtti/ngx-burst",
   "lib": {
-    "entryFile": "public-api.ts"
+    "entryFile": "src/public-api.ts"
   },
   "assets": [
-    "_index.scss",
-    "src/styles/**/*.scss",
-    "**/src/_styles.scss"
+    {
+      "glob": "**/*.scss",
+      "input": "src/styles",
+      "output": "styles"
+    }
   ]
 }

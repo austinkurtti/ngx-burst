@@ -2,5 +2,5 @@
  * Sub entry point ngx-burst/checkbox
  */
 
-export * from './src/checkbox.component';
+export * from './checkbox.component';
 

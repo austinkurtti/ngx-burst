@@ -1,9 +1,9 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgxbThemeService } from '@austinkurtti/ngx-burst';
 import { NgxbAccordionContentDirective, NgxbAccordionGroupDirective, NgxbAccordionHeaderDirective } from '@austinkurtti/ngx-burst/accordion';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbCheckboxComponent } from '@austinkurtti/ngx-burst/checkbox';
-import { NgxbThemeService } from '@austinkurtti/ngx-burst/core';
 import { NgxbDialogOpenerDirective, NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbEffectsService, NgxbEffectTriggerDirective } from '@austinkurtti/ngx-burst/effects';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition, NgxbMenuWidth } from '@austinkurtti/ngx-burst/menu';

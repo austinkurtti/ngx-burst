@@ -1,8 +1,8 @@
 @use 'sass:color';
 @use 'sass:map';
 
-@use './mixins' as mix;
-@use './theme/engine' as eng;
+@use 'mixins' as mix;
+@use 'theme/engine' as eng;
 
 // Defines the base structural CSS vars (sizing, spacing, breakpoints) and unfolds component themes
 @mixin theme($overrides: ()) {

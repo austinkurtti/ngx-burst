@@ -18,7 +18,10 @@
   },
   "exports": {
     ".": {
-      "sass": "./_index.scss"
+      "sass": "./styles/_index.scss"
+    },
+    "./styles": {
+      "sass": "./styles/_index.scss"
     }
   },
   "sideEffects": false

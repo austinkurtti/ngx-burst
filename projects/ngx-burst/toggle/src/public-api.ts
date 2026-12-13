@@ -2,5 +2,5 @@
  * Sub entry point ngx-burst/toggle
  */
 
-export * from './src/toggle.component';
+export * from './toggle.component';
 

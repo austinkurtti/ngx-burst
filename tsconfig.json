@@ -11,10 +11,10 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@austinkurtti/ngx-burst/*": [
-        "./projects/ngx-burst/*"
+        "./projects/ngx-burst/*/src/public-api.ts"
       ],
       "@austinkurtti/ngx-burst": [
-        "./projects/ngx-burst"
+        "./projects/ngx-burst/src/public-api.ts"
       ]
     },
     "skipLibCheck": true,

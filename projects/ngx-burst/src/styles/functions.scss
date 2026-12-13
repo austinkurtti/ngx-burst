@@ -1,6 +1,6 @@
 @use 'sass:color';
 
-@use './variables' as vars;
+@use 'variables' as vars;
 
 // WCAG formula for channel linearization as part of luminance
 // if   v < 0.03928, v / 12.92

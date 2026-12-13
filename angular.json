@@ -79,7 +79,7 @@
             ],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "dist/ngx-burst"
+                "dist"
               ]
             },
             "scripts": []

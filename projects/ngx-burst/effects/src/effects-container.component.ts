@@ -1,5 +1,5 @@
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
-import { NgxbThemeService } from '@austinkurtti/ngx-burst/core';
+import { NgxbThemeService } from '@austinkurtti/ngx-burst';
 import { NgxbParticle, NgxbParticleEmitter } from './effects.models';
 
 @Component({
