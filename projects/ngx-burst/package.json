@@ -23,8 +23,8 @@
     "./styles": {
       "sass": "./styles/_index.scss"
     },
-    "./styles/*": {
-      "sass": "./styles/*.scss"
+    "./*/styles": {
+      "sass": "./*/src/styles.scss"
     },
     "./accordion": { "sass": "./accordion/src/styles.scss" },
     "./button": { "sass": "./button/src/styles.scss" },
@@ -38,7 +38,10 @@
     "./text": { "sass": "./text/src/styles.scss" },
     "./theme-select": { "sass": "./theme-select/src/styles.scss" },
     "./toggle": { "sass": "./toggle/src/styles.scss" },
-    "./tooltip": { "sass": "./tooltip/src/styles.scss" }
+    "./tooltip": { "sass": "./tooltip/src/styles.scss" },
+    "./*": {
+      "sass": "./*.scss"
+    }
   },
   "sideEffects": false
 }

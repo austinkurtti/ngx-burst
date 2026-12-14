@@ -1,8 +1,33 @@
 @use 'sass:color';
 @use 'sass:map';
+@use 'sass:meta';
 
 @use 'mixins' as mix;
 @use 'theme/engine' as eng;
+
+// All components that have styles
+$all-components: (
+  'accordion',
+  'button',
+  'checkbox',
+  'dialog',
+  'effects',
+  'menu',
+  'notification',
+  'radio',
+  'select',
+  'text',
+  'theme-select',
+  'toggle',
+  'tooltip'
+);
+
+// Emits CSS for all components (or a custom list of components)
+@mixin styles($components: $all-components) {
+  @each $component in $components {
+    @include meta.load-css('@austinkurtti/ngx-burst/#{$component}');
+  }
+}
 
 // Defines the base structural CSS vars (sizing, spacing, breakpoints) and unfolds component themes
 @mixin theme($overrides: ()) {

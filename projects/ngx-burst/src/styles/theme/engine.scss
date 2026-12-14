@@ -25,7 +25,7 @@ $themes: (
   @each $key, $value in $map {
     $new-prefix: if($prefix =='', $key, '#{$prefix}-#{$key}');
 
-    @if type-of($value)=='map' {
+    @if meta.type-of($value)=='map' {
       @include unfold-theme-map($value, $new-prefix);
     }
     @else {

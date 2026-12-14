@@ -60,7 +60,6 @@ import { NgxbButtonDirective } from '@austinkurtti/ngx-burst/button';
 ...
 
 @Component({
-	...
   imports: [
     NgxbButtonDirective
   ]
@@ -73,21 +72,43 @@ import { NgxbButtonDirective } from '@austinkurtti/ngx-burst/button';
 
 Browsers can have different opinions on how standard HTML elements appear and behave. Use the reset mixin to add some light normalization of this behavior and establish a more consistent baseline.
 
+```scss
+@use '@austinkurtti/ngx-burst/styles' as ngxb;
+
+@include ngxb.reset();
+```
+
 #### Theme
 
-Directives and Components will be unstyled by default, but ngx-burst does provide a base theme. To apply it, include the theme mixin in the app's root stylesheet.
+Directives and Components will be unstyled by default, but ngx-burst does provide built-in themes. There are three ways to include styles:
 
 ```scss
-@use '@austinkurtti/ngx-burst' as ngxb;
-
-...
+// 1. All components (simplest - everything gets styled).
+@use '@austinkurtti/ngx-burst/styles' as ngxb;
 
 @include ngxb.theme();
+@include ngxb.styles();
+```
+
+```scss
+// 2. Only specific components (when only some components are consumed and not all styles are needed).
+@use '@austinkurtti/ngx-burst/styles' as ngxb;
+
+@include ngxb.theme();
+@include ngxb.styles(('button', 'dialog', 'tooltip'));
+```
+
+```scss
+// 3. Individual subpaths (same idea as above, but if @use per component is preferred).
+@use '@austinkurtti/ngx-burst/checkbox/styles';
+@use '@austinkurtti/ngx-burst/toggle/styles';
 ```
 
 The theme mixin accepts an override map, allowing precise customization of individual styles app-wide or per-component. Overrides can be specified for any theme.
 
 ```scss
+@use '@austinkurtti/ngx-burst/styles' as ngxb;
+
 @include ngxb.theme((
   'light': (
     // Overrides the --ngxb-color-primary variable. All components that reference this variable will also receive the new value.

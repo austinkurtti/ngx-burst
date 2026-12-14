@@ -156,6 +156,8 @@ $text: (
   'color-disabled': var(--ngxb-color-disabled)
 );
 
+// $theme-select: ();
+
 $toggle: (
   'color-background-off': var(--ngxb-color-background),
   'color-on-background-off': var(--ngxb-color-on-background),
@@ -188,11 +190,13 @@ $map: map.deep-merge(
     'button': $button,
     'checkbox': $checkbox,
     'dialog': $dialog,
+    'effects': $effects,
     'menu': $menu,
     'notification': $notification,
     'radio': $radio,
     'select': $select,
     'text': $text,
+    // 'theme-select': $theme-select,
     'toggle': $toggle,
     'tooltip': $tooltip
   )
