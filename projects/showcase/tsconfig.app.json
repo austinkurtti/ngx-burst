@@ -7,10 +7,10 @@
     "types": [],
     "paths": {
       "@austinkurtti/ngx-burst/*" : [
-        "./../../dist/ngx-burst/*"
+        "./../../dist/@austinkurtti/ngx-burst/*"
       ],
       "@austinkurtti/ngx-burst": [
-        "./../../dist/ngx-burst"
+        "./../../dist/@austinkurtti/ngx-burst"
       ]
     }
   },

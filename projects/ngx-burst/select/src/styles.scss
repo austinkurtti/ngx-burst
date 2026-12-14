@@ -1,8 +1,7 @@
 @use 'sass:color';
 @use 'sass:math';
 
-@use '../../src/styles/theme';
-@use '../../src/styles/variables' as vars;
+@use '@austinkurtti/ngx-burst/styles/variables' as vars;
 
 ngxb-select {
   display: flex;

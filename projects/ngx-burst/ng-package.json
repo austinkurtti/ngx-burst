@@ -9,6 +9,11 @@
       "glob": "**/*.scss",
       "input": "src/styles",
       "output": "styles"
+    },
+    {
+      "glob": "*/src/**/{styles,_*}.scss",
+      "input": ".",
+      "output": "."
     }
   ]
 }

@@ -5,16 +5,16 @@
 @forward './variables';
 
 // Component CSS styles
-@forward '../../accordion/src/styles';
-@forward '../../button/src/styles';
-@forward '../../checkbox/src/styles';
-@forward '../../dialog/src/styles';
-@forward '../../effects/src/styles';
-@forward '../../menu/src/styles';
-@forward '../../notification/src/styles';
-@forward '../../radio/src/styles';
-@forward '../../select/src/styles';
-@forward '../../text/src/styles';
-@forward '../../theme-select/src/styles';
-@forward '../../toggle/src/styles';
-@forward '../../tooltip/src/styles';
+@forward '@austinkurtti/ngx-burst/accordion';
+@forward '@austinkurtti/ngx-burst/button';
+@forward '@austinkurtti/ngx-burst/checkbox';
+@forward '@austinkurtti/ngx-burst/dialog';
+@forward '@austinkurtti/ngx-burst/effects';
+@forward '@austinkurtti/ngx-burst/menu';
+@forward '@austinkurtti/ngx-burst/notification';
+@forward '@austinkurtti/ngx-burst/radio';
+@forward '@austinkurtti/ngx-burst/select';
+@forward '@austinkurtti/ngx-burst/text';
+@forward '@austinkurtti/ngx-burst/theme-select';
+@forward '@austinkurtti/ngx-burst/toggle';
+@forward '@austinkurtti/ngx-burst/tooltip';

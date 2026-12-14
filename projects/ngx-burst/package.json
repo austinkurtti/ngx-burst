@@ -22,7 +22,23 @@
     },
     "./styles": {
       "sass": "./styles/_index.scss"
-    }
+    },
+    "./styles/*": {
+      "sass": "./styles/*.scss"
+    },
+    "./accordion": { "sass": "./accordion/src/styles.scss" },
+    "./button": { "sass": "./button/src/styles.scss" },
+    "./checkbox": { "sass": "./checkbox/src/styles.scss" },
+    "./dialog": { "sass": "./dialog/src/styles.scss" },
+    "./effects": { "sass": "./effects/src/styles.scss" },
+    "./menu": { "sass": "./menu/src/styles.scss" },
+    "./notification": { "sass": "./notification/src/styles.scss" },
+    "./radio": { "sass": "./radio/src/styles.scss" },
+    "./select": { "sass": "./select/src/styles.scss" },
+    "./text": { "sass": "./text/src/styles.scss" },
+    "./theme-select": { "sass": "./theme-select/src/styles.scss" },
+    "./toggle": { "sass": "./toggle/src/styles.scss" },
+    "./tooltip": { "sass": "./tooltip/src/styles.scss" }
   },
   "sideEffects": false
 }
