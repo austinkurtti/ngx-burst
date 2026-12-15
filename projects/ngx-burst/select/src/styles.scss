@@ -1,8 +1,3 @@
-@use 'sass:color';
-@use 'sass:math';
-
-@use '@austinkurtti/ngx-burst/styles/variables' as vars;
-
 ngxb-select {
   display: flex;
   flex-direction: column;
@@ -18,22 +13,22 @@ ngxb-select {
   }
 
   label {
-    padding-bottom: math.div(vars.$core-size, 4);
+    padding-bottom: calc(var(--ngxb-unit) / 4);
   }
 
   button[ngxbmenu].default {
     background-color: var(--ngxb-select-color-background);
     border-color: var(--ngxb-select-color-border);
-    border-radius: math.div(vars.$core-size, 4);
+    border-radius: calc(var(--ngxb-unit) / 4);
     border-style: solid;
-    border-width: math.div(vars.$core-size, 8);
+    border-width: calc(var(--ngxb-unit) / 8);
     box-sizing: border-box;
-    font-size: vars.$font-size;
+    font-size: var(--ngxb-font-size);
     font-weight: normal;
-    height: vars.$core-size * 2;
+    height: calc(var(--ngxb-unit) * 2);
     overflow: hidden;
-    padding-block: math.div(vars.$core-size, 4);
-    padding-inline: math.div(vars.$core-size, 2) (vars.$core-size * 2.5);
+    padding-block: calc(var(--ngxb-unit) / 4);
+    padding-inline: calc(var(--ngxb-unit) / 2) calc(var(--ngxb-unit) * 2.5);
     text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -67,12 +62,12 @@ ngxb-select {
 
   fa-icon {
     align-items: center;
-    bottom: math.div(vars.$core-size, 8);
+    bottom: calc(var(--ngxb-unit) / 8);
     display: flex;
-    height: calc((vars.$core-size * 2) - math.div(vars.$core-size, 4));
+    height: calc((var(--ngxb-unit) * 2) - (var(--ngxb-unit) / 4));
     position: absolute;
-    right: math.div(vars.$core-size, 8);
-    width: calc((vars.$core-size * 2) - math.div(vars.$core-size, 4));
+    right: calc(var(--ngxb-unit) / 8);
+    width: calc((var(--ngxb-unit) * 2) - (var(--ngxb-unit) / 4));
   }
 
   [role=menu] {

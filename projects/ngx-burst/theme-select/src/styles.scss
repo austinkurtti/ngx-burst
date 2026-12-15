@@ -1,20 +1,18 @@
-@use '@austinkurtti/ngx-burst/styles/variables' as vars;
-
 ngxb-theme-select {
   display: flex;
   flex-direction: column;
-  gap: vars.$core-size;
+  gap: var(--ngxb-unit);
 
   .theme-cards {
     display: flex;
-    gap: vars.$core-size;
+    gap: var(--ngxb-unit);
 
     .theme-card {
       border: 2px solid var(--ngxb-color-on-background);
-      border-radius: calc(vars.$core-size / 4);
+      border-radius: calc(var(--ngxb-unit) / 4);
       cursor: pointer;
       flex: 1;
-      min-width: calc(vars.$core-size * 8);
+      min-width: calc(var(--ngxb-unit) * 8);
       position: relative;
 
       input[type=radio] {
@@ -43,8 +41,8 @@ ngxb-theme-select {
         background-color: var(--ngxb-color-background);
         display: flex;
         flex-direction: column;
-        gap: calc(vars.$core-size / 2);
-        padding: vars.$core-size;
+        gap: calc(var(--ngxb-unit) / 2);
+        padding: var(--ngxb-unit);
 
         .theme-colors-top {
           display: flex;
@@ -52,28 +50,28 @@ ngxb-theme-select {
 
           .theme-color-on-bg {
             border: 4px solid var(--ngxb-color-on-background);
-            border-radius: calc(vars.$core-size / 4);
+            border-radius: calc(var(--ngxb-unit) / 4);
             width: 33%;
           }
 
           .theme-color-primary {
             border: 4px solid var(--ngxb-color-primary);
-            border-radius: calc(vars.$core-size / 8);
+            border-radius: calc(var(--ngxb-unit) / 8);
             width: 25%;
           }
         }
 
         .theme-colors-middle {
           background-color: var(--ngxb-color-background-secondary);
-          border-radius: calc(vars.$core-size / 4);
+          border-radius: calc(var(--ngxb-unit) / 4);
           display: flex;
           flex-direction: column;
-          gap: calc(vars.$core-size / 2);
-          padding: vars.$core-size;
+          gap: calc(var(--ngxb-unit) / 2);
+          padding: var(--ngxb-unit);
 
           .theme-color-on-bg-secondary {
             border: 4px solid var(--ngxb-color-on-background-secondary);
-            border-radius: calc(vars.$core-size / 4);
+            border-radius: calc(var(--ngxb-unit) / 4);
           }
 
           .theme-color-on-bg-secondary:nth-child(2) {
@@ -83,18 +81,18 @@ ngxb-theme-select {
 
         .theme-colors-bottom {
           display: flex;
-          gap: calc(vars.$core-size / 2);
+          gap: calc(var(--ngxb-unit) / 2);
           width: 50%;
 
           .theme-color-positive {
             border: 4px solid var(--ngxb-color-positive);
-            border-radius: calc(vars.$core-size / 8);
+            border-radius: calc(var(--ngxb-unit) / 8);
             flex: 1;
           }
 
           .theme-color-negative {
             border: 4px solid var(--ngxb-color-negative);
-            border-radius: calc(vars.$core-size / 8);
+            border-radius: calc(var(--ngxb-unit) / 8);
             flex: 1;
           }
         }
@@ -104,8 +102,8 @@ ngxb-theme-select {
         align-items: center;
         border-top: 2px solid var(--ngxb-color-on-background);
         display: flex;
-        gap: calc(vars.$core-size / 4);
-        padding: vars.$core-size;
+        gap: calc(var(--ngxb-unit) / 4);
+        padding: var(--ngxb-unit);
       }
     }
   }

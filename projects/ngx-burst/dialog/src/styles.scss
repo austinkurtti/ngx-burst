@@ -1,11 +1,9 @@
-@use 'sass:math';
-
 @use '@austinkurtti/ngx-burst/styles/variables' as vars;
 
 @keyframes ngxbDialogAppear {
   0% {
     opacity: 0;
-    transform: translateY(vars.$core-size * -2);
+    transform: translateY(calc(var(--ngxb-unit) * -2));
   }
 
   100% {
@@ -56,28 +54,28 @@ dialog {
   .dialog-content {
     animation: ngxbDialogAppear ease-in .2s;
     background-color: var(--ngxb-dialog-color-background);
-    border-radius: math.div(vars.$core-size, 4);
+    border-radius: calc(var(--ngxb-unit) / 4);
     box-shadow: var(--ngxb-dialog-box-shadow);
     color: var(--ngxb-dialog-color-on-background);
 
     .dialog-header {
       display: flex;
       margin: 0;
-      padding: vars.$core-size;
+      padding: var(--ngxb-unit);
     }
 
     .dialog-body {
       margin: 0;
       max-height: 50vh;
       overflow: auto;
-      padding: vars.$core-size;
+      padding: var(--ngxb-unit);
     }
 
     .dialog-actions {
       display: flex;
-      gap: vars.$core-size;
+      gap: var(--ngxb-unit);
       margin: 0;
-      padding: vars.$core-size;
+      padding: var(--ngxb-unit);
       justify-content: end;
     }
   }
@@ -96,7 +94,7 @@ dialog {
     }
   }
 
-  @media (min-width: vars.$breakpoint-sm) {
+  @media (min-width: #{vars.$breakpoint-sm}) {
     &.small .dialog-content {
       width: 70%;
     }
@@ -110,7 +108,7 @@ dialog {
     }
   }
 
-  @media (min-width: vars.$breakpoint-md) {
+  @media (min-width: #{vars.$breakpoint-md}) {
     &.small .dialog-content {
       width: 60%;
     }
@@ -124,7 +122,7 @@ dialog {
     }
   }
 
-  @media (min-width: vars.$breakpoint-lg) {
+  @media (min-width: #{vars.$breakpoint-lg}) {
     &.small .dialog-content {
       width: 50%;
     }
@@ -138,7 +136,7 @@ dialog {
     }
   }
 
-  @media (min-width: vars.$breakpoint-xl) {
+  @media (min-width: #{vars.$breakpoint-xl}) {
     &.small .dialog-content {
       width: 40%;
     }
@@ -152,7 +150,7 @@ dialog {
     }
   }
 
-  @media (min-width: vars.$breakpoint-2xl) {
+  @media (min-width: #{vars.$breakpoint-2xl}) {
     &.small .dialog-content {
       width: 30%;
     }

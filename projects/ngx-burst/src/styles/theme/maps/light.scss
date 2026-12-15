@@ -32,7 +32,9 @@ $base: (
   'color-disabled': vars.$color-gray-300,
   'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-300, vars.$color-gray-300, 7),
   'color-placeholder': vars.$color-gray-600,
-  'color-focus-outline': color.scale(vars.$color-blue, $lightness: 20%)
+  'color-focus-outline': color.scale(vars.$color-blue, $lightness: 20%),
+
+  'box-shadow-hard': 0 2px 10px 0 rgba($color: vars.$color-black, $alpha: .55)
 );
 
 // Component-specific theme variables
@@ -124,7 +126,10 @@ $notification: (
 $radio: (
   'color-unchecked': var(--ngxb-color-on-background),
   'color-checked': var(--ngxb-color-primary),
-  'color-disabled': var(--ngxb-color-disabled)
+  'color-disabled': var(--ngxb-color-disabled),
+
+  'transition-duration': .2s,
+  'transition-timing-function': ease-in-out
 );
 
 $select: (
@@ -169,7 +174,10 @@ $toggle: (
 
   'color-background-on-disabled': var(--ngxb-color-positive-active),
   'color-on-background-on-disabled': var(--ngxb-color-on-positive),
-  'color-foreground-on-disabled': var(--ngxb-color-disabled)
+  'color-foreground-on-disabled': var(--ngxb-color-disabled),
+
+  'transition-duration': .1s,
+  'transition-timing-function': ease-in-out
 );
 
 $tooltip: (

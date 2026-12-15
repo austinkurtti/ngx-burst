@@ -1,18 +1,13 @@
-@use 'sass:color';
-@use 'sass:math';
-
-@use '@austinkurtti/ngx-burst/styles/variables' as vars;
-
 .ngxb-button {
-  border-radius: math.div(vars.$core-size, 4);
+  border-radius: calc(var(--ngxb-unit) / 4);
   border-style: solid;
-  border-width: math.div(vars.$core-size, 8);
+  border-width: calc(var(--ngxb-unit) / 8);
   display: inline-block;
   font-family: inherit;
   font-weight: bold;
-  height: vars.$core-size * 2;
-  padding-block: math.div(vars.$core-size, 8);
-  padding-inline: math.div(vars.$core-size, 2);
+  height: calc(var(--ngxb-unit) * 2);
+  padding-block: calc(var(--ngxb-unit) / 8);
+  padding-inline: calc(var(--ngxb-unit) / 2);
   text-align: center;
 
   &.default {

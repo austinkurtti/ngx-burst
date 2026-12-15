@@ -1,10 +1,8 @@
-@use '@austinkurtti/ngx-burst/styles/variables' as vars;
-
 ngxb-notification-container {
   align-items: end;
   display: flex;
   inset: 0;
-  padding: vars.$core-size;
+  padding: var(--ngxb-unit);
   pointer-events: none;
   position: fixed;
   z-index: var(--ngxb-notification-z-index);
@@ -13,15 +11,15 @@ ngxb-notification-container {
     align-items: flex-start;
     display: flex;
     flex-direction: column;
-    gap: vars.$core-size;
+    gap: var(--ngxb-unit);
 
     ngxb-notification {
       align-items: center;
-      border-radius: calc(vars.$core-size / 4);
+      border-radius: calc(var(--ngxb-unit) / 4);
       display: flex;
-      gap: calc(vars.$core-size * 3);
-      height: calc(vars.$core-size * 3);
-      padding: vars.$core-size;
+      gap: calc(var(--ngxb-unit) * 3);
+      height: calc(var(--ngxb-unit) * 3);
+      padding: var(--ngxb-unit);
 
       &.info {
         background-color: var(--ngxb-notification-color-info);
@@ -40,7 +38,7 @@ ngxb-notification-container {
 
       .notification-content {
         display: flex;
-        gap: vars.$core-size;
+        gap: var(--ngxb-unit);
       }
 
       .ngxb-button {
