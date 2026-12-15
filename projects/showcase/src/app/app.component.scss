@@ -3,12 +3,22 @@
 @use '@austinkurtti/ngx-burst/styles' as ngxb;
 
 header {
+  background-color: var(--ngxb-color-background);
+  border-block-end: 1px solid var(--ngxb-color-font-tertiary);
+}
+
+aside {
   background-color: var(--ngxb-color-background-secondary);
-  margin-bottom: ngxb.$core-size * 4;
+  border-inline-end: 1px solid var(--ngxb-color-font-tertiary);
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
 }
 
 main {
-  .container>h2 {
+  .container > h2 {
     color: var(--ngxb-color-primary);
   }
 

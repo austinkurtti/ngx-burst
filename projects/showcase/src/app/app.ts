@@ -22,6 +22,9 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
+  host: {
+    'class': 'w-screen h-screen flex flex-col overflow-hidden'
+  },
   imports: [
     FormsModule,
     NgxbAccordionContentDirective,
