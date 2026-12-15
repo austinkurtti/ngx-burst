@@ -8,18 +8,18 @@
 
 // Base theme variables - colors, sizing, and other fundamentals
 $base: (
-  'color-background': #fefbf5, // page headers or deepest background
-  'color-background-hover': color.scale(#fefbf5, $lightness: -15%),
-  'color-background-active': color.scale(#fefbf5, $lightness: -30%),
-  'color-background-secondary': #f2eee7, // content areas, control backgrounds
-  'color-background-secondary-hover': color.scale(#f2eee7, $lightness: -10%),
-  'color-background-secondary-active': color.scale(#f2eee7, $lightness: -20%),
-  'color-background-tertiary': #eae4dc, // auxiliary content or otherwise distinct from secondary content
-  'color-background-raised': #c3bbb4, // small elements that need more distinct backgrounds without being focal points
+  'color-background': #f5fbfe, // page headers or deepest background
+  'color-background-hover': color.scale(#f5fbfe, $lightness: -15%),
+  'color-background-active': color.scale(#f5fbfe, $lightness: -30%),
+  'color-background-secondary': #e7eef2, // content areas, control backgrounds
+  'color-background-secondary-hover': color.scale(#e7eef2, $lightness: -10%),
+  'color-background-secondary-active': color.scale(#e7eef2, $lightness: -20%),
+  'color-background-tertiary': #dce4ea, // auxiliary content or otherwise distinct from secondary content
+  'color-background-raised': #b4bbc3, // small elements that need more distinct backgrounds without being focal points
 
-  'color-font-primary': #0f0903, // headings, labels, controls (crisp and eye catching)
-  'color-font-secondary': #1f1913, // paragraphs, helper text, tooltips (comfortable for long-form reading)
-  'color-font-tertiary': #6f675e, // sub text, placeholders, disabled controls (intentionally not drawing attention)
+  'color-font-primary': #03090f, // headings, labels, controls (crisp and eye catching)
+  'color-font-secondary': #13191f, // paragraphs, helper text, tooltips (comfortable for long-form reading)
+  'color-font-tertiary': #5e676f, // sub text, placeholders, disabled controls (intentionally not drawing attention)
 
   'color-primary': vars.$color-blue,
   'color-primary-hover': color.scale(vars.$color-blue, $lightness: 20%),
