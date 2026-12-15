@@ -2,6 +2,7 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
 
 [role=menu] {
   background-color: var(--ngxb-menu-color-background);
+  border: 1px solid var(--ngxb-menu-color-border);
   border-radius: $menu-border-radius;
   box-shadow: var(--ngxb-box-shadow-hard);
   position: absolute;
@@ -47,8 +48,8 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
     padding: var(--ngxb-unit);
 
     &.disabled {
+      color: var(--ngxb-menu-item-color-disabled);
       cursor: not-allowed;
-      opacity: .5;
     }
 
     &:not(.disabled) {

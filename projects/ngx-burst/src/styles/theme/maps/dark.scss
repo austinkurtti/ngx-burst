@@ -6,58 +6,63 @@
 
 @use './core.scss' as core;
 
-// TODO: Implement dark theme
-// This theme should provide suitable colors for dark backgrounds
-// while maintaining accessibility and contrast ratios
-
 // Base theme variables for dark mode
+// Inspired by Github
 $base: (
-  'color-background': vars.$color-navy,
-  'color-on-background': vars.$color-white,
-  'color-background-secondary': vars.$color-light-navy,
-  'color-on-background-secondary': vars.$color-ivory,
-  'color-background-tertiary': vars.$color-gray-800,
-  'color-on-background-tertiary': vars.$color-ivory,
+  'color-background': #010409, // page headers or deepest background
+  'color-background-hover': color.scale(#010409, $lightness: 15%),
+  'color-background-active': color.scale(#010409, $lightness: 30%),
+  'color-background-secondary': #0d1117, // content areas, control backgrounds
+  'color-background-secondary-hover': color.scale(#0d1117, $lightness: 10%),
+  'color-background-secondary-active': color.scale(#0d1117, $lightness: 20%),
+  'color-background-tertiary': #151b23, // auxiliary content or otherwise distinct from secondary content
+  'color-background-raised': #3d444d, // small elements that need more distinct backgrounds without being focal points
 
-  'color-primary': vars.$color-sky,
-  'color-primary-hover': color.scale(vars.$color-sky, $lightness: 20%),
-  'color-primary-active': color.scale(vars.$color-sky, $lightness: -10%),
-  'color-on-primary': fns.adjust-to-contrast(vars.$color-sky, vars.$color-sky, 7),
-  'color-positive': vars.$color-lime,
-  'color-positive-hover': color.scale(vars.$color-lime, $lightness: 20%),
-  'color-positive-active': color.scale(vars.$color-lime, $lightness: -10%),
-  'color-on-positive': fns.adjust-to-contrast(vars.$color-lime, vars.$color-lime, 7),
-  'color-negative': vars.$color-orange,
-  'color-negative-hover': color.scale(vars.$color-orange, $lightness: 20%),
-  'color-negative-active': color.scale(vars.$color-orange, $lightness: -10%),
-  'color-on-negative': fns.adjust-to-contrast(vars.$color-orange, vars.$color-orange, 7),
-  'color-warning': vars.$color-yellow,
-  'color-on-warning': vars.$color-navy,
-  'color-disabled': vars.$color-gray-600,
-  'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-600, vars.$color-gray-600, 7),
+  'color-font-primary': #f0f6fc, // headings, labels, controls (crisp and eye catching)
+  'color-font-secondary': #e0e6ec, // paragraphs, helper text, tooltips (comfortable for long-form reading)
+  'color-font-tertiary': #9198a1, // sub text, placeholders, disabled controls (intentionally not drawing attention)
+
+  'color-primary': #4493f8,
+  'color-primary-hover': color.scale(#4493f8, $lightness: 15%),
+  'color-primary-active': color.scale(#4493f8, $lightness: 30%),
+  'color-on-primary': fns.adjust-to-contrast(#4493f8, #4493f8, 7),
+  'color-positive': vars.$color-green,
+  'color-positive-hover': color.scale(vars.$color-green, $lightness: 15%),
+  'color-positive-active': color.scale(vars.$color-green, $lightness: 30%),
+  'color-on-positive': fns.adjust-to-contrast(vars.$color-green, vars.$color-green, 7),
+  'color-negative': vars.$color-red,
+  'color-negative-hover': color.scale(vars.$color-red, $lightness: 15%),
+  'color-negative-active': color.scale(vars.$color-red, $lightness: 30%),
+  'color-on-negative': fns.adjust-to-contrast(vars.$color-red, vars.$color-red, 7),
+  'color-warning': vars.$color-gold,
+  'color-on-warning': vars.$color-black,
+  'color-disabled': #656c76,
+  'color-on-disabled': fns.adjust-to-contrast(#656c76, #656c76, 7),
   'color-placeholder': vars.$color-gray-500,
-  'color-focus-outline': color.scale(vars.$color-sky, $lightness: -10%),
+  'color-focus-outline': color.scale(#4493f8, $lightness: -10%),
 
-  'box-shadow-hard': 0 2px 10px 0 rgba($color: vars.$color-white, $alpha: .55)
+  'box-shadow-hard': 0 2px 10px 0 rgba($color: #151b23, $alpha: .55)
 );
 
 // Component-specific theme variables for dark mode
 // These inherit structure from light theme but with dark-appropriate colors
 $accordion: (
-  'group-color-background': var(--ngxb-color-background),
-  'group-color-border': var(--ngxb-color-on-background),
+  'group-color-background': var(--ngxb-color-background-secondary),
+  'group-color-border': var(--ngxb-color-font-tertiary),
 
-  'header-color-border': var(--ngxb-color-on-background),
-  'header-color-hover': var(--ngxb-color-background-secondary),
+  'header-color-border': var(--ngxb-color-font-tertiary),
+  'header-color-hover': var(--ngxb-color-background-secondary-hover),
+  'header-color-active': var(--ngxb-color-background-secondary-active),
 
-  'content-color-border': var(--ngxb-color-on-background)
+  'content-color-background': var(--ngxb-color-background-secondary),
+  'content-color-border': var(--ngxb-color-font-tertiary)
 );
 
 $button: (
   'color-default': var(--ngxb-color-background),
-  'color-default-hover': var(--ngxb-color-background-secondary),
-  'color-default-active': var(--ngxb-color-background-tertiary),
-  'color-on-default': var(--ngxb-color-on-background),
+  'color-default-hover': var(--ngxb-color-background-hover),
+  'color-default-active': var(--ngxb-color-background-active),
+  'color-on-default': var(--ngxb-color-font-primary),
 
   'color-primary': var(--ngxb-color-primary),
   'color-primary-hover': var(--ngxb-color-primary-hover),
@@ -66,9 +71,9 @@ $button: (
 
   // 'color-subtle': var(--ngxb-color-background),
   'color-subtle': transparent,
-  'color-subtle-hover': var(--ngxb-color-background-secondary),
-  'color-subtle-active': var(--ngxb-color-background-tertiary),
-  'color-on-subtle': var(--ngxb-color-on-background),
+  'color-subtle-hover': var(--ngxb-color-background-hover),
+  'color-subtle-active': var(--ngxb-color-background-active),
+  'color-on-subtle': var(--ngxb-color-font-primary),
 
   'color-positive': var(--ngxb-color-positive),
   'color-positive-hover': var(--ngxb-color-positive-hover),
@@ -81,22 +86,22 @@ $button: (
   'color-on-negative': var(--ngxb-color-on-negative),
 
   'color-disabled': var(--ngxb-color-disabled),
-  'color-on-disabled': var(--ngxb-color-on-disabled)
+  'color-on-disabled': var(--ngxb-color-font-tertiary)
 );
 
 $checkbox: (
-  'color-unchecked': var(--ngxb-color-on-background),
+  'color-unchecked': var(--ngxb-color-font-secondary),
   'color-unchecked-disabled': var(--ngxb-color-disabled),
   'color-checked': var(--ngxb-color-primary),
   'color-checked-disabled': var(--ngxb-color-disabled)
 );
 
 $dialog: (
-  'box-shadow': vars.$box-shadow-hard,
+  'box-shadow': var(--ngxb-box-shadow-hard),
 
   'color-background': var(--ngxb-color-background),
-  'color-on-background': var(--ngxb-color-on-background),
-  'color-mask': rgba($color: vars.$color-slate, $alpha: .5),
+  'color-font': var(--ngxb-color-font-secondary),
+  'color-mask': rgba($color: #151b23, $alpha: .5),
 
   'z-index': vars.$z-index-dialog
 );
@@ -106,10 +111,12 @@ $effects: (
 );
 
 $menu: (
-  'color-background': var(--ngxb-color-background),
+  'color-background': var(--ngxb-color-background-secondary),
+  'color-border': var(--ngxb-color-font-tertiary),
 
-  'item-color-background-hover': var(--ngxb-color-background-secondary),
-  'item-color-background-active': var(--ngxb-color-background-tertiary),
+  'item-color-background-hover': var(--ngxb-color-background-secondary-hover),
+  'item-color-background-active': var(--ngxb-color-background-secondary-active),
+  'item-color-disabled': var(--ngxb-color-font-tertiary),
 
   'z-index': vars.$z-index-menu
 );
@@ -121,30 +128,33 @@ $notification: (
   'color-success': var(--ngxb-color-positive),
   'color-on-success': var(--ngxb-color-on-positive),
 
-  'color-error': var(--ngxb-color-error),
-  'color-on-error': var(--ngxb-color-on-error),
+  'color-error': var(--ngxb-color-negative),
+  'color-on-error': var(--ngxb-color-on-negative),
 
   'z-index': vars.$z-index-notification
 );
 
 $radio: (
-  'color-unchecked': var(--ngxb-color-on-background),
+  'color-unchecked': var(--ngxb-color-font-secondary),
   'color-checked': var(--ngxb-color-primary),
-  'color-disabled': var(--ngxb-color-disabled)
+  'color-disabled': var(--ngxb-color-disabled),
+
+  'transition-duration': .2s,
+  'transition-timing-function': ease-in-out
 );
 
 $select: (
-  'color-background': var(--ngxb-color-background),
-  'color-background-hover': var(--ngxb-color-background-secondary),
-  'color-background-active': var(--ngxb-color-background-tertiary),
-  'color-border': var(--ngxb-color-on-background),
-  'color-placeholder': var(--ngxb-color-placeholder),
+  'color-background': var(--ngxb-color-background-secondary),
+  'color-background-hover': var(--ngxb-color-background-secondary-hover),
+  'color-background-active': var(--ngxb-color-background-secondary-active),
+  'color-border': var(--ngxb-color-font-secondary),
+  'color-placeholder': var(--ngxb-color-font-tertiary),
   'color-disabled': var(--ngxb-color-disabled),
 
-  'color-option-background': var(--ngxb-color-background),
-  'color-option-background-hover': var(--ngxb-color-background-secondary),
-  'color-option-background-active': var(--ngxb-color-background-tertiary),
-  'color-on-option-background': var(--ngxb-color-on-background),
+  'color-option-background': var(--ngxb-color-background-secondary),
+  'color-option-background-hover': var(--ngxb-color-background-secondary-hover),
+  'color-option-background-active': var(--ngxb-color-background-secondary-active),
+  'color-on-option-background': var(--ngxb-color-font-primary),
   'color-option-selected-background': var(--ngxb-color-primary),
   'color-option-selected-background-hover': var(--ngxb-color-primary-hover),
   'color-option-selected-background-active': var(--ngxb-color-primary-active),
@@ -152,9 +162,11 @@ $select: (
 );
 
 $text: (
-  'color-background': var(--ngxb-color-background),
-  'color-on-background': var(--ngxb-color-on-background),
-  'color-border': var(--ngxb-color-on-background),
+  'color-background': var(--ngxb-color-background-secondary),
+  'color-background-hover': var(--ngxb-color-background-secondary-hover),
+  'color-font': var(--ngxb-color-font-primary),
+  'color-border': var(--ngxb-color-font-secondary),
+  'color-placeholder': var(--ngxb-color-font-tertiary),
   'color-disabled': var(--ngxb-color-disabled)
 );
 
@@ -162,25 +174,28 @@ $text: (
 
 $toggle: (
   'color-background-off': var(--ngxb-color-background),
-  'color-on-background-off': var(--ngxb-color-on-background),
-  'color-foreground-off': var(--ngxb-color-on-background),
+  'color-font-off': var(--ngxb-color-font-secondary),
+  'color-foreground-off': var(--ngxb-color-font-secondary),
 
   'color-background-off-disabled': var(--ngxb-color-disabled),
-  'color-on-background-off-disabled': var(--ngxb-color-on-disabled),
-  'color-foreground-off-disabled': var(--ngxb-color-background-tertiary),
+  'color-font-off-disabled': var(--ngxb-color-font-disabled),
+  'color-foreground-off-disabled': var(--ngxb-color-font-tertiary),
 
   'color-background-on': var(--ngxb-color-positive),
-  'color-on-background-on': var(--ngxb-color-on-positive),
+  'color-font-on': var(--ngxb-color-on-positive),
   'color-foreground-on': var(--ngxb-color-background),
 
-  'color-background-on-disabled': var(--ngxb-color-positive-active),
-  'color-on-background-on-disabled': var(--ngxb-color-on-positive),
-  'color-foreground-on-disabled': var(--ngxb-color-disabled)
+  'color-background-on-disabled': var(--ngxb-color-on-positive),
+  'color-font-on-disabled': var(--ngxb-color-font-disabled),
+  'color-foreground-on-disabled': var(--ngxb-color-font-tertiary),
+
+  'transition-duration': .1s,
+  'transition-timing-function': ease-in-out
 );
 
 $tooltip: (
-  'color-background': var(--ngxb-color-on-background),
-  'color-on-background': var(--ngxb-color-background),
+  'color-background': var(--ngxb-color-background-raised),
+  'color-font': var(--ngxb-color-font-primary),
 
   'z-index': vars.$z-index-tooltip
 );

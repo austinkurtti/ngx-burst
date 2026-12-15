@@ -1,0 +1,211 @@
+@use 'sass:color';
+@use 'sass:map';
+
+@use '../../functions' as fns;
+@use '../../variables' as vars;
+
+@use './core.scss' as core;
+
+// TODO: Implement navy theme
+// This theme should provide suitable colors for dark backgrounds
+// while maintaining accessibility and contrast ratios
+
+// Base theme variables for dark mode
+$base: (
+  'color-background': vars.$color-navy,
+  'color-font': vars.$color-white,
+  'color-background-secondary': vars.$color-light-navy,
+  'color-font-secondary': vars.$color-ivory,
+  'color-background-tertiary': vars.$color-gray-800,
+  'color-font-tertiary': vars.$color-ivory,
+
+  'color-primary': vars.$color-sky,
+  'color-primary-hover': color.scale(vars.$color-sky, $lightness: 20%),
+  'color-primary-active': color.scale(vars.$color-sky, $lightness: -10%),
+  'color-on-primary': fns.adjust-to-contrast(vars.$color-sky, vars.$color-sky, 7),
+  'color-positive': vars.$color-lime,
+  'color-positive-hover': color.scale(vars.$color-lime, $lightness: 20%),
+  'color-positive-active': color.scale(vars.$color-lime, $lightness: -10%),
+  'color-on-positive': fns.adjust-to-contrast(vars.$color-lime, vars.$color-lime, 7),
+  'color-negative': vars.$color-orange,
+  'color-negative-hover': color.scale(vars.$color-orange, $lightness: 20%),
+  'color-negative-active': color.scale(vars.$color-orange, $lightness: -10%),
+  'color-on-negative': fns.adjust-to-contrast(vars.$color-orange, vars.$color-orange, 7),
+  'color-warning': vars.$color-yellow,
+  'color-on-warning': vars.$color-navy,
+  'color-disabled': vars.$color-gray-600,
+  'color-on-disabled': fns.adjust-to-contrast(vars.$color-gray-600, vars.$color-gray-600, 7),
+  'color-placeholder': vars.$color-gray-500,
+  'color-focus-outline': color.scale(vars.$color-sky, $lightness: -10%),
+
+  'box-shadow-hard': 0 2px 10px 0 rgba($color: vars.$color-white, $alpha: .55)
+);
+
+// Component-specific theme variables for dark mode
+// These inherit structure from light theme but with dark-appropriate colors
+$accordion: (
+  'group-color-background': var(--ngxb-color-background),
+  'group-color-border': var(--ngxb-color-font),
+
+  'header-color-border': var(--ngxb-color-font),
+  'header-color-hover': var(--ngxb-color-background-secondary),
+
+  'content-color-border': var(--ngxb-color-font)
+);
+
+$button: (
+  'color-default': var(--ngxb-color-background),
+  'color-default-hover': var(--ngxb-color-background-secondary),
+  'color-default-active': var(--ngxb-color-background-tertiary),
+  'color-on-default': var(--ngxb-color-font),
+
+  'color-primary': var(--ngxb-color-primary),
+  'color-primary-hover': var(--ngxb-color-primary-hover),
+  'color-primary-active': var(--ngxb-color-primary-active),
+  'color-on-primary': var(--ngxb-color-on-primary),
+
+  // 'color-subtle': var(--ngxb-color-background),
+  'color-subtle': transparent,
+  'color-subtle-hover': var(--ngxb-color-background-secondary),
+  'color-subtle-active': var(--ngxb-color-background-tertiary),
+  'color-on-subtle': var(--ngxb-color-font),
+
+  'color-positive': var(--ngxb-color-positive),
+  'color-positive-hover': var(--ngxb-color-positive-hover),
+  'color-positive-active': var(--ngxb-color-positive-active),
+  'color-on-positive': var(--ngxb-color-on-positive),
+
+  'color-negative': var(--ngxb-color-negative),
+  'color-negative-hover': var(--ngxb-color-negative-hover),
+  'color-negative-active': var(--ngxb-color-negative-active),
+  'color-on-negative': var(--ngxb-color-on-negative),
+
+  'color-disabled': var(--ngxb-color-disabled),
+  'color-on-disabled': var(--ngxb-color-on-disabled)
+);
+
+$checkbox: (
+  'color-unchecked': var(--ngxb-color-font),
+  'color-unchecked-disabled': var(--ngxb-color-disabled),
+  'color-checked': var(--ngxb-color-primary),
+  'color-checked-disabled': var(--ngxb-color-disabled)
+);
+
+$dialog: (
+  'box-shadow': var(--ngxb-box-shadow-hard),
+
+  'color-background': var(--ngxb-color-background),
+  'color-font': var(--ngxb-color-font),
+  'color-mask': rgba($color: vars.$color-ivory, $alpha: .5),
+
+  'z-index': vars.$z-index-dialog
+);
+
+$effects: (
+  'z-index': vars.$z-index-effects
+);
+
+$menu: (
+  'color-background': var(--ngxb-color-background),
+
+  'item-color-background-hover': var(--ngxb-color-background-secondary),
+  'item-color-background-active': var(--ngxb-color-background-tertiary),
+
+  'z-index': vars.$z-index-menu
+);
+
+$notification: (
+  'color-info': var(--ngxb-color-primary),
+  'color-on-info': var(--ngxb-color-on-primary),
+
+  'color-success': var(--ngxb-color-positive),
+  'color-on-success': var(--ngxb-color-on-positive),
+
+  'color-error': var(--ngxb-color-error),
+  'color-on-error': var(--ngxb-color-on-error),
+
+  'z-index': vars.$z-index-notification
+);
+
+$radio: (
+  'color-unchecked': var(--ngxb-color-font),
+  'color-checked': var(--ngxb-color-primary),
+  'color-disabled': var(--ngxb-color-disabled),
+
+  'transition-duration': .2s,
+  'transition-timing-function': ease-in-out
+);
+
+$select: (
+  'color-background': var(--ngxb-color-background),
+  'color-background-hover': var(--ngxb-color-background-secondary),
+  'color-background-active': var(--ngxb-color-background-tertiary),
+  'color-border': var(--ngxb-color-font),
+  'color-placeholder': var(--ngxb-color-placeholder),
+  'color-disabled': var(--ngxb-color-disabled),
+
+  'color-option-background': var(--ngxb-color-background),
+  'color-option-background-hover': var(--ngxb-color-background-secondary),
+  'color-option-background-active': var(--ngxb-color-background-tertiary),
+  'color-on-option-background': var(--ngxb-color-font),
+  'color-option-selected-background': var(--ngxb-color-primary),
+  'color-option-selected-background-hover': var(--ngxb-color-primary-hover),
+  'color-option-selected-background-active': var(--ngxb-color-primary-active),
+  'color-on-option-selected-background': var(--ngxb-color-on-primary)
+);
+
+$text: (
+  'color-background': var(--ngxb-color-background),
+  'color-font': var(--ngxb-color-font),
+  'color-border': var(--ngxb-color-font),
+  'color-disabled': var(--ngxb-color-disabled)
+);
+
+// $theme-select: ();
+
+$toggle: (
+  'color-background-off': var(--ngxb-color-background),
+  'color-font-off': var(--ngxb-color-font),
+  'color-foreground-off': var(--ngxb-color-font),
+
+  'color-background-off-disabled': var(--ngxb-color-disabled),
+  'color-font-off-disabled': var(--ngxb-color-on-disabled),
+  'color-foreground-off-disabled': var(--ngxb-color-background-tertiary),
+
+  'color-background-on': var(--ngxb-color-positive),
+  'color-font-on': var(--ngxb-color-on-positive),
+  'color-foreground-on': var(--ngxb-color-background),
+
+  'color-background-on-disabled': var(--ngxb-color-positive-active),
+  'color-font-on-disabled': var(--ngxb-color-on-positive),
+  'color-foreground-on-disabled': var(--ngxb-color-disabled),
+
+  'transition-duration': .1s,
+  'transition-timing-function': ease-in-out
+);
+
+$tooltip: (
+  'color-background': var(--ngxb-color-font),
+  'color-font': var(--ngxb-color-background),
+
+  'z-index': vars.$z-index-tooltip
+);
+
+// Merge all maps into the complete theme map
+$map: map.deep-merge(
+  map.deep-merge(core.$map, $base),
+  ('accordion': $accordion,
+    'button': $button,
+    'checkbox': $checkbox,
+    'dialog': $dialog,
+    'effects': $effects,
+    'menu': $menu,
+    'notification': $notification,
+    'radio': $radio,
+    'select': $select,
+    'text': $text,
+    // 'theme-select': $theme-select,
+    'toggle': $toggle,
+    'tooltip': $tooltip
+  )
+);

@@ -56,7 +56,7 @@ dialog {
     background-color: var(--ngxb-dialog-color-background);
     border-radius: calc(var(--ngxb-unit) / 4);
     box-shadow: var(--ngxb-dialog-box-shadow);
-    color: var(--ngxb-dialog-color-on-background);
+    color: var(--ngxb-dialog-color-font);
 
     .dialog-header {
       display: flex;

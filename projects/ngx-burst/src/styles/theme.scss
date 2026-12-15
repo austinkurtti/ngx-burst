@@ -57,7 +57,7 @@ $all-components: (
 
   body {
     background-color: var(--ngxb-color-background);
-    color: var(--ngxb-color-on-background);
+    color: var(--ngxb-color-font-secondary);
     display: block;
     font-family: system-ui, sans-serif;
     font-size: var(--ngxb-unit);
@@ -101,9 +101,9 @@ $all-components: (
   }
 
   kbd {
-    background-color: var(--ngxb-color-background-tertiary);
+    background-color: var(--ngxb-color-background-raised);
     border-radius: calc(var(--ngxb-unit) / 4);
-    color: var(--ngxb-color-on-background-tertiary);
+    color: var(--ngxb-color-font-secondary);
     font-size: calc(var(--ngxb-unit) * .83);
     font-weight: bold;
     padding: calc(var(--ngxb-unit) / 8) calc(var(--ngxb-unit) / 4);

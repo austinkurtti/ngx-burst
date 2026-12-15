@@ -14,7 +14,7 @@
 	.ngxb-tooltip {
 		background-color: var(--ngxb-tooltip-color-background);
 		border-radius: calc(var(--ngxb-unit) / 4);
-		color: var(--ngxb-tooltip-color-on-background);
+		color: var(--ngxb-tooltip-color-font);
 		line-height: 1.5;
 		min-width: var(--ngxb-unit);
 		padding: $tooltip-core-size;

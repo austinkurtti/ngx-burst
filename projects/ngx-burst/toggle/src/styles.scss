@@ -33,11 +33,11 @@ ngxb-toggle {
         .toggle-background {
           fa-icon {
             &:first-child {
-              color: var(--ngxb--toggle-color-on-background-on-disabled);
+              color: var(--ngxb-toggle-color-font-on-disabled);
             }
 
             &:last-child {
-              color: var(--ngxb-toggle-color-on-background-off-disabled);
+              color: var(--ngxb-toggle-color-font-off-disabled);
             }
           }
         }
@@ -91,7 +91,7 @@ ngxb-toggle {
 
       .toggle-background {
         align-items: center;
-        border: 1px solid var(--ngxb-color-on-background);
+        border: 1px solid var(--ngxb-color-font-secondary);
         border-radius: var(--ngxb-unit);
         display: flex;
         height: calc(var(--ngxb-unit) * 2);
@@ -111,13 +111,13 @@ ngxb-toggle {
           transition: color var(--ngxb-toggle-transition-timing-function) var(--ngxb-toggle-transition-duration);
 
           &:first-child {
-            color: var(--ngxb-toggle-color-on-background-on);
+            color: var(--ngxb-toggle-color-font-on);
             height: var(--ngxb-unit);
             width: var(--ngxb-unit);
           }
 
           &:last-child {
-            color: var(--ngxb-color-on-background-off);
+            color: var(--ngxb-color-font-off);
             height: var(--ngxb-unit);
             width: var(--ngxb-unit);
           }

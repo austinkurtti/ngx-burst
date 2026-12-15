@@ -21,7 +21,7 @@ main {
 
     &#tooltip {
       div[ngxbtooltip] {
-        border: 1px solid var(--ngxb-color-on-background);
+        border: 1px solid var(--ngxb-color-font-secondary);
         border-radius: math.div(ngxb.$core-size, 4);
         padding: ngxb.$core-size;
       }

@@ -12,7 +12,7 @@
 
   &.default {
     background-color: var(--ngxb-button-color-default);
-    border-color: var(--ngxb-color-on-background);
+    border-color: var(--ngxb-button-color-on-default);
     color: var(--ngxb-button-color-on-default);
 
     &:hover:not(:disabled) {

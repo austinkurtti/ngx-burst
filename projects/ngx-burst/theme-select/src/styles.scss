@@ -8,7 +8,7 @@ ngxb-theme-select {
     gap: var(--ngxb-unit);
 
     .theme-card {
-      border: 2px solid var(--ngxb-color-on-background);
+      border: 2px solid var(--ngxb-color-font-secondary);
       border-radius: calc(var(--ngxb-unit) / 4);
       cursor: pointer;
       flex: 1;
@@ -49,7 +49,7 @@ ngxb-theme-select {
           justify-content: space-between;
 
           .theme-color-on-bg {
-            border: 4px solid var(--ngxb-color-on-background);
+            border: 4px solid var(--ngxb-color-font-primary);
             border-radius: calc(var(--ngxb-unit) / 4);
             width: 33%;
           }
@@ -70,7 +70,7 @@ ngxb-theme-select {
           padding: var(--ngxb-unit);
 
           .theme-color-on-bg-secondary {
-            border: 4px solid var(--ngxb-color-on-background-secondary);
+            border: 4px solid var(--ngxb-color-font-secondary);
             border-radius: calc(var(--ngxb-unit) / 4);
           }
 
@@ -100,7 +100,7 @@ ngxb-theme-select {
 
       .visible-radio {
         align-items: center;
-        border-top: 2px solid var(--ngxb-color-on-background);
+        border-top: 2px solid var(--ngxb-color-font-secondary);
         display: flex;
         gap: calc(var(--ngxb-unit) / 4);
         padding: var(--ngxb-unit);

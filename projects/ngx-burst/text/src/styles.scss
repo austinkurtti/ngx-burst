@@ -47,7 +47,7 @@ ngxb-text {
     border-style: solid;
     border-width: calc(var(--ngxb-unit) / 8);
     box-sizing: border-box;
-    color: var(--ngxb-text-color-on-background);
+    color: var(--ngxb-text-color-font);
     font-family: inherit;
     font-size: var(--ngxb-font-size);
     height: calc(var(--ngxb-unit) * 2);
@@ -58,13 +58,21 @@ ngxb-text {
     white-space: nowrap;
 
     &::placeholder {
-      color: var(--ngxb-color-placeholder);
+      color: var(--ngxb-text-color-placeholder);
       font-style: italic;
     }
 
     &:focus-visible {
       border-radius: calc(var(--ngxb-unit) / 4);
       outline-offset: calc(var(--ngxb-unit) / -8);
+    }
+  }
+
+  &:not(.disabled) {
+    input:not(:focus-visible) {
+      &:hover {
+        background-color: var(--ngxb-text-color-background-hover);
+      }
     }
   }
 }
