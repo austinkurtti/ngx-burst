@@ -189,6 +189,9 @@ $toggle: (
   'color-font-on-disabled': var(--ngxb-color-disabled),
   'color-foreground-on-disabled': var(--ngxb-color-font-tertiary),
 
+  'color-description': var(--ngxb-color-font-tertiary),
+  'color-description-disabled': var(--ngxb-color-font-disabled),
+
   'transition-duration': .1s,
   'transition-timing-function': ease-in-out
 );
