@@ -3,16 +3,16 @@ import { NgxbMenuPosition, NgxbMenuWidth } from './menu-settings';
 
 const BODY_TAG_NAME = 'BODY';
 
-/**
- * TODO
- * - Add ARIA attributes
- */
 @Directive({
   selector: '[ngxbMenu]',
   exportAs: 'ngxbMenu',
   host: {
     'tabindex': '0',
     'class': 'menu-host',
+    '[id]': 'triggerId()',
+    'aria-haspopup': 'true',
+    '[aria-expanded]': 'isOpen()',
+    '[aria-controls]': 'menuId()',
     '(click)': 'hostClick($event)',
     '(keydown)': 'hostKeydown($event)'
   }
@@ -29,6 +29,8 @@ export class NgxbMenuDirective {
 
   private menuEl: unknown;
 
+  readonly triggerId = computed(() => `ngxb-menu-trigger-${crypto.randomUUID()}`);
+  readonly menuId = computed(() => `ngxb-menu-${crypto.randomUUID()}`);
   readonly menuPosition = input(NgxbMenuPosition.bottomEnd);
   readonly menuWidth = input(NgxbMenuWidth.auto);
 
