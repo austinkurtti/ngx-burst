@@ -142,6 +142,7 @@ ngxb-toggle {
   }
 
   .description {
+    color: var(--ngxb-toggle-color-description);
     display: inline-block;
     font-size: calc(var(--ngxb-font-size) * .8);
     font-style: italic;
