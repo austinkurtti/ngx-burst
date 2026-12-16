@@ -1,18 +1,13 @@
-import { Directive, ElementRef, HostListener, OnDestroy, Renderer2, inject, input } from '@angular/core';
+import { Directive, ElementRef, HostListener, OnDestroy, Renderer2, computed, inject, input } from '@angular/core';
 import { Subscription, timer } from 'rxjs';
 import { NgxbTooltipPosition } from './tooltip-position';
 
-// TODO - make this TODO an Issue
-/**
- * TODO - Accessibility
- *
- * aria-describedby for host element that triggers tooltip (tooltip element id)
- * role="tooltip" for tooltip element
- *
- * make host element tabbable
- */
 @Directive({
-  selector: '[ngxbTooltip]'
+  selector: '[ngxbTooltip]',
+  host: {
+    'tabindex': '0',
+    '[aria-describedby]': 'tooltipId()'
+  }
 })
 export class NgxbTooltipDirective implements OnDestroy {
   private readonly hostElement = inject(ElementRef);
@@ -34,6 +29,8 @@ export class NgxbTooltipDirective implements OnDestroy {
     }
     return el as HTMLDivElement;
   }
+
+  protected readonly tooltipId = computed(() => `ngxb-tooltip-${crypto.randomUUID()}`);
 
   readonly tooltipContent = input.required<string>();
   readonly tooltipDelay = input(500);
@@ -63,6 +60,8 @@ export class NgxbTooltipDirective implements OnDestroy {
     this.debounceSubscription = timer(this.tooltipDelay()).subscribe(() => {
       // Create the tooltip element
       this.tooltipEl = this.renderer.createElement('div') as HTMLDivElement;
+      this.tooltipEl.id = this.tooltipId();
+      this.tooltipEl.role = 'tooltip';
       this.tooltipEl.textContent = this.tooltipContent();
       this.renderer.addClass(this.tooltipEl, 'ngxb-tooltip');
 
