@@ -33,7 +33,7 @@ There is a selection of effects that come out-of-the-box in `ngx-burst`. But if 
 
 ```ts
 // app.config.ts
-import { provideNgxBurstEffects } from '@austinkurtti/ngx-effects';
+import { provideNgxBurstEffects } from '@austinkurtti/ngx-burst/effects';
 import { ShootingStarHandler } from '@your-scope/shooting-star.handler';
 
 ...
