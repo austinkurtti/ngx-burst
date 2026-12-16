@@ -1,19 +1,27 @@
-import { Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { Directive, ElementRef, OnDestroy, OnInit, effect, inject, input } from '@angular/core';
 import { NgxbMenuDirective } from './menu.directive';
 
 @Directive({
   selector: '[ngxbMenuContent]',
   host: {
     'role': 'menu',
-    '[id]': 'menu.menuId()',
+    '[id]': 'id()',
     '[style.position]': '"absolute"',
-    '[aria-labelledby]': 'menu.triggerId()'
+    '[aria-labelledby]': 'menuHost.id()'
   }
 })
 export class NgxbMenuContentDirective implements OnInit, OnDestroy {
   private readonly elementRef = inject(ElementRef);
 
-  readonly menu = inject(NgxbMenuDirective);
+  readonly menuHost = inject(NgxbMenuDirective);
+
+  readonly id = input(`ngxb-menu-${crypto.randomUUID()}`);
+
+  constructor() {
+    effect(() => {
+      this.menuHost.menuId.set(this.id());
+    });
+  }
 
   ngOnInit(): void {
     document.addEventListener('click', this.outsideClickListener);
@@ -27,8 +35,8 @@ export class NgxbMenuContentDirective implements OnInit, OnDestroy {
   }
 
   private readonly outsideClickListener = (event: PointerEvent): void => {
-    if (!this.elementRef.nativeElement.contains(event.target) && event.target && !this.menu.containsEventTarget(event.target)) {
-      this.menu.close();
+    if (!this.elementRef.nativeElement.contains(event.target) && event.target && !this.menuHost.containsEventTarget(event.target)) {
+      this.menuHost.close();
     }
   }
 
@@ -39,7 +47,7 @@ export class NgxbMenuContentDirective implements OnInit, OnDestroy {
 
   private readonly focusOutListener = (event: FocusEvent): void => {
     if (event.relatedTarget && !(event.currentTarget as HTMLElement).contains(event.relatedTarget as HTMLElement)) {
-      this.menu.close();
+      this.menuHost.close();
     }
   };
 }

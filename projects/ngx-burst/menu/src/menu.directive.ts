@@ -9,10 +9,10 @@ const BODY_TAG_NAME = 'BODY';
   host: {
     'tabindex': '0',
     'class': 'menu-host',
-    '[id]': 'triggerId()',
-    'aria-haspopup': 'true',
+    'aria-haspopup': 'menu',
+    '[id]': 'id()',
     '[aria-expanded]': 'isOpen()',
-    '[aria-controls]': 'menuId()',
+    '[aria-controls]': 'isOpen() ? menuId() : null',
     '(click)': 'hostClick($event)',
     '(keydown)': 'hostKeydown($event)'
   }
@@ -29,8 +29,8 @@ export class NgxbMenuDirective {
 
   private menuEl: unknown;
 
-  readonly triggerId = computed(() => `ngxb-menu-trigger-${crypto.randomUUID()}`);
-  readonly menuId = computed(() => `ngxb-menu-${crypto.randomUUID()}`);
+  readonly id = input(`ngxb-menu-host-${crypto.randomUUID()}`);
+  readonly menuId = signal<string | null>(null);
   readonly menuPosition = input(NgxbMenuPosition.bottomEnd);
   readonly menuWidth = input(NgxbMenuWidth.auto);
 
