@@ -1,6 +1,6 @@
 {
   "name": "@austinkurtti/ngx-burst",
-  "version": "0.4.2",
+  "version": "1.0.0",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
@@ -26,19 +26,45 @@
     "./*/styles": {
       "sass": "./*/src/styles.scss"
     },
-    "./accordion": { "sass": "./accordion/src/styles.scss" },
-    "./button": { "sass": "./button/src/styles.scss" },
-    "./checkbox": { "sass": "./checkbox/src/styles.scss" },
-    "./dialog": { "sass": "./dialog/src/styles.scss" },
-    "./effects": { "sass": "./effects/src/styles.scss" },
-    "./menu": { "sass": "./menu/src/styles.scss" },
-    "./notification": { "sass": "./notification/src/styles.scss" },
-    "./radio": { "sass": "./radio/src/styles.scss" },
-    "./select": { "sass": "./select/src/styles.scss" },
-    "./text": { "sass": "./text/src/styles.scss" },
-    "./theme-select": { "sass": "./theme-select/src/styles.scss" },
-    "./toggle": { "sass": "./toggle/src/styles.scss" },
-    "./tooltip": { "sass": "./tooltip/src/styles.scss" }
+    "./accordion": {
+      "sass": "./accordion/src/styles.scss"
+    },
+    "./button": {
+      "sass": "./button/src/styles.scss"
+    },
+    "./checkbox": {
+      "sass": "./checkbox/src/styles.scss"
+    },
+    "./dialog": {
+      "sass": "./dialog/src/styles.scss"
+    },
+    "./effects": {
+      "sass": "./effects/src/styles.scss"
+    },
+    "./menu": {
+      "sass": "./menu/src/styles.scss"
+    },
+    "./notification": {
+      "sass": "./notification/src/styles.scss"
+    },
+    "./radio": {
+      "sass": "./radio/src/styles.scss"
+    },
+    "./select": {
+      "sass": "./select/src/styles.scss"
+    },
+    "./text": {
+      "sass": "./text/src/styles.scss"
+    },
+    "./theme-select": {
+      "sass": "./theme-select/src/styles.scss"
+    },
+    "./toggle": {
+      "sass": "./toggle/src/styles.scss"
+    },
+    "./tooltip": {
+      "sass": "./tooltip/src/styles.scss"
+    }
   },
   "sideEffects": false
 }
