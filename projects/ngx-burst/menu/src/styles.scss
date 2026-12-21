@@ -2,7 +2,6 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
 
 [role=menu] {
   background-color: var(--ngxb-menu-color-background);
-  border: 1px solid var(--ngxb-menu-color-border);
   border-radius: $menu-border-radius;
   box-shadow: var(--ngxb-box-shadow-hard);
   position: fixed;

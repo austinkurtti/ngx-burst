@@ -41,10 +41,10 @@ $base: (
   'color-placeholder': vars.$color-gray-500,
   'color-focus-outline': color.scale(#4493f8, $lightness: -10%),
 
-  // First layer is a fine 1px border using color-background-raised with "44" transparency
+  // First layer is a fine 1px border using color-font-tertiary with "44" transparency
   // Second layer is thicker, fuzzy layer using color-background-secondary with slightly raised lightness
   'box-shadow-hard': (
-    0px 0px 0px 1px #3d444d44,
+    0px 0px 0px 1px #9198a144,
     0px 8px 12px color.scale(#0d1117, $lightness: 4%)
   )
 );
@@ -106,7 +106,7 @@ $dialog: (
 
   'color-background': var(--ngxb-color-background),
   'color-font': var(--ngxb-color-font-secondary),
-  'color-mask': rgba($color: #151b23, $alpha: .5),
+  'color-mask': #151b2388, // color-background-tertiary with "88" transparency
 
   'z-index': vars.$z-index-dialog
 );
@@ -117,7 +117,6 @@ $effects: (
 
 $menu: (
   'color-background': var(--ngxb-color-background-secondary),
-  'color-border': var(--ngxb-color-font-tertiary),
 
   'item-color-background-hover': var(--ngxb-color-background-secondary-hover),
   'item-color-background-active': var(--ngxb-color-background-secondary-active),
