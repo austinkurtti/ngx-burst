@@ -91,12 +91,7 @@ export class App implements OnInit {
   menuWidthOptions: NgxbSelectOption<NgxbMenuWidth>[] = [
     { label: 'Auto', value: NgxbMenuWidth.auto },
     { label: 'Padded', value: NgxbMenuWidth.padded },
-    { label: 'Match Parent', value: NgxbMenuWidth.matchParent },
-    { label: 'Quarter', value: NgxbMenuWidth.quarter },
-    { label: 'Third', value: NgxbMenuWidth.third },
-    { label: 'Half', value: NgxbMenuWidth.half },
-    { label: 'Three Quarters', value: NgxbMenuWidth.threeQuarters },
-    { label: 'Full', value: NgxbMenuWidth.full }
+    { label: 'Match Parent', value: NgxbMenuWidth.matchParent }
   ];
 
   notificationMessage = 'Notification message';

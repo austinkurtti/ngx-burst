@@ -7,11 +7,6 @@ export enum NgxbMenuPosition {
 
 export enum NgxbMenuWidth {
   auto            = 'auto',
-  full            = 'full',
-  threeQuarters   = 'threeQuarters',
-  half            = 'half',
-  third           = 'third',
-  quarter         = 'quarter',
-  matchParent     = 'match',
-  padded          = 'padded'
+  padded          = 'padded',
+  matchParent     = 'match'
 }
