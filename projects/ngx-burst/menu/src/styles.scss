@@ -5,8 +5,28 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
   border: 1px solid var(--ngxb-menu-color-border);
   border-radius: $menu-border-radius;
   box-shadow: var(--ngxb-box-shadow-hard);
-  position: absolute;
+  position: fixed;
   z-index: var(--ngxb-menu-z-index);
+
+  &.top {
+    &.start {
+      position-area: top span-right;
+    }
+
+    &.end {
+      position-area: top span-left;
+    }
+  }
+
+  &.bottom {
+    &.start {
+      position-area: bottom span-right;
+    }
+
+    &.end {
+      position-area: bottom span-left;
+    }
+  }
 
   &[menu-width=auto] {
     width: auto;

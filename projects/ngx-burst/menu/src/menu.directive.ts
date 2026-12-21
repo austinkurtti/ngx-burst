@@ -1,18 +1,16 @@
 import { Directive, ElementRef, Renderer2, TemplateRef, ViewContainerRef, computed, contentChild, inject, input, output, signal } from '@angular/core';
 import { NgxbMenuPosition, NgxbMenuWidth } from './menu-settings';
 
-const BODY_TAG_NAME = 'BODY';
-
 @Directive({
   selector: '[ngxbMenu]',
   exportAs: 'ngxbMenu',
   host: {
     'tabindex': '0',
-    'class': 'menu-host',
     'aria-haspopup': 'menu',
     '[id]': 'id()',
     '[aria-expanded]': 'isOpen()',
     '[aria-controls]': 'isOpen() ? menuId() : null',
+    '[style.anchorName]': '`--${id()}`',
     '(click)': 'hostClick($event)',
     '(keydown)': 'hostKeydown($event)'
   }
@@ -159,48 +157,28 @@ export class NgxbMenuDirective {
 
   /**
    * ! IMPORTANT
-   * In the below _position* methods, hostRect is retrieved right before positioning to get the
+   * In the below position* methods, hostRect is retrieved right before positioning to get the
    * most up-to-date bounding client rectangle. Otherwise, any previous positioning that has been
    * performed may skew the viewport slightly and affect the height/width of the host element.
    */
 
+  /** Position menu above the host */
   private positionTop(menuEl: HTMLElement): void {
-    const hostRect = this.elementRef.nativeElement.getBoundingClientRect();
-    const offsetParent = this.elementRef.nativeElement.offsetParent;
-    const offsetParentRect = offsetParent.getBoundingClientRect();
-    const topValue = offsetParent.tagName === BODY_TAG_NAME
-      ? hostRect.top - menuEl.clientHeight + window.scrollY
-      : (menuEl.clientHeight - (hostRect.top - offsetParentRect.top)) * -1;
-    this.renderer.setStyle(menuEl, 'top', `${topValue}px`);
+    this.renderer.addClass(menuEl, 'top');
   }
 
+  /** Position menu with both right edges aligned */
   private positionEnd(menuEl: HTMLElement): void {
-    const hostRect = this.elementRef.nativeElement.getBoundingClientRect();
-    const offsetParent = this.elementRef.nativeElement.offsetParent.tagName;
-    let leftValue = offsetParent === BODY_TAG_NAME
-      ? hostRect.x + hostRect.width - menuEl.clientWidth
-      : hostRect.width - menuEl.clientWidth;
-    leftValue = leftValue < 0 ? 0 : leftValue;
-    this.renderer.setStyle(menuEl, 'left', `${leftValue}px`);
+    this.renderer.addClass(menuEl, 'end');
   }
 
+  /** Position menu below the host */
   private positionBottom(menuEl: HTMLElement): void {
-    const hostRect = this.elementRef.nativeElement.getBoundingClientRect();
-    const offsetParent = this.elementRef.nativeElement.offsetParent;
-    const offsetParentRect = offsetParent.getBoundingClientRect();
-    const topValue = offsetParent.tagName === BODY_TAG_NAME
-      ? hostRect.bottom + window.scrollY
-      : hostRect.height + (hostRect.top - offsetParentRect.top);
-    this.renderer.setStyle(menuEl, 'top', `${topValue}px`);
+    this.renderer.addClass(menuEl, 'bottom');
   }
 
+  /** Position menu with both left edges aligned */
   private positionStart(menuEl: HTMLElement): void {
-    const hostRect = this.elementRef.nativeElement.getBoundingClientRect();
-    const offsetParent = this.elementRef.nativeElement.offsetParent.tagName;
-    let leftValue = offsetParent === BODY_TAG_NAME
-      ? hostRect.left
-      : 0;
-    leftValue = leftValue + menuEl.clientWidth > document.body.clientWidth ? document.body.clientWidth - menuEl.clientWidth : leftValue;
-    this.renderer.setStyle(menuEl, 'left', `${leftValue}px`);
+    this.renderer.addClass(menuEl, 'start');
   }
 }

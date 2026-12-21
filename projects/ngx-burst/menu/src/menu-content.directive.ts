@@ -6,8 +6,8 @@ import { NgxbMenuDirective } from './menu.directive';
   host: {
     'role': 'menu',
     '[id]': 'id()',
-    '[style.position]': '"absolute"',
-    '[aria-labelledby]': 'menuHost.id()'
+    '[aria-labelledby]': 'menuHost.id()',
+    '[style.positionAnchor]': '`--${menuHost.id()}`'
   }
 })
 export class NgxbMenuContentDirective implements OnInit, OnDestroy {
