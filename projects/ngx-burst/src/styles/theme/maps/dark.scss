@@ -41,7 +41,12 @@ $base: (
   'color-placeholder': vars.$color-gray-500,
   'color-focus-outline': color.scale(#4493f8, $lightness: -10%),
 
-  'box-shadow-hard': 0 2px 10px 0 rgba($color: #151b23, $alpha: .55)
+  // First layer is a fine 1px border using color-background-raised with "44" transparency
+  // Second layer is thicker, fuzzy layer using color-background-secondary with slightly raised lightness
+  'box-shadow-hard': (
+    0px 0px 0px 1px #3d444d44,
+    0px 8px 12px color.scale(#0d1117, $lightness: 4%)
+  )
 );
 
 // Component-specific theme variables for dark mode
