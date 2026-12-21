@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'sass:meta';
 
 @use 'maps/light' as light;
@@ -41,16 +42,17 @@ $themes: (
     }
   }
 
+  $light-map: map.get($themes, 'light');
+  $dark-map: map.get($themes, 'dark');
+
   // Sync mode - prefer system color scheme preference
   :root[data-theme=sync] {
     @media (prefers-color-scheme: light) {
-      // TODO - find light theme in $themes instead of default light.$map
-      @include unfold-theme-map(light.$map);
+      @include unfold-theme-map($light-map);
     }
 
     @media (prefers-color-scheme: dark) {
-      // TODO - find dark theme in $themes instead of default dark.$map
-      @include unfold-theme-map(dark.$map);
+      @include unfold-theme-map($dark-map);
     }
   }
 
@@ -58,15 +60,13 @@ $themes: (
   ngxb-theme-select {
     [for=theme-light] {
       .theme-colors {
-        // TODO - find light theme in $themes instead of default light.$map
-        @include unfold-theme-map(light.$map);
+        @include unfold-theme-map($light-map);
       }
     }
 
     [for=theme-dark] {
       .theme-colors {
-        // TODO - find dark theme in $themes instead of default dark.$map
-        @include unfold-theme-map(dark.$map);
+        @include unfold-theme-map($dark-map);
       }
     }
   }
