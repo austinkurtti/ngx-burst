@@ -7,6 +7,7 @@ import { NgxbFireworkOptions, NgxbFireworksHandler } from './handlers/fireworks.
 import { NgxbWaterRippleHandler, NgxbWaterRippleOptions } from './handlers/water-ripple.handler';
 import { NGXB_EFFECTS_CONFIG } from './provide-effects';
 
+// TODO - make effects return promises so users can choose to wait for effects to finish
 @Injectable({
   providedIn: 'root'
 })

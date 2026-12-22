@@ -59,7 +59,7 @@ $all-components: (
     background-color: var(--ngxb-color-background);
     color: var(--ngxb-color-font-secondary);
     display: block;
-    font-family: system-ui, sans-serif;
+    font-family: var(--ngxb-font-family, system-ui, sans-serif);
     font-size: var(--ngxb-unit);
     line-height: 1;
     margin: 0;
