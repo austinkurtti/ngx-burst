@@ -36,6 +36,8 @@ dialog {
   }
 
   &.minimal .dialog-content {
+    // Take only needed space up to a maximum
+    max-width: 70%;
     width: auto;
   }
 

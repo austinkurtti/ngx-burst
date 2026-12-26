@@ -31,26 +31,6 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
     width: auto;
   }
 
-  &[menu-width=full] {
-    width: 100%;
-  }
-
-  &[menu-width=threeQuarters] {
-    width: 75%;
-  }
-
-  &[menu-width=half] {
-    width: 50%;
-  }
-
-  &[menu-width=third] {
-    width: 33.33%;
-  }
-
-  &[menu-width=quarter] {
-    width: 25%;
-  }
-
   &[menu-width=padded] {
     width: auto;
 
