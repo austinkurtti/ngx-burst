@@ -36,18 +36,23 @@ export class NgxbEffectsContainerComponent {
       });
 
       if (this.particles.length > 0 && this.rafId === null) {
-        this.startLoop();
+        this.animate();
       }
     });
   }
 
-  addParticles(incoming: NgxbParticle[]): void {
-    if (this.themeService.prefersReducedMotion) return;
+  addParticles(incoming: NgxbParticle[]): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      if (this.themeService.prefersReducedMotion) {
+        reject();
+        return;
+      }
 
-    this.particles.push(...incoming);
-    if (this.ctx && this.rafId === null) {
-      this.startLoop();
-    }
+      this.particles.push(...incoming);
+      if (this.ctx && this.rafId === null) {
+        this.animate().then(() => { resolve(); });
+      }
+    });
   }
 
   private syncCanvasSize(): void {
@@ -60,36 +65,50 @@ export class NgxbEffectsContainerComponent {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  private startLoop(): void {
-    this.lastTimestamp = performance.now();
-    this.rafId = requestAnimationFrame(this.tick);
-  }
+  private animate(): Promise<void> {
+    return new Promise<void> ((resolve, reject) => {
+      this.lastTimestamp = performance.now();
 
-  private readonly tick = (now: number): void => {
-    if (!this.ctx) return;
-
-    // Clamp dt to 50ms max so tab switching doesn't cause huge physics jumps
-    const dt = Math.min((now - this.lastTimestamp) / 1000, 0.05);
-    this.lastTimestamp = now;
-
-    this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    // Swap-and-pop removal avoids allocating a new array every frame
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const p = this.particles[i];
-      if (!p.update(dt, this.emit)) {
-        this.particles[i] = this.particles[this.particles.length - 1];
-        this.particles.pop();
-      } else {
-        p.draw(this.ctx);
+      const cleanup = () => {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+        }
+        this.rafId = null;
       }
-    }
 
-    // Continue loop if effect still has particles, otherwise end the loop
-    if (this.particles.length > 0) {
-      this.rafId = requestAnimationFrame(this.tick);
-    } else {
-      this.rafId = null;
-    }
+      const tick = (now: number): void => {
+        if (!this.ctx) {
+          reject();
+          return;
+        }
+
+        // Clamp dt to 50ms max so tab switching doesn't cause huge physics jumps
+        const dt = Math.min((now - this.lastTimestamp) / 1000, 0.05);
+        this.lastTimestamp = now;
+
+        this.ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        // Swap-and-pop removal avoids allocating a new array every frame
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          if (!p.update(dt, this.emit)) {
+            this.particles[i] = this.particles[this.particles.length - 1];
+            this.particles.pop();
+          } else {
+            p.draw(this.ctx);
+          }
+        }
+
+        // Continue animating if effect still has particles, otherwise end the animation
+        if (this.particles.length > 0) {
+          this.rafId = requestAnimationFrame(tick);
+        } else {
+          cleanup();
+          resolve();
+        }
+      }
+
+      this.rafId = requestAnimationFrame(tick);
+    });
   }
 }

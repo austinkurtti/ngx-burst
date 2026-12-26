@@ -30,42 +30,51 @@ export class NgxbEffectsService {
     this.handlers.set(handler.type, handler);
   }
 
-  triggerExplosion(origin: NgxbEffectOrigin, options?: NgxbExplosionOptions) {
-    this.trigger({
+  triggerExplosion(origin: NgxbEffectOrigin, options?: NgxbExplosionOptions): Promise<void> {
+    return this.trigger({
       type: 'explosion',
       origin,
       options
     });
   }
 
-  triggerFireworks(origin: NgxbEffectOrigin, options?: NgxbFireworkOptions) {
-    this.trigger({
+  triggerFireworks(origin: NgxbEffectOrigin, options?: NgxbFireworkOptions): Promise<void> {
+    return this.trigger({
       type: 'fireworks',
       origin,
       options
     });
   }
 
-  triggerWaterRipple(origin: NgxbEffectOrigin, options?: NgxbWaterRippleOptions) {
-    this.trigger({
+  triggerWaterRipple(origin: NgxbEffectOrigin, options?: NgxbWaterRippleOptions): Promise<void> {
+    return this.trigger({
       type: 'ripple',
       origin,
       options
     });
   }
 
-  trigger<T>(payload: NgxbEffectPayload<T>): void {
-    if (!this.isBrowser || this.config?.disabled) return;
+  trigger<T>(payload: NgxbEffectPayload<T>): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      if (!this.isBrowser || this.config?.disabled){
+        reject();
+        return;
+      }
 
-    const handler = this.handlers.get(payload.type);
-    if (!handler) {
-      console.warn(`[NgxbEffectsService] No handler registered for effect type ${payload.type}.`);
-      return;
-    }
+      const handler = this.handlers.get(payload.type);
+      if (!handler) {
+        console.warn(`[NgxbEffectsService] No handler registered for effect type ${payload.type}.`);
+        reject();
+        return;
+      }
 
-    const container = this.ensureContainer();
-    const particles = handler.spawn(payload.origin, payload.options);
-    container.instance.addParticles(particles);
+      const container = this.ensureContainer();
+      const particles = handler.spawn(payload.origin, payload.options);
+      container.instance.addParticles(particles).then(
+        () => { resolve(); },
+        () => { reject(); }
+      );
+    });
   }
 
   private ensureContainer(): ComponentRef<NgxbEffectsContainerComponent> {

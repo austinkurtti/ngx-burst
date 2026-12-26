@@ -1,4 +1,4 @@
-import { Directive, ElementRef, inject, input } from '@angular/core';
+import { Directive, ElementRef, inject, input, output } from '@angular/core';
 import { NgxbEffectOrigin } from './effects.models';
 import { NgxbEffectsService } from './effects.service';
 
@@ -28,6 +28,9 @@ export class NgxbEffectTriggerDirective {
   /** Allows disabling the trigger conditionally without removing the directive */
   readonly disabled = input<boolean>(false);
 
+  /** Listen to this output to coordinate subsequent async events after effects finish animating */
+  readonly effectFinished = output();
+
   protected onTrigger(event: MouseEvent): void {
     if (this.disabled()) return;
 
@@ -36,7 +39,7 @@ export class NgxbEffectTriggerDirective {
       type: this.effectType(),
       origin,
       options: this.effectOptions()
-    });
+    }).finally(() => { this.effectFinished.emit(); });
   }
 
   private resolveOrigin(event: MouseEvent): NgxbEffectOrigin {
