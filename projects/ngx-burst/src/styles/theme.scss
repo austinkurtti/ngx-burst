@@ -44,7 +44,7 @@ $all-components: (
   }
 
   :focus-visible {
-    border-radius: calc(var(--ngxb-unit) / 8);
+    border-radius: calc(var(--ngxb-border-radius) / 2);
     outline-color: var(--ngxb-color-focus-outline);
     outline-offset: calc(var(--ngxb-unit) / 8);
     outline-style: solid;
@@ -102,7 +102,7 @@ $all-components: (
 
   kbd {
     background-color: var(--ngxb-color-background-raised);
-    border-radius: calc(var(--ngxb-unit) / 4);
+    border-radius: var(--ngxb-border-radius);
     color: var(--ngxb-color-font-secondary);
     font-size: calc(var(--ngxb-unit) * .83);
     font-weight: bold;

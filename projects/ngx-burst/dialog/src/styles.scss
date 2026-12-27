@@ -56,7 +56,7 @@ dialog {
   .dialog-content {
     animation: ngxbDialogAppear ease-in .2s;
     background-color: var(--ngxb-dialog-color-background);
-    border-radius: calc(var(--ngxb-unit) / 4);
+    border-radius: var(--ngxb-dialog-border-radius);
     box-shadow: var(--ngxb-dialog-box-shadow);
     color: var(--ngxb-dialog-color-font);
 

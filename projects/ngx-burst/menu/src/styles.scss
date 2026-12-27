@@ -1,8 +1,6 @@
-$menu-border-radius: calc(var(--ngxb-unit) / 4);
-
 [role=menu] {
   background-color: var(--ngxb-menu-color-background);
-  border-radius: $menu-border-radius;
+  border-radius: var(--ngxb-menu-border-radius);
   box-shadow: var(--ngxb-box-shadow-hard);
   position: fixed;
   z-index: var(--ngxb-menu-z-index);
@@ -76,13 +74,13 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
     }
 
     &:first-child {
-      border-top-left-radius: $menu-border-radius;
-      border-top-right-radius: $menu-border-radius;
+      border-top-left-radius: var(--ngxb-menu-border-radius);
+      border-top-right-radius: var(--ngxb-menu-border-radius);
     }
 
     &:last-child {
-      border-bottom-left-radius: $menu-border-radius;
-      border-bottom-right-radius: $menu-border-radius;
+      border-bottom-left-radius: var(--ngxb-menu-border-radius);
+      border-bottom-right-radius: var(--ngxb-menu-border-radius);
     }
   }
 }

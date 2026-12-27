@@ -52,6 +52,8 @@ $base: (
 // Component-specific theme variables for dark mode
 // These inherit structure from light theme but with dark-appropriate colors
 $accordion: (
+  'border-radius': var(--ngxb-border-radius),
+
   'group-color-background': var(--ngxb-color-background-secondary),
   'group-color-border': var(--ngxb-color-font-tertiary),
 
@@ -64,6 +66,8 @@ $accordion: (
 );
 
 $button: (
+  'border-radius': var(--ngxb-border-radius),
+
   'color-default': var(--ngxb-color-background),
   'color-default-hover': var(--ngxb-color-background-hover),
   'color-default-active': var(--ngxb-color-background-active),
@@ -102,6 +106,7 @@ $checkbox: (
 );
 
 $dialog: (
+  'border-radius': var(--ngxb-border-radius),
   'box-shadow': var(--ngxb-box-shadow-hard),
 
   'color-background': var(--ngxb-color-background),
@@ -116,6 +121,8 @@ $effects: (
 );
 
 $menu: (
+  'border-radius': var(--ngxb-border-radius),
+
   'color-background': var(--ngxb-color-background-secondary),
 
   'item-color-background-hover': var(--ngxb-color-background-secondary-hover),
@@ -126,6 +133,8 @@ $menu: (
 );
 
 $notification: (
+  'border-radius': var(--ngxb-border-radius),
+
   'color-info': var(--ngxb-color-primary),
   'color-on-info': var(--ngxb-color-on-primary),
 
@@ -148,6 +157,8 @@ $radio: (
 );
 
 $select: (
+  'border-radius': var(--ngxb-border-radius),
+
   'color-background': var(--ngxb-color-background-secondary),
   'color-background-hover': var(--ngxb-color-background-secondary-hover),
   'color-background-active': var(--ngxb-color-background-secondary-active),
@@ -166,6 +177,8 @@ $select: (
 );
 
 $text: (
+  'border-radius': var(--ngxb-border-radius),
+
   'color-background': var(--ngxb-color-background-secondary),
   'color-background-hover': var(--ngxb-color-background-secondary-hover),
   'color-font': var(--ngxb-color-font-primary),
@@ -177,6 +190,8 @@ $text: (
 // $theme-select: ();
 
 $toggle: (
+  'border-radius': calc(var(--ngxb-border-radius) * 4),
+
   'color-background-off': var(--ngxb-color-background),
   'color-font-off': var(--ngxb-color-font-secondary),
   'color-foreground-off': var(--ngxb-color-font-secondary),
@@ -201,6 +216,8 @@ $toggle: (
 );
 
 $tooltip: (
+  'border-radius': var(--ngxb-border-radius),
+
   'color-background': var(--ngxb-color-background-raised),
   'color-font': var(--ngxb-color-font-primary),
 

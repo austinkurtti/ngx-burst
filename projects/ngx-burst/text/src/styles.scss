@@ -43,7 +43,7 @@ ngxb-text {
   input {
     background-color: var(--ngxb-text-color-background);
     border-color: var(--ngxb-text-color-border);
-    border-radius: calc(var(--ngxb-unit) / 4);
+    border-radius: var(--ngxb-text-border-radius);
     border-style: solid;
     border-width: calc(var(--ngxb-unit) / 8);
     box-sizing: border-box;
@@ -63,7 +63,7 @@ ngxb-text {
     }
 
     &:focus-visible {
-      border-radius: calc(var(--ngxb-unit) / 4);
+      border-radius: var(--ngxb-text-border-radius);
       outline-offset: calc(var(--ngxb-unit) / -8);
     }
   }

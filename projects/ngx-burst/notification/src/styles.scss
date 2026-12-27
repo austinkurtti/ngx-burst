@@ -15,7 +15,7 @@ ngxb-notification-container {
 
     ngxb-notification {
       align-items: center;
-      border-radius: calc(var(--ngxb-unit) / 4);
+      border-radius: var(--ngxb-notification-border-radius);
       display: flex;
       gap: calc(var(--ngxb-unit) * 3);
       height: calc(var(--ngxb-unit) * 3);

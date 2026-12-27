@@ -1,6 +1,7 @@
+@use 'sass:math';
+
 @use '../../variables' as vars;
 
-// TODO - add border-radius
 $map: (
   'unit': vars.$core-size,
   'breakpoint-sm': vars.$breakpoint-sm,
@@ -11,6 +12,8 @@ $map: (
 
   'font-family': vars.$font-family,
   'font-size': vars.$font-size,
+
+  'border-radius': math.div(vars.$core-size, 4),
 
   'z-index-bump': vars.$z-index-bump
 );

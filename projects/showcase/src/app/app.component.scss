@@ -1,5 +1,3 @@
-@use 'sass:math';
-
 @use '@austinkurtti/ngx-burst/styles' as ngxb;
 
 header {
@@ -32,7 +30,7 @@ main {
     &#tooltip {
       div[ngxbtooltip] {
         border: 1px solid var(--ngxb-color-font-secondary);
-        border-radius: math.div(ngxb.$core-size, 4);
+        border-radius: var(--ngxb-border-radius);
         padding: ngxb.$core-size;
       }
     }

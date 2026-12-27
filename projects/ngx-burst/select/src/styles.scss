@@ -19,7 +19,7 @@ ngxb-select {
   button[ngxbmenu].default {
     background-color: var(--ngxb-select-color-background);
     border-color: var(--ngxb-select-color-border);
-    border-radius: calc(var(--ngxb-unit) / 4);
+    border-radius: var(--ngxb-select-border-radius);
     border-style: solid;
     border-width: calc(var(--ngxb-unit) / 8);
     box-sizing: border-box;

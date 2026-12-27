@@ -50,20 +50,20 @@ ngxb-theme-select {
 
           .theme-color-on-bg {
             border: 4px solid var(--ngxb-color-font-primary);
-            border-radius: calc(var(--ngxb-unit) / 4);
+            border-radius: var(--ngxb-border-radius);
             width: 33%;
           }
 
           .theme-color-primary {
             border: 4px solid var(--ngxb-color-primary);
-            border-radius: calc(var(--ngxb-unit) / 8);
+            border-radius: calc(var(--ngxb-border-radius) / 2);
             width: 25%;
           }
         }
 
         .theme-colors-middle {
           background-color: var(--ngxb-color-background-secondary);
-          border-radius: calc(var(--ngxb-unit) / 4);
+          border-radius: var(--ngxb-border-radius);
           display: flex;
           flex-direction: column;
           gap: calc(var(--ngxb-unit) / 2);
@@ -71,7 +71,7 @@ ngxb-theme-select {
 
           .theme-color-on-bg-secondary {
             border: 4px solid var(--ngxb-color-font-secondary);
-            border-radius: calc(var(--ngxb-unit) / 4);
+            border-radius: var(--ngxb-border-radius);
           }
 
           .theme-color-on-bg-secondary:nth-child(2) {
@@ -86,13 +86,13 @@ ngxb-theme-select {
 
           .theme-color-positive {
             border: 4px solid var(--ngxb-color-positive);
-            border-radius: calc(var(--ngxb-unit) / 8);
+            border-radius: calc(var(--ngxb-border-radius) / 2);
             flex: 1;
           }
 
           .theme-color-negative {
             border: 4px solid var(--ngxb-color-negative);
-            border-radius: calc(var(--ngxb-unit) / 8);
+            border-radius: calc(var(--ngxb-border-radius) / 2);
             flex: 1;
           }
         }

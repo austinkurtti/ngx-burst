@@ -92,7 +92,7 @@ ngxb-toggle {
       .toggle-background {
         align-items: center;
         border: 1px solid var(--ngxb-color-font-secondary);
-        border-radius: var(--ngxb-unit);
+        border-radius: var(--ngxb-toggle-border-radius);
         display: flex;
         height: calc(var(--ngxb-unit) * 2);
         justify-content: space-between;
@@ -125,7 +125,7 @@ ngxb-toggle {
       }
 
       .toggle-foreground {
-        border-radius: var(--ngxb-unit);
+        border-radius: var(--ngxb-toggle-border-radius);
         height: calc(var(--ngxb-unit) * 1.5);
         position: absolute;
         top: calc(var(--ngxb-unit) / 4);

@@ -3,7 +3,7 @@
   border-color: var(--ngxb-accordion-group-color-border);
   border-style: solid;
   border-width: calc(var(--ngxb-unit) / 8);
-  border-radius: calc(var(--ngxb-unit) / 4);
+  border-radius: var(--ngxb-accordion-border-radius);
 
   .ngxb-accordion-header {
     cursor: pointer;
