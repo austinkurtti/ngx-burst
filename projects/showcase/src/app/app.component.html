@@ -133,7 +133,7 @@
       <h2>Dialog</h2>
       <section id="dialog" class="flex gap-4">
         <ngxb-select style="min-width: 200px" inputId="choose-dialog-size" placeholder="Choose a size" [options]="dialogSizeOptions" [(ngModel)]="dialogSize"></ngxb-select>
-        <button ngxbButton ngxbDialogOpener [openDialog]="openDialog">Open dialog</button>
+        <button ngxbButton ngxbDialogOpener [openDialog]="openExampleDialog">Open dialog</button>
       </section>
 
       <h2>Effects</h2>
@@ -148,6 +148,7 @@
             <div class="flex gap-4">
               <!-- [ngxbEffectOptions]="{ count: 90, colors: ['#ffbe0b', '#fb5607', '#ff006e'] }" -->
               <button style="aspect-ratio: 1 / 1; height: 8rem" ngxbButton [ngxbEffectTrigger]="effectType" [originMode]="effectOrigin">Trigger effect</button>
+              <button ngxbButton ngxbDialogOpener [openDialog]="openFireworksShowDialog">Trigger fireworks show on reveal</button>
             </div>
           </div>
         </div>

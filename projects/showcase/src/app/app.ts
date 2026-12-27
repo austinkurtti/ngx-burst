@@ -17,6 +17,7 @@ import { NgxbTooltipDirective, NgxbTooltipPosition } from '@austinkurtti/ngx-bur
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { ExampleDialogComponent } from './example-dialog/example-dialog.component';
+import { FireworksShowDialogComponent } from './fireworks-show-dialog/fireworks-show-dialog.component';
 
 @Component({
   selector: 'app-root',
@@ -143,13 +144,17 @@ export class App implements OnInit {
     this.dialogSize = parseInt((event.target as HTMLSelectElement).value);
   }
 
-  openDialog = (): void => {
+  openExampleDialog = (): void => {
     const dialogRef = this.dialogService.show(ExampleDialogComponent, this.dialogSize);
     if (dialogRef) {
       dialogRef.instance.closeCallback = () => {
         console.log('closeCallback - Dialog closed');
       }
     }
+  }
+
+  openFireworksShowDialog = (): void => {
+    this.dialogService.show(FireworksShowDialogComponent, NgxbDialogSize.minimal);
   }
 
   demoEffect(effect: string): void {

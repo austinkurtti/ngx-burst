@@ -101,6 +101,10 @@ export class NgxbEffectsService {
   }
 
   trigger<T>(payload: NgxbEffectPayload<T>, signal?: AbortSignal): Promise<void> {
+    if (payload.type === 'fireworks-show') {
+      return this.triggerFireworksShow(payload.options as NgxbFireworksShowOptions | undefined, signal);
+    }
+
     if (signal?.aborted) {
       return Promise.reject(signal.reason ?? new DOMException('Effect aborted.', 'AbortError'));
     }

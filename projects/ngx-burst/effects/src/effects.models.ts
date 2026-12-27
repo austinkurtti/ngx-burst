@@ -1,4 +1,6 @@
-import { InjectionToken } from "@angular/core";
+import { InjectionToken } from '@angular/core';
+
+export type NgxbEffectTriggerEvent = 'click' | 'reveal';
 
 export interface NgxbEffectOrigin {
   x: number; // viewport clientX
