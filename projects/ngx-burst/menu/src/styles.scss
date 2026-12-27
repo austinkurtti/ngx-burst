@@ -12,6 +12,10 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
       position-area: top span-right;
     }
 
+    &.center {
+      position-area: top span-all;
+    }
+
     &.end {
       position-area: top span-left;
     }
@@ -20,6 +24,10 @@ $menu-border-radius: calc(var(--ngxb-unit) / 4);
   &.bottom {
     &.start {
       position-area: bottom span-right;
+    }
+
+    &.center {
+      position-area: bottom span-all;
     }
 
     &.end {

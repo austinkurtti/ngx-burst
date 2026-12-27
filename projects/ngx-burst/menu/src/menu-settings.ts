@@ -1,9 +1,16 @@
-// TODO - add topCenter and bottomCenter positions
 export enum NgxbMenuPosition {
-  topStart        = 1 << 0,
-  topEnd          = 1 << 1,
-  bottomStart     = 1 << 2,
-  bottomEnd       = 1 << 3
+  top             = 1 << 0,
+  bottom          = 1 << 1,
+  start           = 1 << 2,
+  center          = 1 << 3,
+  end             = 1 << 4,
+
+  topStart        = top | start,
+  topCenter       = top | center,
+  topEnd          = top | end,
+  bottomStart     = bottom | start,
+  bottomCenter    = bottom | center,
+  bottomEnd       = bottom | end
 }
 
 export enum NgxbMenuWidth {

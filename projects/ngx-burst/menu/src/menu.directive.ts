@@ -29,7 +29,7 @@ export class NgxbMenuDirective {
 
   readonly id = input(`ngxb-menu-host-${crypto.randomUUID()}`);
   readonly menuId = signal<string | null>(null);
-  readonly menuPosition = input(NgxbMenuPosition.bottomEnd);
+  readonly menuPosition = input(NgxbMenuPosition.bottomStart);
   readonly menuWidth = input(NgxbMenuWidth.auto);
 
   /**
@@ -89,30 +89,33 @@ export class NgxbMenuDirective {
     }
 
     // Position the menu
-    if (this.positionedAt(NgxbMenuPosition.topStart) || this.positionedAt(NgxbMenuPosition.topEnd)) {
+    if (this.positionedAt(NgxbMenuPosition.top)) {
       if (menuEl.clientHeight > hostRect.top) {
         this.positionBottom(menuEl);
       } else {
         this.positionTop(menuEl);
       }
-    } else if (this.positionedAt(NgxbMenuPosition.bottomStart) || this.positionedAt(NgxbMenuPosition.bottomEnd)) {
+    } else {
       if (menuEl.clientHeight > (document.body.clientHeight - hostRect.bottom)) {
         this.positionTop(menuEl);
       } else {
         this.positionBottom(menuEl);
       }
     }
-    if (this.positionedAt(NgxbMenuPosition.topEnd) || this.positionedAt(NgxbMenuPosition.bottomEnd)) {
-      if (menuEl.clientWidth > hostRect.right) {
-        this.positionStart(menuEl);
-      } else {
-        this.positionEnd(menuEl);
-      }
-    } else if (this.positionedAt(NgxbMenuPosition.topStart) || this.positionedAt(NgxbMenuPosition.bottomStart)) {
+
+    if (this.positionedAt(NgxbMenuPosition.start)) {
       if (menuEl.clientWidth > (document.body.clientWidth - hostRect.left)) {
         this.positionEnd(menuEl);
       } else {
         this.positionStart(menuEl);
+      }
+    } else if (this.positionedAt(NgxbMenuPosition.center)) {
+      this.positionCenter(menuEl);
+    } else {
+      if (menuEl.clientWidth > hostRect.right) {
+        this.positionStart(menuEl);
+      } else {
+        this.positionEnd(menuEl);
       }
     }
 
@@ -180,5 +183,10 @@ export class NgxbMenuDirective {
   /** Position menu with both left edges aligned */
   private positionStart(menuEl: HTMLElement): void {
     this.renderer.addClass(menuEl, 'start');
+  }
+
+  /** Position menu centered on the host */
+  private positionCenter(menuEl: HTMLElement): void {
+    this.renderer.addClass(menuEl, 'center');
   }
 }

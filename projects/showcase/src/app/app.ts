@@ -83,8 +83,10 @@ export class App implements OnInit {
   menuPosition = NgxbMenuPosition.topStart;
   menuPositionOptions: NgxbSelectOption<NgxbMenuPosition>[] = [
     { label: 'Top Start', value: NgxbMenuPosition.topStart },
+    { label: 'Top Center', value: NgxbMenuPosition.topCenter },
     { label: 'Top End', value: NgxbMenuPosition.topEnd },
     { label: 'Bottom Start', value: NgxbMenuPosition.bottomStart },
+    { label: 'Bottom Center', value: NgxbMenuPosition.bottomCenter },
     { label: 'Bottom End', value: NgxbMenuPosition.bottomEnd }
   ];
   menuWidth = NgxbMenuWidth.auto;
