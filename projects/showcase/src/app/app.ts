@@ -46,11 +46,11 @@ import { ExampleDialogComponent } from './example-dialog/example-dialog.componen
   ]
 })
 export class App implements OnInit {
-  private readonly _dialogService = inject(NgxbDialogService);
-  private readonly _effectsService = inject(NgxbEffectsService);
-  private readonly _iconLib = inject(FaIconLibrary);
-  private readonly _notificationService = inject(NgxbNotificationService);
-  private readonly _themeService = inject(NgxbThemeService);
+  private readonly dialogService = inject(NgxbDialogService);
+  private readonly effectsService = inject(NgxbEffectsService);
+  private readonly iconLib = inject(FaIconLibrary);
+  private readonly notificationService = inject(NgxbNotificationService);
+  private readonly themeService = inject(NgxbThemeService);
 
   darkTheme = false;
 
@@ -132,11 +132,11 @@ export class App implements OnInit {
   TooltipPosition = NgxbTooltipPosition;
 
   ngOnInit(): void {
-    this._iconLib.addIcons(faTriangleExclamation);
+    this.iconLib.addIcons(faTriangleExclamation);
   }
 
   toggleTheme(): void {
-    this._themeService.theme.set(this.darkTheme ? 'dark' : 'light');
+    this.themeService.theme.set(this.darkTheme ? 'dark' : 'light');
   }
 
   dialogSizeChange(event: Event): void {
@@ -144,7 +144,7 @@ export class App implements OnInit {
   }
 
   openDialog = (): void => {
-    const dialogRef = this._dialogService.show(ExampleDialogComponent, this.dialogSize);
+    const dialogRef = this.dialogService.show(ExampleDialogComponent, this.dialogSize);
     if (dialogRef) {
       dialogRef.instance.closeCallback = () => {
         console.log('closeCallback - Dialog closed');
@@ -155,10 +155,13 @@ export class App implements OnInit {
   demoEffect(effect: string): void {
     switch (effect) {
       case 'launched-fireworks':
-        this._effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
+        this.effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true });
         break;
       case 'launched-fireworks-with-trail':
-        this._effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true, showTrail: true });
+        this.effectsService.triggerFireworks({ x: window.innerWidth / 2, y: window.innerHeight / 2 }, { launchFromBottom: true, showTrail: true });
+        break;
+      case 'fireworks-show':
+        this.effectsService.triggerFireworksShow();
         break;
     }
   }
@@ -172,7 +175,7 @@ export class App implements OnInit {
   }
 
   showNotification(): void {
-    this._notificationService.show(this.notificationMessage, this.notificationType, +this.notificationDuration, this.notificationDismissable);
+    this.notificationService.show(this.notificationMessage, this.notificationType, +this.notificationDuration, this.notificationDismissable);
   }
 
   alert(message: string) {

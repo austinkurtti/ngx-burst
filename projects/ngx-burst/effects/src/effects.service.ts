@@ -3,6 +3,7 @@ import { ApplicationRef, ComponentRef, createComponent, EnvironmentInjector, inj
 import { NgxbEffectsContainerComponent } from './effects-container.component';
 import { NGXB_EFFECT_HANDLERS, NgxbEffectHandler, NgxbEffectOrigin, NgxbEffectPayload } from './effects.models';
 import { NgxbExplosionHandler, NgxbExplosionOptions } from './handlers/explosion.handler';
+import { NgxbFireworksShowOptions } from './handlers/fireworks-show.handler';
 import { NgxbFireworkOptions, NgxbFireworksHandler } from './handlers/fireworks.handler';
 import { NgxbWaterRippleHandler, NgxbWaterRippleOptions } from './handlers/water-ripple.handler';
 import { NGXB_EFFECTS_CONFIG } from './provide-effects';
@@ -43,6 +44,52 @@ export class NgxbEffectsService {
       origin,
       options
     }, signal);
+  }
+
+  async triggerFireworksShow(options?: NgxbFireworksShowOptions, signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) {
+      throw signal.reason ?? new DOMException('Fireworks show aborted.', 'AbortError');
+    }
+
+    if (!this.isBrowser || this.config?.disabled) {
+      throw new Error('Effects are disabled or running outside the browser.');
+    }
+
+    const {
+      count = 12,
+      intervalMs = 200,
+      xBounds = [0.33, 0.67],
+      yBounds = [0.33, 0.67],
+      ...fireworkOptions
+    } = options ?? {};
+
+    const mergedOptions: NgxbFireworkOptions = {
+      launchFromBottom: true,
+      showTrail: true,
+      ...fireworkOptions
+    };
+
+    const launches: Promise<void>[] = [];
+
+    for (let i = 0; i < count; i++) {
+      // Wait between launches (first rocket launches after initial interval, matching interval(200))
+      await this.delay(intervalMs, signal);
+
+      const xMin = Math.floor(window.innerWidth * xBounds[0]);
+      const xMax = Math.ceil(window.innerWidth * xBounds[1]);
+      const yMin = Math.floor(window.innerHeight * yBounds[0]);
+      const yMax = Math.ceil(window.innerHeight * yBounds[1]);
+
+      const origin: NgxbEffectOrigin = {
+        x: this.randomInt(xMin, xMax),
+        y: this.randomInt(yMin, yMax)
+      };
+
+      // Pass the same signal so aborting stops pending delays AND clears already-launched rockets
+      launches.push(this.triggerFireworks(origin, mergedOptions, signal));
+    }
+
+    await Promise.all(launches);
   }
 
   triggerWaterRipple(origin: NgxbEffectOrigin, options?: NgxbWaterRippleOptions, signal?: AbortSignal): Promise<void> {
@@ -89,5 +136,30 @@ export class NgxbEffectsService {
       document.body.appendChild(this.containerRef.location.nativeElement);
     }
     return this.containerRef;
+  }
+
+  private delay(ms: number, signal?: AbortSignal): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      if (signal?.aborted) {
+        reject(signal.reason ?? new DOMException('Effect aborted.', 'AbortError'));
+        return;
+      }
+
+      const onAbort = () => {
+        clearTimeout(timerId);
+        reject(signal!.reason ?? new DOMException('Effect aborted.', 'AbortError'));
+      };
+
+      const timerId = window.setTimeout(() => {
+        signal?.removeEventListener('abort', onAbort);
+        resolve();
+      }, ms);
+
+      signal?.addEventListener('abort', onAbort, { once: true });
+    });
+  }
+
+  private randomInt(min: number, max: number): number {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 }
