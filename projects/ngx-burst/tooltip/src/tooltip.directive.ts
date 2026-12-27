@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, OnDestroy, Renderer2, computed, inject, input } from '@angular/core';
+import { Directive, ElementRef, EmbeddedViewRef, HostListener, OnDestroy, Renderer2, TemplateRef, ViewContainerRef, computed, inject, input } from '@angular/core';
 import { Subscription, timer } from 'rxjs';
 import { NgxbTooltipPosition } from './tooltip-position';
 
@@ -13,17 +13,19 @@ import { NgxbTooltipPosition } from './tooltip-position';
 export class NgxbTooltipDirective implements OnDestroy {
   private readonly hostElement = inject(ElementRef);
   private readonly renderer = inject(Renderer2);
+  private readonly viewContainerRef = inject(ViewContainerRef);
 
-  private readonly unlisteners: (() => void)[] = [];
   // TODO - replace with configurable base size
   private readonly baseSizePx = 16 / 2;
+  private readonly unlisteners: (() => void)[] = [];
 
-  private tooltipEl: HTMLDivElement | null = null;
   private debounceSubscription: Subscription | null = null;
+  private embeddedViewRef: EmbeddedViewRef<unknown> | null = null;
+  private tooltipEl: HTMLDivElement | null = null;
 
   protected readonly tooltipId = computed(() => `ngxb-tooltip-${crypto.randomUUID()}`);
 
-  readonly tooltipContent = input.required<string>();
+  readonly tooltipContent = input.required<string | TemplateRef<unknown>>();
   readonly tooltipDelay = input(500);
   readonly tooltipEnabled = input(true);
   readonly tooltipPosition = input(NgxbTooltipPosition.top);
@@ -53,11 +55,23 @@ export class NgxbTooltipDirective implements OnDestroy {
       this.tooltipEl = this.renderer.createElement('div') as HTMLDivElement;
       this.tooltipEl.id = this.tooltipId();
       this.tooltipEl.role = 'tooltip';
-      this.tooltipEl.textContent = this.tooltipContent();
       this.renderer.addClass(this.tooltipEl, 'ngxb-tooltip');
       this.renderer.setStyle(this.tooltipEl, 'position-anchor', `--${this.tooltipId()}`);
 
-      // Render the tooltip by appending it now, that way it's rendered size can be used to better position it
+      // Render either plain text or an embedded TemplateRef
+      const content = this.tooltipContent();
+      if (content instanceof TemplateRef) {
+        this.embeddedViewRef = this.viewContainerRef.createEmbeddedView(content);
+        this.embeddedViewRef.detectChanges();
+
+        for (const node of this.embeddedViewRef.rootNodes) {
+          this.renderer.appendChild(this.tooltipEl, node);
+        }
+      } else {
+        this.tooltipEl.textContent = content;
+      }
+
+      // Append to parent so rendered dimensions can be measured for accurate collision flipping
       this.renderer.appendChild(this.hostElement.nativeElement.parentElement, this.tooltipEl);
 
       // Position tooltip relative to the host element
@@ -93,17 +107,23 @@ export class NgxbTooltipDirective implements OnDestroy {
           break;
       }
 
-      // Hide the tooltip once one of the hide events triggers
+      // Reset listeners so they aren't double-registered if tooltipDelay > 0
+      this.hideUnlisten();
       this.hideListen();
     });
 
-    // If there is a tooltipDelay, don't show the tooltip if any of the hide events trigger before the debounce finishes
+    // If there is a tooltipDelay don't show the tooltip if any of the hide events trigger before the debounce finishes
     if (this.tooltipDelay() > 0) {
       this.hideListen();
     }
   }
 
   private readonly hideTooltip = (): void => {
+    if (this.embeddedViewRef) {
+      this.embeddedViewRef.destroy();
+      this.embeddedViewRef = null;
+    }
+
     if (this.tooltipEl) {
       this.renderer.removeChild(this.hostElement.nativeElement.parentElement, this.tooltipEl);
       this.tooltipEl = null;
@@ -115,14 +135,19 @@ export class NgxbTooltipDirective implements OnDestroy {
   };
 
   private hideListen(): void {
-    this.unlisteners.push(this.renderer.listen(this.hostElement.nativeElement, 'mouseout', this.hideTooltip));
-    this.unlisteners.push(this.renderer.listen(this.hostElement.nativeElement, 'blur', this.hideTooltip));
+    this.unlisteners.push(
+      this.renderer.listen(this.hostElement.nativeElement, 'mouseout', this.hideTooltip),
+      this.renderer.listen(this.hostElement.nativeElement, 'blur', this.hideTooltip)
+    );
     document.addEventListener('scroll', this.hideTooltip);
     window.addEventListener('resize', this.hideTooltip);
   }
 
   private hideUnlisten(): void {
-    this.unlisteners.forEach(unlistener => unlistener());
+    while (this.unlisteners.length > 0) {
+      this.unlisteners.pop()?.();
+    }
+
     document.removeEventListener('scroll', this.hideTooltip);
     window.removeEventListener('resize', this.hideTooltip);
   }

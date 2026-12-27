@@ -297,7 +297,10 @@
             <div ngxbTooltip [tooltipContent]="'Can you see me now?'" [tooltipEnabled]="tooltipEnabled">Enabled/Disabled</div>
             <div ngxbTooltip [tooltipContent]="'Gotta go fast'" [tooltipDelay]="0">No delay</div>
             <div ngxbTooltip [tooltipContent]="'Feeling lazy'" [tooltipDelay]="3000">3 second delay</div>
-            <div ngxbTooltip [tooltipContent]="'TODO'">Rich content</div>
+            <div ngxbTooltip [tooltipContent]="richTextTooltip">Rich content</div>
+            <ng-template #richTextTooltip>
+              <i>This</i> tooltip has some <b>rich text</b>.
+            </ng-template>
           </div>
         </div>
       </section>
