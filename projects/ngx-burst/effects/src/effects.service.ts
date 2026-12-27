@@ -29,51 +29,54 @@ export class NgxbEffectsService {
     this.handlers.set(handler.type, handler);
   }
 
-  triggerExplosion(origin: NgxbEffectOrigin, options?: NgxbExplosionOptions): Promise<void> {
+  triggerExplosion(origin: NgxbEffectOrigin, options?: NgxbExplosionOptions, signal?: AbortSignal): Promise<void> {
     return this.trigger({
       type: 'explosion',
       origin,
       options
-    });
+    }, signal);
   }
 
-  triggerFireworks(origin: NgxbEffectOrigin, options?: NgxbFireworkOptions): Promise<void> {
+  triggerFireworks(origin: NgxbEffectOrigin, options?: NgxbFireworkOptions, signal?: AbortSignal): Promise<void> {
     return this.trigger({
       type: 'fireworks',
       origin,
       options
-    });
+    }, signal);
   }
 
-  triggerWaterRipple(origin: NgxbEffectOrigin, options?: NgxbWaterRippleOptions): Promise<void> {
+  triggerWaterRipple(origin: NgxbEffectOrigin, options?: NgxbWaterRippleOptions, signal?: AbortSignal): Promise<void> {
     return this.trigger({
       type: 'ripple',
       origin,
       options
-    });
+    }, signal);
   }
 
-  trigger<T>(payload: NgxbEffectPayload<T>): Promise<void> {
-    return new Promise<void>((resolve, reject) => {
-      if (!this.isBrowser || this.config?.disabled){
-        reject();
-        return;
-      }
+  trigger<T>(payload: NgxbEffectPayload<T>, signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) {
+      return Promise.reject(signal.reason ?? new DOMException('Effect aborted.', 'AbortError'));
+    }
 
-      const handler = this.handlers.get(payload.type);
-      if (!handler) {
-        console.warn(`[NgxbEffectsService] No handler registered for effect type ${payload.type}.`);
-        reject();
-        return;
-      }
+    if (!this.isBrowser || this.config?.disabled) {
+      return Promise.reject(new Error('Effects are disabled or running outside the browser.'));
+    }
 
-      const container = this.ensureContainer();
-      const particles = handler.spawn(payload.origin, payload.options);
-      container.instance.addParticles(particles).then(
-        () => { resolve(); },
-        () => { reject(); }
-      );
-    });
+    const handler = this.handlers.get(payload.type);
+    if (!handler) {
+      const message = `No handler registered for effect type ${payload.type}.`;
+      console.warn(`[NgxbEffectsService] ${message}`);
+      return Promise.reject(new Error(message));
+    }
+
+    const container = this.ensureContainer();
+    const particles = handler.spawn(payload.origin, payload.options);
+    return container.instance.addParticles(particles, signal);
+  }
+
+  /** Cancels all effects running on screen. */
+  cancelAll(): void {
+    this.containerRef?.instance.cancelAll();
   }
 
   private ensureContainer(): ComponentRef<NgxbEffectsContainerComponent> {
